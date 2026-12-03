@@ -43,10 +43,10 @@
     "kaynak": "iskur",
     "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
     "http": 200,
-    "bayt": 83373,
+    "bayt": 83374,
     "baslik": "Türkiye İş Kurumu - Açık İş İlanları",
     "scriptler": [
-      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350701316480723",
+      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350702779469580",
       "/ajaxpro/prototype.ashx",
       "/ajaxpro/core.ashx",
       "/ajaxpro/converter.ashx",
@@ -78,10 +78,10 @@
   },
   {
     "kaynak": "osym",
-    "url": "https://www.osym.gov.tr/",
+    "url": "https://www.osym.gov.tr/SinavGrubu/Menu/338",
     "http": 200,
-    "bayt": 802574,
-    "baslik": "Ana Sayfa | T.C. Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı",
+    "bayt": 446616,
+    "baslik": "Kamu Personel Se&#xE7;me S&#x131;nav&#x131; | T.C. Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı",
     "scriptler": [
       "/js/vendor/jquery-3.6.0.min.js",
       "/js/bootstrap.bundle.min.js",
@@ -103,9 +103,30 @@
       "/js/sorukalibi.js",
       "/js/accessibility.js"
     ],
-    "baglantiSayisi": 531,
-    "bulunanIlan": 0,
-    "ornekler": []
+    "baglantiSayisi": 338,
+    "bulunanIlan": 142,
+    "ornekler": [
+      {
+        "baslik": "3 Temmuz 2026 KPSS-2026/1: Baz&#x131; Kamu Kurum ve Kurulu&#x15F;lar&#x131;n&#x131;n Kadro ve Pozisyonlar&#x131;na Yerle&#x15F;tirme Yapmak &#x130;&#xE7;in Tercih K&#x131;lavuzu ve Tablolar",
+        "url": "https://www.osym.gov.tr/kpss20261-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+      },
+      {
+        "baslik": "17 Aral&#x131;k 2025 KPSS-2025/2: Baz&#x131; Kamu Kurum ve Kurulu&#x15F;lar&#x131;n&#x131;n Kadro ve Pozisyonlar&#x131;na Yerle&#x15F;tirme Yapmak &#x130;&#xE7;in Tercih K&#x131;lavuzu ve Tablolar",
+        "url": "https://www.osym.gov.tr/kpss20252-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+      },
+      {
+        "baslik": "29 Eyl&#xFC;l 2025 KPSS-2025/5: Sa&#x11F;l&#x131;k Bakanl&#x131;&#x11F;&#x131;n&#x131;n S&#xF6;zle&#x15F;meli Pozisyonlar&#x131;na Yerle&#x15F;tirme Yapmak &#x130;&#xE7;in Tercih K&#x131;lavuzu ve Tablolar",
+        "url": "https://www.osym.gov.tr/kpss20255-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+      },
+      {
+        "baslik": "10 Temmuz 2025 KPSS-2025/1: Baz&#x131; Kamu Kurum ve Kurulu&#x15F;lar&#x131;n&#x131;n Kadro ve Pozisyonlar&#x131;na Yerle&#x15F;tirme Yapmak &#x130;&#xE7;in Tercih K&#x131;lavuzu ve Tablolar",
+        "url": "https://www.osym.gov.tr/kpss20251-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+      },
+      {
+        "baslik": "2 May&#x131;s 2025 KPSS-2025/4: Sa&#x11F;l&#x131;k Bakanl&#x131;&#x11F;&#x131;n&#x131;n S&#xF6;zle&#x15F;meli Pozisyonlar&#x131;na Yerle&#x15F;tirme Yapmak &#x130;&#xE7;in Tercih K&#x131;lavuzu ve Tablolar",
+        "url": "https://www.osym.gov.tr/kpss20254-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+      }
+    ]
   },
   {
     "kaynak": "resmigazete",
