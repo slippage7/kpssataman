@@ -32,7 +32,7 @@
     if (isNaN(t)) return null;
     return Math.ceil((t - new Date()) / 86400000);
   }
-  function isActive(i) { var d = daysLeft(i.sonBasvuru); return d === null || d >= 0; }
+  function isActive(i) { var d = daysLeft(i.sonBasvuru); return d !== null && d >= 0; }
   function sortByDeadline(a, b) {
     var da = daysLeft(a.sonBasvuru), db = daysLeft(b.sonBasvuru);
     if (da === null) return 1; if (db === null) return -1; return da - db;
@@ -58,7 +58,7 @@
     }
     var d = daysLeft(i.sonBasvuru);
     if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son gün bugün' : 'Son başvuru: ' + d + ' gün kaldı'));
-    else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanmalı'));
+    else b.appendChild(el('span', 'badge warn', 'Başvuru tarihi doğrulanmadı · aktif sayılmaz'));
     c.appendChild(b);
     var a = el('a', 'go', 'İlana git');
     a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -125,7 +125,7 @@
 
   function renderMerkezi() {
     renderFilteredList('list-merkezi', function (i) {
-      return i.kaynak === 'osym' || /merkezi (yerleştirme|atama)|tercih kılavuzu/i.test(i.baslik || '');
+      var date = i.yayinTarihi ? new Date(i.yayinTarihi).getTime() : 0;\n      return (i.kaynak === 'osym' || /merkezi (yerleştirme|atama)|tercih kılavuzu/i.test(i.baslik || '')) && date >= Date.now() - 90 * 86400000;
     }, 'Şu an listelenebilen doğrulanmış ÖSYM kaydı yok. Merkezi yerleştirme duyuruları için ÖSYM kaynağını kontrol et.');
   }
 
