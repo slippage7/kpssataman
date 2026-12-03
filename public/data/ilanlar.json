@@ -1,18 +1,4 @@
 {
-  "guncelleme": "2026-12-03T09:09:01.564Z",
-  "ilanlar": [
-    {
-      "id": "43c23c4ffcb4",
-      "baslik": "İşgücü Çizelgesi Toplu Personel Bildirim Formu",
-      "kurum": null,
-      "kaynak": "iskur",
-      "il": null,
-      "kadro": null,
-      "ogrenim": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "sonBasvuru": null,
-      "url": "https://esube.iskur.gov.tr/Isgucu/Cizelgekisidetaydata.xls"
-    }
-  ]
+  "guncelleme": null,
+  "ilanlar": []
 }

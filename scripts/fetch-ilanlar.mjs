@@ -192,11 +192,11 @@ async function main() {
   }
   await writeFile('debug/rapor.json', JSON.stringify(report, null, 2));
 
-  const old = await readJson(OUT, { ilanlar: [] });
-  if (okCount === 0) {
-    console.error('Hiçbir kaynak alınamadı, mevcut veri korunuyor.');
-    return;
-  }
+  const old = await readJson(OUT, { guncelleme: null, ilanlar: [] });
+  // Bu çalışmada ilan döndüren kaynakların eski kayıtları yenilenir; ilan döndürmeyen
+  // (erişilemeyen) kaynakların eski kayıtları, örneğin yerel çalıştırmadan gelenler, korunur.
+  const yenilenen = new Set(found.map((i) => i.kaynak));
+  const dosyaBaglantisi = (i) => /\.(xls|xlsx|doc|docx|pdf|zip|rar|png|jpe?g)(\?|$)/i.test(i.url || '');
 
   // Yeni bulunanlarla eski kayıtları birleştir; elle eklenenler her zaman girer.
   const manuel = (await readJson(MANUEL, [])).map((i) => ({
@@ -205,12 +205,16 @@ async function main() {
     ...i,
   }));
   const byId = new Map();
-  for (const i of [...old.ilanlar.filter((x) => x.kaynak !== 'manuel'), ...found, ...manuel]) byId.set(i.id, { ...byId.get(i.id), ...i });
+  const korunan = old.ilanlar.filter((x) => x.kaynak !== 'manuel' && !yenilenen.has(x.kaynak));
+  for (const i of [...korunan, ...found, ...manuel]) byId.set(i.id, { ...byId.get(i.id), ...i });
 
   const cutoff = Date.now() - 30 * 86400000;
-  const ilanlar = [...byId.values()].filter((i) => !i.sonBasvuru || new Date(i.sonBasvuru).getTime() >= cutoff);
+  const ilanlar = [...byId.values()]
+    .filter((i) => i.url && !dosyaBaglantisi(i))
+    .filter((i) => !i.sonBasvuru || new Date(i.sonBasvuru).getTime() >= cutoff);
 
-  await writeFile(OUT, JSON.stringify({ guncelleme: new Date().toISOString(), ilanlar }, null, 2) + '\n');
+  const yeniVeri = found.length > 0 || manuel.length > 0;
+  await writeFile(OUT, JSON.stringify({ guncelleme: yeniVeri ? new Date().toISOString() : old.guncelleme, ilanlar }, null, 2) + '\n');
   console.log(`Toplam ${ilanlar.length} ilan yazıldı.`);
 }
 
