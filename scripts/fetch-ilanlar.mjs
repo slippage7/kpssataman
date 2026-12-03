@@ -72,6 +72,37 @@ function extract(html, src) {
   return out;
 }
 
+function parseRss(xml, src) {
+  const tag = (block, name) => {
+    const m = block.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i'));
+    return m ? stripTags(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')) : '';
+  };
+  const out = [];
+  for (const m of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)) {
+    const b = m[0];
+    const baslik = tag(b, 'title');
+    const link = tag(b, 'link') || tag(b, 'guid');
+    if (!baslik || !link) continue;
+    let url;
+    try { url = new URL(link, src.base).toString(); } catch { continue; }
+    const text = baslik + ' ' + tag(b, 'description');
+    out.push({
+      id: createHash('sha1').update(src.id + url).digest('hex').slice(0, 12),
+      baslik,
+      kurum: null,
+      kaynak: src.id,
+      il: null,
+      kadro: null,
+      ogrenim: levelOf(text),
+      puanTuru: pointTypeOf(text),
+      tabanPuan: cutoffOf(text),
+      sonBasvuru: deadlineOf(tag(b, 'description')),
+      url,
+    });
+  }
+  return out;
+}
+
 async function readJson(path, fallback) {
   try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; }
 }
@@ -107,6 +138,21 @@ async function main() {
       report.push({ kaynak: src.id, hata: String(err.message) });
       console.error(`${src.id}: alınamadı -> ${err.message}`);
     }
+  }
+  // Kariyer Kapısı: ilanlar sayfada JS ile yüklenir; resmi RSS adresi ve ilan JS'i ayrıca denenir.
+  try {
+    const kk = 'https://kariyerkapisi.gov.tr';
+    const rssRes = await fetch(kk + '/RSS/RssLinkiAl', { headers: { 'user-agent': UA }, redirect: 'follow' });
+    const rssText = await rssRes.text();
+    await writeFile('debug/kk-rss.txt', rssText.slice(0, 100000));
+    const rssItems = rssRes.ok ? parseRss(rssText, { id: 'kariyerkapisi', base: kk + '/' }) : [];
+    report.push({ kaynak: 'kariyerkapisi-rss', http: rssRes.status, bayt: rssText.length, tur: rssRes.headers.get('content-type'), bulunanIlan: rssItems.length, ornekler: rssItems.slice(0, 5).map((i) => ({ baslik: i.baslik, url: i.url })) });
+    found.push(...rssItems);
+    if (rssItems.length) okCount++;
+    const js = await fetch(kk + '/js/Index/Main.dit3odhcc9.js', { headers: { 'user-agent': UA } });
+    await writeFile('debug/kk-main.js', (await js.text()).slice(0, 200000));
+  } catch (err) {
+    report.push({ kaynak: 'kariyerkapisi-rss', hata: String(err.message) });
   }
   await writeFile('debug/rapor.json', JSON.stringify(report, null, 2));
 
