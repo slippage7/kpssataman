@@ -22,6 +22,25 @@ const SOURCES = [
 
 const KEYWORDS = /(alım|alımı|ilan|personel|kadro|sözleşmeli|işçi|memur|sınav)/i;
 const tr = (s) => s.toLocaleLowerCase('tr');
+const MONTHS = { ocak:1, subat:2, mart:3, nisan:4, mayis:5, haziran:6, temmuz:7, agustos:8, eylul:9, ekim:10, kasim:11, aralik:12 };
+function decodeHtml(s) {
+  return String(s).replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'").replace(/&uuml;/gi, 'ü').replace(/&Uuml;/g, 'Ü')
+    .replace(/&ouml;/gi, 'ö').replace(/&Ouml;/g, 'Ö').replace(/&ccedil;/gi, 'ç')
+    .replace(/&Ccedil;/g, 'Ç').replace(/&gbreve;/gi, 'ğ').replace(/&Gbreve;/g, 'Ğ')
+    .replace(/&scedil;/gi, 'ş').replace(/&Scedil;/g, 'Ş').replace(/&Iuml;/g, 'İ')
+    .replace(/&inodot;/gi, 'ı');
+}
+function dateFromTitle(value) {
+  const t = tr(decodeHtml(value));
+  let m = t.match(/\\b(\\d{1,2})\\s+([a-zçğıöşü]+)\\s+(20\\d{2})\\b/i);
+  if (!m) return null;
+  const month = MONTHS[m[2].replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c')];
+  if (!month) return null;
+  return new Date(Date.UTC(Number(m[3]), month - 1, Number(m[1]))).toISOString().slice(0,10);
+}
 
 const stripTags = (s) => s.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"')
@@ -53,7 +72,7 @@ function extract(html, src) {
   const out = [];
   const seen = new Set();
   for (const m of html.matchAll(/<a\s[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const text = stripTags(m[2]);
+    const text = decodeHtml(stripTags(m[2]));
     const relevance = src.pattern || KEYWORDS;
     if (text.length < 12 || text.length > 300 || !relevance.test(text)) continue;
     let url;
@@ -117,7 +136,7 @@ async function main() {
   await mkdir('debug', { recursive: true });
   const found = [];
   const report = [];
-  let okCount = 0;
+  let okCount = 0;\n  const successfulSources = new Set();
 
   for (const src of SOURCES) {
     try {
@@ -178,7 +197,7 @@ async function main() {
       const metin = [i.ilanBaslik, i.kurumAdi, i.birimAdi].join(' ');
       return {
         id: createHash('sha1').update('kariyerkapisi' + (i.guid || url)).digest('hex').slice(0, 12),
-        baslik: String(i.ilanBaslik).trim(),
+        baslik: decodeHtml(String(i.ilanBaslik).trim()),\n        yayinTarihi: dateFromTitle(i.ilanBaslik),
         kurum: [i.kurumAdi, i.birimAdi].filter(Boolean).join(' / ') || null,
         kaynak: 'kariyerkapisi',
         il: null,
@@ -201,7 +220,7 @@ async function main() {
   const old = await readJson(OUT, { guncelleme: null, ilanlar: [] });
   // Bu çalışmada ilan döndüren kaynakların eski kayıtları yenilenir; ilan döndürmeyen
   // (erişilemeyen) kaynakların eski kayıtları, örneğin yerel çalıştırmadan gelenler, korunur.
-  const yenilenen = new Set(found.map((i) => i.kaynak));
+  const yenilenen = successfulSources;
   const dosyaBaglantisi = (i) => /\.(xls|xlsx|doc|docx|pdf|zip|rar|png|jpe?g)(\?|$)/i.test(i.url || '');
 
   // Yeni bulunanlarla eski kayıtları birleştir; elle eklenenler her zaman girer.
