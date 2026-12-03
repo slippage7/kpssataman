@@ -1,4 +1,31 @@
 {
-  "guncelleme": "2026-12-03T18:04:05.475Z",
+  "guncelleme": "2026-12-03T18:05:03.757Z",
+  "kaynaklar": [
+    {
+      "id": "kamuilan",
+      "durum": "error",
+      "mesaj": "HTTP 403"
+    },
+    {
+      "id": "kariyerkapisi",
+      "durum": "error",
+      "mesaj": "Site açılıyor ancak ilan servisine erişilemiyor"
+    },
+    {
+      "id": "iskur",
+      "durum": "warn",
+      "mesaj": "Sayfaya erişildi ancak ilan listesi okunamadı"
+    },
+    {
+      "id": "osym",
+      "durum": "ok",
+      "mesaj": "Arşiv tarandı; son 90 günde yeni KPSS duyurusu bulunamadı"
+    },
+    {
+      "id": "resmigazete",
+      "durum": "error",
+      "mesaj": "The operation was aborted due to timeout"
+    }
+  ],
   "ilanlar": []
 }
