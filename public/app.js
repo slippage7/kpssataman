@@ -43,6 +43,7 @@
     c.appendChild(el('h3', null, i.baslik || 'İlan'));
     var meta = el('div', 'meta');
     if (i.kurum) meta.appendChild(el('span', null, i.kurum));
+    if (i.yayinTarihi && !isNaN(new Date(i.yayinTarihi).getTime())) meta.appendChild(el('span', null, 'Yayın: ' + new Date(i.yayinTarihi).toLocaleDateString('tr-TR')));
     if (i.il) meta.appendChild(el('span', null, i.il));
     if (i.kadro) meta.appendChild(el('span', null, i.kadro + ' kadro'));
     c.appendChild(meta);
