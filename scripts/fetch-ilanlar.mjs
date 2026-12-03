@@ -188,7 +188,7 @@ async function main() {
     found.push(...items);
     if (items.length) okCount++;
   } catch (err) {
-    report.push({ kaynak: 'kariyerkapisi-api', hata: String(err.message) });
+    report.push({ kaynak: 'kariyerkapisi-api', hata: String(err.message), neden: err.cause ? `${err.cause.code || ''} ${err.cause.message || err.cause}`.trim() : null });
   }
   await writeFile('debug/rapor.json', JSON.stringify(report, null, 2));
 
