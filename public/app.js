@@ -11,7 +11,7 @@
   var LEVELS = { lisans: 'Lisans', onlisans: 'Önlisans', orta: 'Ortaöğretim' };
   var KEY = 'kpssataman-v1';
 
-  var state = { level: 'lisans', pt: 'P3', score: '', ilanlar: [], loaded: false };
+  var state = { level: 'lisans', pt: 'P3', score: '', ilanlar: [], kaynaklar: [], loaded: false };
   var $ = function (id) { return document.getElementById(id); };
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ level: state.level, pt: state.pt, score: state.score })); } catch (e) {} }
@@ -142,6 +142,8 @@
       var c = el('article', 'card');
       c.appendChild(el('h3', null, s.ad));
       c.appendChild(el('p', 'hint', s.kurum + ' · ' + s.not));
+      var status = state.kaynaklar.find(function (x) { return x.id === s.id; });
+      if (status) c.appendChild(el('p', 'badge ' + (status.durum === 'ok' ? 'ok' : 'warn'), status.mesaj));
       var a = el('a', 'go', 'Siteye git'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       c.appendChild(a); box.appendChild(c);
     });
@@ -177,11 +179,12 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         state.ilanlar = Array.isArray(d.ilanlar) ? d.ilanlar : [];
+        state.kaynaklar = Array.isArray(d.kaynaklar) ? d.kaynaklar : [];
         if (d.guncelleme) {
           var t = new Date(d.guncelleme);
           if (!isNaN(t)) $('updated').textContent = 'Son güncelleme: ' + t.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' });
         }
-        renderUygun(); renderTum(); renderMerkezi(); renderIskur(); renderMerkezi(); renderIskur();
+        renderKaynak(); renderUygun(); renderTum(); renderMerkezi(); renderIskur(); renderMerkezi(); renderIskur();
       })
       .catch(function () {
         $('status').textContent = 'İlan listesi yüklenemedi. Kaynak sitelere doğrudan ulaşabilirsin.';
