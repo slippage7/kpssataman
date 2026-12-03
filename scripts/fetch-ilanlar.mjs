@@ -16,7 +16,7 @@ const SOURCES = [
   { id: 'kariyerkapisi', url: 'https://kariyerkapisi.gov.tr/isealim', base: 'https://kariyerkapisi.gov.tr/' },
   { id: 'iskur', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', base: 'https://esube.iskur.gov.tr/Istihdam/' },
   // ÖSYM'nin KPSS'ye özel duyuru arşivi; genel ana sayfadan daha hedefli.
-  { id: 'osym', url: 'https://www.osym.gov.tr/', base: 'https://www.osym.gov.tr/', pattern: /kpss.*(tercih|yerleştirme|kadro|pozisyon)|((tercih|yerleştirme).*)kpss/i },
+  { id: 'osym', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', base: 'https://www.osym.gov.tr/', pattern: /kpss.*(tercih|yerleştirme|kadro|pozisyon)|((tercih|yerleştirme).*)kpss/i },
   { id: 'resmigazete', url: 'https://www.resmigazete.gov.tr/ilanlar', base: 'https://www.resmigazete.gov.tr/', pattern: /(personel|memur|işçi|sözleşmeli|kamu görevlisi|kadro|alım|istihdam)/i },
 ];
 
