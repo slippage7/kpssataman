@@ -12,6 +12,7 @@
   },
   {
     "kaynak": "kamuilan",
+    "url": "https://kamuilan.sbb.gov.tr/",
     "hata": "HTTP 403"
   },
   {
@@ -42,10 +43,10 @@
     "kaynak": "iskur",
     "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
     "http": 200,
-    "bayt": 83374,
+    "bayt": 83399,
     "baslik": "Türkiye İş Kurumu - Açık İş İlanları",
     "scriptler": [
-      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350701263667304",
+      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350700830577397",
       "/ajaxpro/prototype.ashx",
       "/ajaxpro/core.ashx",
       "/ajaxpro/converter.ashx",
@@ -74,6 +75,42 @@
     "baglantiSayisi": 27,
     "bulunanIlan": 0,
     "ornekler": []
+  },
+  {
+    "kaynak": "osym",
+    "url": "https://www.osym.gov.tr/",
+    "http": 200,
+    "bayt": 802574,
+    "baslik": "Ana Sayfa | T.C. Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı",
+    "scriptler": [
+      "/js/vendor/jquery-3.6.0.min.js",
+      "/js/bootstrap.bundle.min.js",
+      "/js/jquery.magnific-popup.min.js",
+      "/js/jquery.odometer.min.js",
+      "/js/jquery.appear.js",
+      "/js/gsap.js",
+      "/js/ScrollTrigger.js",
+      "/js/SplitText.js",
+      "/js/gsap-animation.js",
+      "/js/jquery.parallaxScroll.min.js",
+      "/js/ajax-form.js",
+      "/js/wow.min.js",
+      "/js/aos.js",
+      "/js/main.js",
+      "/js/select2.min.js",
+      "/js/jquery.cookie.min.js",
+      "/js/yeniTakvim.js?v=-Fv1eKH77xj4wm7xw1sUUsB2bPNCHA71dzoCPidGvTg",
+      "/js/sorukalibi.js",
+      "/js/accessibility.js"
+    ],
+    "baglantiSayisi": 531,
+    "bulunanIlan": 0,
+    "ornekler": []
+  },
+  {
+    "kaynak": "resmigazete",
+    "url": "https://www.resmigazete.gov.tr/ilanlar",
+    "hata": "The operation was aborted due to timeout"
   },
   {
     "kaynak": "kariyerkapisi-rss",
