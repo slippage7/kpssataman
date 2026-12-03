@@ -55,11 +55,11 @@
       var ok = score !== null && score >= i.tabanPuan;
       b.appendChild(el('span', 'badge' + (score === null ? '' : ok ? ' ok' : ' warn'), 'Taban puan: ' + fmt(i.tabanPuan)));
     } else {
-      b.appendChild(el('span', 'badge warn', 'Taban puan bilgisi bulunmuyor'));
+      b.appendChild(el('span', 'badge warn', 'Taban puan bilgisi bulunmuyor.'));
     }
     var d = daysLeft(i.sonBasvuru);
-    if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son başvuru tarihi bugün' : 'Son başvuru tarihine ' + d + ' gün kaldı'));
-    else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanamadı. Bu kayıt, aktif ilan olarak gösterilmez.'));
+    if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son başvuru tarihi bugün.' : 'Son başvuru tarihine ' + d + ' gün kaldı.'));
+    else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanamadı. Bu kayıt aktif ilan olarak gösterilmez.'));
     c.appendChild(b);
     var a = el('a', 'go', 'İlana git');
     a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -139,7 +139,7 @@
     var message = String(status && status.mesaj || '');
     if (/403/.test(message)) return 'Kaynağa erişim sağlanamadı (HTTP 403).';
     if (/timeout|timed out|aborted/i.test(message)) return 'Zaman aşımı nedeniyle kaynağa erişilemedi.';
-    if (/ilan servisine erişilemiyor/i.test(message)) return 'Siteye erişildi ancak ilan servisine ulaşılamadı.';
+    if (/ilan servisine erişilemiyor/i.test(message)) return 'Site açıldı ancak ilan servisine ulaşılamadı.';
     if (/Kariyer Kapısı ilan servisine erişildi/i.test(message)) return 'Kariyer Kapısı ilan servisine erişim sağlandı.';
     if (/ilan listesi okunamadı/i.test(message)) return 'Siteye erişildi ancak ilan listesi okunamadı.';
     if (/Arşiv tarandı/i.test(message)) return 'ÖSYM arşivi tarandı; son 90 gün içinde yeni bir KPSS duyurusu bulunamadı.';
@@ -147,7 +147,7 @@
     if (count) return count[1] + ' ilgili bağlantı bulundu.';
     var recent = message.match(/^(\d+) yeni tarihli KPSS duyurusu bulundu$/);
     if (recent) return recent[1] + ' yeni tarihli KPSS duyurusu bulundu.';
-    return message || 'Bu kaynak henüz kontrol edilmedi.';
+    return message ? (/[.!?]$/.test(message) ? message : message + '.') : 'Bu kaynak henüz kontrol edilmedi.';
   }
 
   function renderKaynak() {
