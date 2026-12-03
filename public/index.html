@@ -14,6 +14,8 @@
     <nav aria-label="Bölümler" id="tabs">
       <button type="button" data-tab="uygun" aria-pressed="true">Bana uygun ilanlar</button>
       <button type="button" data-tab="tum" aria-pressed="false">Tüm ilanlar</button>
+      <button type="button" data-tab="merkezi" aria-pressed="false">Merkezi atamalar</button>
+      <button type="button" data-tab="iskur" aria-pressed="false">İŞKUR / İşçi</button>
       <button type="button" data-tab="kaynak" aria-pressed="false">Resmi kaynaklar</button>
     </nav>
   </div>
@@ -50,6 +52,16 @@
       </div>
     </div>
     <div class="list" id="list-tum"></div>
+  </section>
+
+  <section id="tab-merkezi" class="tab" hidden>
+    <div class="panel"><h2>ÖSYM merkezi yerleştirmeleri</h2><p class="hint">KPSS merkezi tercih kılavuzları ve yerleştirme duyuruları. Nitelik kodlarını ve tercih şartlarını ÖSYM kılavuzundan mutlaka kontrol et.</p></div>
+    <div class="list" id="list-merkezi"></div>
+  </section>
+
+  <section id="tab-iskur" class="tab" hidden>
+    <div class="panel"><h2>İŞKUR açık işler</h2><p class="hint">Kamu işçisi ilanları burada ayrı gösterilir. İlanın KPSS şartı olduğu ayrıca doğrulanmadıkça KPSS puanına göre uygunluk hesabına katılmaz.</p></div>
+    <div class="list" id="list-iskur"></div>
   </section>
 
   <section id="tab-kaynak" class="tab" hidden>
