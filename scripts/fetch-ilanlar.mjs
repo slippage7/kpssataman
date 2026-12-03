@@ -149,10 +149,46 @@ async function main() {
     report.push({ kaynak: 'kariyerkapisi-rss', http: rssRes.status, bayt: rssText.length, tur: rssRes.headers.get('content-type'), bulunanIlan: rssItems.length, ornekler: rssItems.slice(0, 5).map((i) => ({ baslik: i.baslik, url: i.url })) });
     found.push(...rssItems);
     if (rssItems.length) okCount++;
-    const js = await fetch(kk + '/js/Index/Main.dit3odhcc9.js', { headers: { 'user-agent': UA } });
-    await writeFile('debug/kk-main.js', (await js.text()).slice(0, 200000));
+    const infra = await fetch(kk + '/js/Infrastructure.ncmia0gyd4.js', { headers: { 'user-agent': UA } });
+    await writeFile('debug/kk-infra.js', (await infra.text()).slice(0, 200000));
   } catch (err) {
     report.push({ kaynak: 'kariyerkapisi-rss', hata: String(err.message) });
+  }
+
+  // Kariyer Kapısı: sitenin kendi ilan listesinin kullandığı herkese açık JSON uç noktası.
+  try {
+    const kk = 'https://kariyerkapisi.gov.tr';
+    const res = await fetch(kk + '/ilan/SearchIlanPublic', {
+      method: 'POST',
+      headers: { 'user-agent': UA, 'content-type': 'application/json', accept: 'application/json', origin: kk, referer: kk + '/isealim' },
+      body: JSON.stringify({ krM_ID: 0, searchText: '', il: '0', ilanTuru: '0' }),
+    });
+    const text = await res.text();
+    await writeFile('debug/kk-api.json', text.slice(0, 100000));
+    let list = [];
+    try { const j = JSON.parse(text); list = Array.isArray(j) ? j : []; } catch {}
+    const items = list.filter((i) => i && i.ilanBaslik).map((i) => {
+      const url = i.ilanTipi === 1 ? `${kk}/IlanDetay?i=${i.guid}` : i.basvuruLinki;
+      const metin = [i.ilanBaslik, i.kurumAdi, i.birimAdi].join(' ');
+      return {
+        id: createHash('sha1').update('kariyerkapisi' + (i.guid || url)).digest('hex').slice(0, 12),
+        baslik: String(i.ilanBaslik).trim(),
+        kurum: [i.kurumAdi, i.birimAdi].filter(Boolean).join(' / ') || null,
+        kaynak: 'kariyerkapisi',
+        il: null,
+        kadro: null,
+        ogrenim: levelOf(metin),
+        puanTuru: pointTypeOf(metin),
+        tabanPuan: cutoffOf(metin),
+        sonBasvuru: i.bitTarih ? String(i.bitTarih).slice(0, 10) : null,
+        url,
+      };
+    }).filter((i) => i.url && /^https?:/i.test(i.url));
+    report.push({ kaynak: 'kariyerkapisi-api', http: res.status, bayt: text.length, tur: res.headers.get('content-type'), kayit: list.length, bulunanIlan: items.length, alanlar: list[0] ? Object.keys(list[0]) : null, ornekler: items.slice(0, 5).map((i) => ({ baslik: i.baslik, kurum: i.kurum, sonBasvuru: i.sonBasvuru, url: i.url })) });
+    found.push(...items);
+    if (items.length) okCount++;
+  } catch (err) {
+    report.push({ kaynak: 'kariyerkapisi-api', hata: String(err.message) });
   }
   await writeFile('debug/rapor.json', JSON.stringify(report, null, 2));
 
