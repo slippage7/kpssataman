@@ -7,6 +7,8 @@ import { createHash } from 'node:crypto';
 const OUT = 'public/data/ilanlar.json';
 const MANUEL = 'data/manuel.json';
 const UA = 'Mozilla/5.0 (compatible; KPSSAtamanBot/1.0; +https://kpssataman.vercel.app)';
+// Kaynaklardan biri yanıt vermezse tüm güncelleme işini kilitlemesin.
+const safeFetch = (url, options = {}) => fetch(url, { ...options, signal: AbortSignal.timeout(12000) });
 
 // Her kaynak: ilan listesi sayfası ve bağlantıların süzüleceği anahtar kelimeler.
 const SOURCES = [
@@ -119,7 +121,7 @@ async function main() {
 
   for (const src of SOURCES) {
     try {
-      const res = await fetch(src.url, { headers: { 'user-agent': UA, 'accept-language': 'tr-TR,tr;q=0.9' }, redirect: 'follow' });
+      const res = await safeFetch(src.url, { headers: { 'user-agent': UA, 'accept-language': 'tr-TR,tr;q=0.9' }, redirect: 'follow' });
       const html = await res.text();
       await writeFile(`debug/${src.id}.html`, html.slice(0, 150000));
       const items = res.ok ? extract(html, src) : [];
@@ -146,14 +148,14 @@ async function main() {
   // Kariyer Kapısı: ilanlar sayfada JS ile yüklenir; resmi RSS adresi ve ilan JS'i ayrıca denenir.
   try {
     const kk = 'https://kariyerkapisi.gov.tr';
-    const rssRes = await fetch(kk + '/RSS/RssLinkiAl', { headers: { 'user-agent': UA }, redirect: 'follow' });
+    const rssRes = await safeFetch(kk + '/RSS/RssLinkiAl', { headers: { 'user-agent': UA }, redirect: 'follow' });
     const rssText = await rssRes.text();
     await writeFile('debug/kk-rss.txt', rssText.slice(0, 100000));
     const rssItems = rssRes.ok ? parseRss(rssText, { id: 'kariyerkapisi', base: kk + '/' }) : [];
     report.push({ kaynak: 'kariyerkapisi-rss', http: rssRes.status, bayt: rssText.length, tur: rssRes.headers.get('content-type'), bulunanIlan: rssItems.length, ornekler: rssItems.slice(0, 5).map((i) => ({ baslik: i.baslik, url: i.url })) });
     found.push(...rssItems);
     if (rssItems.length) okCount++;
-    const infra = await fetch(kk + '/js/Infrastructure.ncmia0gyd4.js', { headers: { 'user-agent': UA } });
+    const infra = await safeFetch(kk + '/js/Infrastructure.ncmia0gyd4.js', { headers: { 'user-agent': UA } });
     await writeFile('debug/kk-infra.js', (await infra.text()).slice(0, 200000));
   } catch (err) {
     report.push({ kaynak: 'kariyerkapisi-rss', hata: String(err.message) });
@@ -162,7 +164,7 @@ async function main() {
   // Kariyer Kapısı: sitenin kendi ilan listesinin kullandığı herkese açık JSON uç noktası.
   try {
     const kk = 'https://kariyerkapisi.gov.tr';
-    const res = await fetch('https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic', {
+    const res = await safeFetch('https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic', {
       method: 'POST',
       headers: { 'user-agent': UA, 'content-type': 'application/json', accept: 'application/json', origin: kk, referer: kk + '/isealim' },
       body: JSON.stringify({ krM_ID: 0, searchText: '', il: '0', ilanTuru: '0' }),
