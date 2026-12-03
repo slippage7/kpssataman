@@ -158,7 +158,7 @@ async function main() {
   // Kariyer Kapısı: sitenin kendi ilan listesinin kullandığı herkese açık JSON uç noktası.
   try {
     const kk = 'https://kariyerkapisi.gov.tr';
-    const res = await fetch(kk + '/ilan/SearchIlanPublic', {
+    const res = await fetch('https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic', {
       method: 'POST',
       headers: { 'user-agent': UA, 'content-type': 'application/json', accept: 'application/json', origin: kk, referer: kk + '/isealim' },
       body: JSON.stringify({ krM_ID: 0, searchText: '', il: '0', ilanTuru: '0' }),
