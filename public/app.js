@@ -4,8 +4,8 @@
   var SOURCES = [
     { id: 'kamuilan', ad: 'Kamu İlan Sitesi', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'KPSS ile yapılan kamu personel alımı ilanları.' },
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İK Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kurumların işe alım ilanları ve başvuruları.' },
-    { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamuda işçi alımı dahil açık iş ilanları.' },
-    { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/', not: 'KPSS takvimi, sonuç ve sonuç belgesi.' },
+    { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi dahil açık işler. KPSS şartı olduğu doğrulanmadıkça KPSS ilanı sayılmaz.' },
+    { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/', not: 'KPSS merkezi yerleştirme tercih kılavuzları ve sonuçları. Doğrudan kurum alımlarından ayrı değerlendirilir.' },
     { id: 'resmigazete', ad: 'Resmi Gazete İlanlar', kurum: 'Resmi Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmi Gazete\'de yayımladığı ilanlar.' }
   ];
   var LEVELS = { lisans: 'Lisans', onlisans: 'Önlisans', orta: 'Ortaöğretim' };
@@ -58,6 +58,7 @@
     }
     var d = daysLeft(i.sonBasvuru);
     if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son gün bugün' : 'Son başvuru: ' + d + ' gün kaldı'));
+    else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanmalı'));
     c.appendChild(b);
     var a = el('a', 'go', 'İlana git');
     a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -83,11 +84,12 @@
     if (!state.ilanlar.length) { sourceFallback(box, 'İlan listesi şu an boş. Puanını kontrol etmek için doğrudan kaynak sitelere gidebilirsin.'); return; }
     var rows = state.ilanlar.filter(function (i) {
       if (!isActive(i)) return false;
-      if (i.ogrenim && i.ogrenim !== state.level) return false;
+      // Eğitim ve puan türü açıkça eşleşmiyorsa ilanı 'uygun' diye göstermeyiz.
+      if (i.ogrenim !== state.level || i.puanTuru !== state.pt) return false;
       if (typeof i.tabanPuan === 'number' && score < i.tabanPuan) return false;
       return true;
     }).sort(sortByDeadline);
-    if (!rows.length) { box.appendChild(el('div', 'empty', 'Bu puan ve öğrenim düzeyi için şu an uygun ilan bulunamadı. "Tüm ilanlar" bölümüne bakabilirsin.')); return; }
+    if (!rows.length) { box.appendChild(el('div', 'empty', 'Kaydı bulunan ilanlarda öğrenim ve puan türü açıkça eşleşen bir sonuç yok. Şartları belirsiz ilanları kaçırmamak için "Tüm ilanlar" ve resmî kaynakları da kontrol et.')); return; }
     box.appendChild(el('p', 'hint', rows.length + ' ilan bulundu, son başvurusu yakın olanlar üstte.'));
     rows.forEach(function (i) { box.appendChild(card(i, score)); });
   }
