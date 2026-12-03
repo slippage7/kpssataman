@@ -223,7 +223,7 @@ async function main() {
   // Bu çalışmada ilan döndüren kaynakların eski kayıtları yenilenir; ilan döndürmeyen
   // (erişilemeyen) kaynakların eski kayıtları, örneğin yerel çalıştırmadan gelenler, korunur.
   const yenilenen = successfulSources;
-  const dosyaBaglantisi = (i) => /\.(xls|xlsx|doc|docx|pdf|zip|rar|png|jpe?g)(\?|$)/i.test(i.url || '');
+  const dosyaBaglantisi = (i) => /\.(xls|xlsx|doc|docx|zip|rar|png|jpe?g)(\?|$)/i.test(i.url || '');
 
   // Yeni bulunanlarla eski kayıtları birleştir; elle eklenenler her zaman girer.
   const manuel = (await readJson(MANUEL, [])).map((i) => ({
