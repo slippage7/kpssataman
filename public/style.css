@@ -426,6 +426,19 @@ select { cursor: pointer; }
   box-shadow: 0 13px 28px rgba(19, 69, 121, .09);
 }
 .card h3 { min-width: 0; color: var(--blue-950); }
+
+.source-card .source-meta { color: #45617f; font-weight: 720; }
+.source-card .source-description { max-width: 720px; }
+.source-status-label {
+  color: #8192a7;
+  font-size: .68rem;
+  font-weight: 820;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.source-card .source-status { margin: 0; }
+.source-card .go { grid-row: 1 / span 5; }
+
 .card .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .82rem; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge {
