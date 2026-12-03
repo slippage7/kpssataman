@@ -5,7 +5,7 @@
     { id: 'kamuilan', ad: 'Kamu İlan Sitesi', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'KPSS ile yapılan kamu personel alımı ilanları.' },
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İK Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kurumların işe alım ilanları ve başvuruları.' },
     { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi dahil açık işler. KPSS şartı olduğu doğrulanmadıkça KPSS ilanı sayılmaz.' },
-    { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/', not: 'KPSS merkezi yerleştirme tercih kılavuzları ve sonuçları. Doğrudan kurum alımlarından ayrı değerlendirilir.' },
+    { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezi yerleştirme tercih kılavuzları ve sonuçları. Doğrudan kurum alımlarından ayrı değerlendirilir.' },
     { id: 'resmigazete', ad: 'Resmi Gazete İlanlar', kurum: 'Resmi Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmi Gazete\'de yayımladığı ilanlar.' }
   ];
   var LEVELS = { lisans: 'Lisans', onlisans: 'Önlisans', orta: 'Ortaöğretim' };
