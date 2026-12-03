@@ -1,0 +1,128 @@
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Kariyer Kapısı - Rss Linki Al</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Kariyer Kapısı" />
+    <meta name="author" content="" />
+    <link href="https://fonts.googleapis.com/css?family=Montserrat&display=swap" rel="stylesheet" />
+    <!-- Custom styles for this template-->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/lib/jquery/dist/jquery.min.o1o13a6vjx.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.493y06b0oq.js"></script>
+    <style>
+        body {
+            font-family: Montserrat
+        }
+
+        a:hover {
+            text-decoration: none;
+        }
+
+        .select2-container {
+            border: 1px solid #aaa;
+        }
+
+        #ifrm {
+            width: 350px;
+            height: 280px;
+            object-fit: contain;
+        }
+    </style>
+
+    <script src="/lib/select2/select2.min.md5iraasws.js"></script>
+    <link href="/lib/select2/select2.min.pbzy9w8b7w.css" rel="stylesheet" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="container" style="padding-left: 1px; padding-right: 0px; margin-right: 0px; margin-left: 2px; max-width: 98%;">
+            <div style="width: 100%; text-align: center">
+                <br />
+                <a href="/isealim">
+                    <img src="/img/logokariyerkapisi.png" style="height: 55px; padding-left: 15px; padding-top: 10px;" />
+                </a>
+                <br />
+                <br />
+                <h6 class="m-0 font-weight-bold text-primary">GÜNCEL İLANLARI SİTENE EKLE</h6>
+                <br /><br />
+            </div>
+            <div class="row">
+                <div class="col-12 mx-auto"></div>
+            </div>
+            <form method="post">
+                <div class="row mb-1">
+                    <div class="col-3 text-right">Kurum :</div>
+                    <div class="col-3">
+                        <select id="ddl_Kurum" style="width: 100%" class="form-control select2" multiple>
+                        </select>
+                    </div>
+
+                    <div class="col-1 text-right">İlan Türü :</div>
+                    <div class="col-3">
+                        <select id="ddl_IlanTuru" style="width: 100%" class="form-control small select2">
+                            <option selected="selected" value="0"> İlan Türünü Seçiniz</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-3 text-right">İl :</div>
+                    <div class="col-3">
+                        <select id="ddl_Il" style="width: 100%" class="form-control small select2">
+                            <option selected="selected" value="0"> İl Se&#231;iniz</option>
+                        </select>
+                    </div>
+
+                    <div class="col-1 text-right">Arama :</div>
+                    <div class="col-3">
+                        <input type="text" id="txt_SearchMetin" style="width: 100%" placeholder="Kelime İle Ara" class="form-control small text" />
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-3"></div>
+                    <div class="col-1">
+                        <button id="rssGetir" type="button" class=" btn btn-primary w-100">RSS'i getir</button>
+                    </div>
+                    <div class="col-2">
+                        <button id="htmlhazirla" type="button" class="btn btn-primary w-100">RSS Linkini oluştur</button>
+                    </div>
+
+                </div>
+                <div class="row mb-1">
+                    <div class="col-3 text-right">RSS Linki :</div>
+                    <div class="col-6">
+                        <textarea id="JSsi" rows="5" style="width: 99%" disabled></textarea>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-12">
+                        <hr />
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-3 text-right">Önemli Açıklama :</div>
+                    <div class="col-6">
+                        <b style="color:black">RSS üzerinden alınan bilgilerin <i>RSS Tasarım Kılavuzu</i>'nda belirtilen tasarım standartlarına sahip olması gerekmektedir.</b>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-3 text-right"></div>
+                    <div class="col-3">
+                        <a href="https://kariyerkapisi.gov.tr/Ups/Evraklar/Kariyer_Kapisi_RSS_Tasarim_Kilavuzu.pdf" class="btn btn-success w-100">RSS Tasarım Kılavuzu</a>
+                    </div>
+                </div>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8IYzMaIU_ChLhus6hnFk3V3nvr_N0Qbvnqqm5iPpw4mdJRrfFOsfq4HRHBsmniSQa3TgON6VnRq4bIb2eGB8DBReg8wIxeoefd2tBMDIz27QzEbksjdC0-kntD3m7QhauGCbqbtXC90rq54A-ZSAJuI" /></form>
+        </div>
+    </form>
+
+
+</body>
+
+<script src="/js/Infrastructure.ncmia0gyd4.js" type="text/javascript"></script>
+<script src="/js/RSS/RssLinkiAl.t3kh3062ko.js" type="text/javascript"></script>
+
+</html>
