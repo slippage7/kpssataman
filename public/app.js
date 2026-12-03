@@ -80,8 +80,8 @@
   function renderUygun() {
     var box = $('list-uygun'); box.textContent = '';
     var score = num(state.score);
-    if (score === null) { box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Puanınız ve öğrenim düzeyinizle eşleşen, koşulları doğrulanmış ilanlar burada listelenir.')); return; }
-    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda sistemde doğrulanmış ve listelenebilir bir ilan kaydı bulunmuyor. Bu durum, kurumların ilan yayımlamadığı anlamına gelmez. Güncel duyurular için resmî kaynakları kontrol edin.'); return; }
+    if (score === null) { box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz ve puan türünüzle eşleşen ilanlar burada listelenir.')); return; }
+    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda sistemde doğrulanmış ve listelenebilir bir ilan kaydı yok. Bu, kamu kurumlarının ilan yayımlamadığı anlamına gelmez. Güncel duyurular için resmî kaynakları inceleyin.'); return; }
     var rows = state.ilanlar.filter(function (i) {
       if (!isActive(i)) return false;
       // Eğitim ve puan türü açıkça eşleşmiyorsa ilanı 'uygun' diye göstermeyiz.
@@ -89,7 +89,7 @@
       if (typeof i.tabanPuan === 'number' && score < i.tabanPuan) return false;
       return true;
     }).sort(sortByDeadline);
-    if (!rows.length) { box.appendChild(el('div', 'empty', 'Seçtiğiniz öğrenim düzeyi ve puan türüyle eşleşen bir ilan bulunamadı. Diğer duyuruları görmek için arama ölçütlerinizi değiştirebilir veya resmî kaynakları inceleyebilirsiniz.')); return; }
+    if (!rows.length) { box.appendChild(el('div', 'empty', 'Seçtiğiniz öğrenim düzeyi ve puan türüyle eşleşen bir ilan bulunamadı. Diğer duyurular için arama ölçütlerinizi değiştirebilir veya resmî kaynakları inceleyebilirsiniz.')); return; }
     box.appendChild(el('p', 'hint', rows.length + ' ilan ölçütlerinizle eşleşti. Son başvuru tarihi yaklaşan ilanlar önce gösteriliyor.'));
     rows.forEach(function (i) { box.appendChild(card(i, score)); });
   }
@@ -109,7 +109,7 @@
       }
       return true;
     }).sort(sortByDeadline);
-    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda sistemde doğrulanmış ve listelenebilir bir ilan kaydı bulunmuyor. Bu durum, kurumların ilan yayımlamadığı anlamına gelmez. Güncel duyurular için resmî kaynakları kontrol edin.'); return; }
+    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda sistemde doğrulanmış ve listelenebilir bir ilan kaydı yok. Bu, kamu kurumlarının ilan yayımlamadığı anlamına gelmez. Güncel duyurular için resmî kaynakları inceleyin.'); return; }
     if (!rows.length) { box.appendChild(el('div', 'empty', 'Aramanızla eşleşen ilan bulunamadı. Arama ölçütlerinizi değiştirebilirsiniz.')); return; }
     box.appendChild(el('p', 'hint', rows.length + ' aktif ilan listeleniyor.'));
     rows.forEach(function (i) { box.appendChild(card(i, score)); });
@@ -119,7 +119,7 @@
     var box = $(containerId); box.textContent = '';
     var rows = state.ilanlar.filter(predicate).sort(sortByDeadline);
     if (!rows.length) { box.appendChild(el('div', 'empty', emptyText)); return; }
-    box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmî duyurusundan kontrol edin.'));
+    box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmî duyurusundan doğrulayın.'));
     rows.forEach(function (i) { box.appendChild(card(i, null)); });
   }
 
@@ -127,20 +127,20 @@
     renderFilteredList('list-merkezi', function (i) {
       var date = i.yayinTarihi ? new Date(i.yayinTarihi).getTime() : 0;
       return (i.kaynak === 'osym' || /merkez[iî] (yerleştirme|atama)|tercih kılavuzu/i.test(i.baslik || '')) && date >= Date.now() - 90 * 86400000;
-    }, 'Son 90 gün içinde yayımlanmış, doğrulanmış bir ÖSYM merkezî yerleştirme kaydı bulunmuyor. En güncel bilgi için ÖSYM’nin resmî duyurularını kontrol edin.');
+    }, 'Son 90 gün içinde yayımlanmış bir ÖSYM merkezî yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmî duyurularını inceleyin.');
   }
 
   function renderIskur() {
     renderFilteredList('list-iskur', function (i) { return i.kaynak === 'iskur'; },
-      'Şu anda sistemde listelenebilen bir İŞKUR ilanı bulunmuyor. Güncel açık iş ilanları için İŞKUR’un resmî internet sitesini ziyaret edin.');
+      'Şu anda listelenebilen bir İŞKUR ilanı yok. Güncel açık iş ilanları için İŞKUR’un resmî internet sitesini ziyaret edin.');
   }
 
   function sourceStatusText(status) {
     var message = String(status && status.mesaj || '');
     if (/403/.test(message)) return 'Kaynağa erişim sağlanamadı (HTTP 403).';
     if (/timeout|timed out|aborted/i.test(message)) return 'Zaman aşımı nedeniyle kaynağa erişilemedi.';
-    if (/ilan servisine erişilemiyor/i.test(message)) return 'Site açıldı ancak ilan servisine ulaşılamadı.';
-    if (/Kariyer Kapısı ilan servisine erişildi/i.test(message)) return 'Kariyer Kapısı ilan servisine erişim sağlandı.';
+    if (/ilan servisine erişilemiyor/i.test(message)) return 'Siteye erişildi ancak ilan servisine ulaşılamadı.';
+    if (/Kariyer Kapısı ilan servisine erişildi/i.test(message)) return 'Kariyer Kapısı ilan servisine erişilebildi.';
     if (/ilan listesi okunamadı/i.test(message)) return 'Siteye erişildi ancak ilan listesi okunamadı.';
     if (/Arşiv tarandı/i.test(message)) return 'ÖSYM arşivi tarandı; son 90 gün içinde yeni bir KPSS duyurusu bulunamadı.';
     var count = message.match(/^(\d+) bağlantı bulundu$/);
@@ -160,7 +160,7 @@
       c.appendChild(el('p', 'hint source-description', s.not));
       var status = state.kaynaklar.find(function (x) { return x.id === s.id; });
       if (status) {
-        c.appendChild(el('span', 'source-status-label', 'Son kaynak kontrolü'));
+        c.appendChild(el('span', 'source-status-label', 'Son kontrol durumu'));
         c.appendChild(el('p', 'badge source-status ' + (status.durum === 'ok' ? 'ok' : 'warn'), sourceStatusText(status)));
       }
       var a = el('a', 'go', 'Resmî sayfayı aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
