@@ -78,7 +78,7 @@ function extract(html, src) {
     let url;
     try { url = new URL(m[1], src.base).toString(); } catch { continue; }
     if (/^(mailto|tel|javascript):/i.test(url) || seen.has(url)) continue;
-    if (/\.(xls|xlsx|doc|docx|pdf|zip|rar|png|jpe?g)(\?|$)/i.test(url)) continue; // dosya bağlantıları ilan değildir
+    if (/\.(xls|xlsx|doc|docx|zip|rar|png|jpe?g)(\?|$)/i.test(url)) continue; // dosya bağlantıları ilan değildir
     seen.add(url);
     out.push({
       id: createHash('sha1').update(src.id + url).digest('hex').slice(0, 12),
