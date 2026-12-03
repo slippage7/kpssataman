@@ -68,14 +68,13 @@
   }
 
   function sourceFallback(container, text) {
-    container.appendChild(el('div', 'empty', text));
-    SOURCES.forEach(function (s) {
-      var c = el('article', 'card');
-      c.appendChild(el('h3', null, s.ad));
-      c.appendChild(el('p', 'hint', s.not));
-      var a = el('a', 'go', 'Kaynağa git'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      c.appendChild(a); container.appendChild(c);
-    });
+    var empty = el('div', 'empty');
+    empty.appendChild(el('p', null, text));
+    var button = el('button', 'empty-action', 'Resmî kaynakları incele');
+    button.type = 'button';
+    button.addEventListener('click', function () { showTab('kaynak'); });
+    empty.appendChild(button);
+    container.appendChild(empty);
   }
 
   function renderUygun() {
@@ -166,10 +165,11 @@
   function paintTypes() {
     document.querySelectorAll('#types button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.level === state.level ? 'true' : 'false'); });
     $('score-label').textContent = 'KPSS puanınız (' + state.pt + ')';
+    $('results-point').textContent = state.pt;
   }
 
   function showTab(name) {
-    document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'); });
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'); });
     ['uygun', 'tum', 'merkezi', 'iskur', 'kaynak'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
   }
@@ -184,7 +184,7 @@
     });
     $('score').addEventListener('input', function () { state.score = this.value; save(); renderUygun(); renderTum(); });
     ['q', 'f-level', 'f-src'].forEach(function (id) { $(id).addEventListener('input', renderTum); });
-    document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
     renderKaynak(); renderUygun(); renderTum(); renderMerkezi(); renderIskur();
     var h = (location.hash || '').replace('#', '');
     if (['uygun', 'tum', 'merkezi', 'iskur', 'kaynak'].indexOf(h) > -1) showTab(h);
