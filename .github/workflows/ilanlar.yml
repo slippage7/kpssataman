@@ -9,6 +9,10 @@ on:
       - "scripts/**"
       - ".github/workflows/ilanlar.yml"
 
+concurrency:
+  group: ilan-guncelleme
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
