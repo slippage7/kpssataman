@@ -11,6 +11,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kpssataman-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,13 +29,19 @@
       <span class="brand-mark" aria-hidden="true"><span>K</span></span>
       <span class="brand-lockup"><span class="brand-name">KPSS <strong>ATAMAN</strong></span><span class="brand-caption">Kamu personeli ilanlarını takip edin</span></span>
     </a>
-    <nav aria-label="Ana menü" id="tabs">
-      <button type="button" data-tab="uygun" aria-pressed="true">Bana uygun ilanlar</button>
-      <button type="button" data-tab="tum" aria-pressed="false">Tüm ilanlar</button>
-      <button type="button" data-tab="merkezi" aria-pressed="false">Merkezî yerleştirmeler</button>
-      <button type="button" data-tab="iskur" aria-pressed="false">İŞKUR iş ilanları</button>
-      <button type="button" data-tab="kaynak" aria-pressed="false">Resmî kaynaklar</button>
-    </nav>
+    <div class="top-actions">
+      <nav aria-label="Ana menü" id="tabs">
+        <button type="button" data-tab="uygun" aria-pressed="true">Bana uygun ilanlar</button>
+        <button type="button" data-tab="tum" aria-pressed="false">Tüm ilanlar</button>
+        <button type="button" data-tab="merkezi" aria-pressed="false">Merkezî yerleştirmeler</button>
+        <button type="button" data-tab="iskur" aria-pressed="false">İŞKUR iş ilanları</button>
+        <button type="button" data-tab="kaynak" aria-pressed="false">Resmî kaynaklar</button>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Koyu temaya geç" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Koyu tema</span>
+      </button>
+    </div>
   </div>
 </header>
 
