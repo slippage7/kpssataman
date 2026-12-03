@@ -162,6 +162,37 @@
     });
   }
 
+  function setTheme(theme, persist) {
+    var isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    var toggle = $('theme-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      toggle.setAttribute('aria-label', isDark ? 'Açık temaya geç' : 'Koyu temaya geç');
+      var icon = toggle.querySelector('.theme-icon');
+      var label = toggle.querySelector('.theme-label');
+      if (icon) icon.textContent = isDark ? '☀' : '☾';
+      if (label) label.textContent = isDark ? 'Açık tema' : 'Koyu tema';
+    }
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B1220' : '#1E3A8A');
+    if (persist) {
+      try { localStorage.setItem('kpssataman-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+  }
+
+  function initTheme() {
+    var preferred = 'light';
+    try {
+      preferred = localStorage.getItem('kpssataman-theme') === 'dark' ? 'dark' : 'light';
+    } catch (e) {}
+    setTheme(preferred, false);
+    $('theme-toggle').addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
   function paintTypes() {
     document.querySelectorAll('#types button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.level === state.level ? 'true' : 'false'); });
     $('score-label').textContent = 'KPSS puanınız (' + state.pt + ')';
@@ -176,6 +207,7 @@
 
   function init() {
     load();
+    initTheme();
     $('score').value = state.score;
     paintTypes();
     SOURCES.forEach(function (s) { var o = el('option', null, s.ad); o.value = s.id; $('f-src').appendChild(o); });
