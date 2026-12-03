@@ -1,0 +1,387 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+        <title>TÜRKİYE CUMHURİYETİ CUMHURBAŞKANLIĞI</title>
+        <meta name="robots" content="noindex">
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: #d5ebf9;
+        background-position: top center;
+        background-position-y: -57px;
+        background-size: cover;
+      }
+
+      .right-pane {
+        background: #ffffff 0% 0% no-repeat padding-box;
+        box-shadow: 0px -2px 5px 0px #00000029;
+        border-top: 5px solid #187cb8;
+        border-bottom: 5px solid #187cb8;
+        opacity: 0.95;
+        padding-bottom: 10px;
+        padding-top: 30px;
+        border-radius: 4px;
+        margin-top: 100px;
+        height: calc(100vh - 300px);
+      }
+
+      .logo {
+        margin-top: 40px;
+        zoom: 65%;
+      }
+
+      .txtErrorCode {
+        font-size: 24px;
+        margin-bottom: 30px;
+      }
+
+      .txtExp {
+        font-size: 18px;
+      }
+
+      .login-panel {
+        padding: 30px;
+      }
+
+      .newLine {
+        display: block;
+      }
+
+      .footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 60px;
+        line-height: 0px;
+        background-color: #187cb8;
+        right: 0;
+        left: 0;
+      }
+
+      .footer div > a {
+        padding-right: 30px;
+        color: #fff;
+        font-size: 16px;
+      }
+
+      .footer div > a:last-child {
+        padding-right: 0;
+      }
+
+      @media screen and (max-width: 767px) {
+        .will-be-md-12 {
+          -ms-flex: 0 0 100%;
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+
+        .will-be-md-9 {
+          -ms-flex: 0 0 75%;
+          flex: 0 0 75%;
+          max-width: 75%;
+        }
+
+        .will-be-md-6 {
+          -ms-flex: 0 0 50%;
+          flex: 0 0 50%;
+          max-width: 50%;
+        }
+
+        .will-be-md-3 {
+          -ms-flex: 0 0 25%;
+          flex: 0 0 25%;
+          max-width: 25%;
+        }
+
+        .will-be-offset-md-0 {
+          margin-left: 0;
+        }
+
+        .right-pane {
+          padding-bottom: 10px;
+          padding-top: 20px;
+          margin-top: 45px;
+          height: calc(100vh - 150px);
+        }
+
+        .logo {
+          margin-top: 50px;
+          zoom: 35%;
+        }
+
+        .txtErrorCode {
+          font-size: 18px;
+          margin-bottom: 50px;
+        }
+
+        .txtExp {
+          font-size: 14px;
+        }
+
+        .login-panel {
+          padding: 30px 20px;
+        }
+
+        .newLine {
+          display: inline;
+        }
+      }
+
+      @media screen and (min-width: 768px) {
+        .container-fluid {
+          margin: 0;
+          position: absolute;
+          top: 10%;
+          -ms-transform: translateY(-10%);
+          transform: translateY(-10%);
+        }
+      }
+
+      @media only screen and (min-width: 768px) and (max-width: 1023px) {
+        .will-be-md-12 {
+          -ms-flex: 0 0 100%;
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+
+        .will-be-md-9 {
+          -ms-flex: 0 0 75%;
+          flex: 0 0 75%;
+          max-width: 75%;
+        }
+
+        .will-be-md-6 {
+          -ms-flex: 0 0 50%;
+          flex: 0 0 50%;
+          max-width: 50%;
+        }
+
+        .will-be-md-3 {
+          -ms-flex: 0 0 25%;
+          flex: 0 0 25%;
+          max-width: 25%;
+        }
+
+        .will-be-offset-md-0 {
+          margin-left: 0;
+        }
+
+        .right-pane {
+          padding-bottom: 10px;
+          padding-top: 20px;
+          margin-top: 45px;
+          height: calc(100vh - 150px);
+        }
+
+        .logo {
+          margin-top: 50px;
+          zoom: 35%;
+        }
+
+        .txtErrorCode {
+          font-size: 18px;
+          margin-bottom: 50px;
+        }
+
+        .txtExp {
+          font-size: 14px;
+        }
+
+        .login-panel {
+          padding: 30px 20px;
+        }
+      }
+
+      @media only screen and (min-width: 1023px) and (max-width: 1366px) {
+        .will-be-md-12 {
+          -ms-flex: 0 0 100%;
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+
+        .will-be-md-9 {
+          -ms-flex: 0 0 75%;
+          flex: 0 0 75%;
+          max-width: 75%;
+        }
+
+        .will-be-md-6 {
+          -ms-flex: 0 0 50%;
+          flex: 0 0 50%;
+          max-width: 50%;
+        }
+
+        .will-be-md-3 {
+          -ms-flex: 0 0 25%;
+          flex: 0 0 25%;
+          max-width: 25%;
+        }
+
+        .will-be-offset-md-0 {
+          margin-left: 0;
+        }
+
+        .right-pane {
+          padding-bottom: 10px;
+          padding-top: 10px;
+          margin-top: 100px;
+          height: calc(100vh - 300px);
+        }
+
+        .logo {
+          margin-top: 40px;
+          zoom: 70%;
+        }
+
+        .txtErrorCode {
+          font-size: 30px;
+          margin-bottom: 50px;
+        }
+
+        .txtExp {
+          font-size: 20px;
+        }
+
+        .login-panel {
+          padding: 50px 30px;
+        }
+      }
+
+      @media screen and (max-height: 736px) {
+        .right-pane {
+          padding-bottom: 10px;
+          padding-top: 20px;
+          margin-top: 45px;
+          height: calc(100vh - 150px);
+        }
+
+        .logo {
+          margin-top: 50px;
+          zoom: 35%;
+        }
+
+        .txtErrorCode {
+          font-size: 18px;
+          margin-bottom: 50px;
+        }
+
+        .txtExp {
+          font-size: 13px;
+        }
+
+        .login-panel {
+          padding: 0px 20px;
+        }
+      }
+
+      @media screen and (min-height: 0px) and (max-height: 480px) {
+        .right-pane {
+          padding-bottom: 10px;
+          padding-top: 20px;
+          margin-top: 45px;
+          height: calc(100vh - 150px);
+        }
+
+        .logo {
+          margin-top: 50px;
+          zoom: 35%;
+        }
+
+        .txtErrorCode {
+          font-size: 18px;
+          margin-bottom: 5px;
+        }
+
+        .txtExp {
+          font-size: 9px;
+        }
+
+        .login-panel {
+          padding: 5px 5px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="offset-md-3 col-md-6 will-be-offset-md-0 will-be-md-12">
+          <section class="right-pane">
+            <div class="logo text-center">
+              <img
+                alt="TÜRKİYE CUMHURİYETİ CUMHURBAŞKANLIĞI"
+                src="data:image/png;base64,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"
+              />
+            </div>
+            <div class="pnlExplanation">
+              <div class="row">
+                <div class="col-md-12">
+                  <br />
+                  <section class="login-panel">
+                    <div>
+                      <p class="text-center txtExp">
+                        <span
+                          >Bu sayfaya erişiminiz engellenmiştir. Lütfen geçerli
+                          bir URL girdiğinizden emin olunuz.</span
+                        >
+                      </p>
+					   <p class="text-center txtExp" style="font-size: 16px">
+                        <span class="newLine"
+                          >Bir hata sonucu bu sayfa ile karşılaştığınızı
+                          düşünüyorsanız erişmeye çalıştığınız <b>URL</b>’i,
+                          aşağıdaki <b>hata kodunu</b> ve <b>tarihi</b>
+                          <b style="color: #187cb8">ydb.hata@tccb.gov.tr</b> adresine e-posta
+                          göndererek iletebilirsiniz.</span
+                        >
+                      </p>
+                      <p class="text-center txtExp" style="font-size: 16px">
+                       <b>Hata Kodu:</b> 9593275641554815405
+                      <p class="text-center txtExp" style="font-size: 16px"> 
+                       <b>Tarih: </b>
+                      <script>
+                        date = new Date().toLocaleDateString();
+                        document.write(date);
+                      </script>
+                      </p>
+                      </p>
+                      <p class="text-center txtExp">
+                        <span
+                          >Ana sayfaya dönmek için
+                          <a id="linkHome" style="color: #187cb8">tıklayınız.</a></span
+                    </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="text-center" style="margin-top: 30px">
+        <a href="https://cbiko.gov.tr/"><img />Anasayfa</a>
+        <a href="https://cbiko.gov.tr/haberler"><img />Haberler</a>
+        <a href="https://cbiko.gov.tr/basin-aciklamalari"
+          ><img />Basın Açıklamaları</a
+        >
+        <a href="https://cbiko.gov.tr/iletisim"><img />İletişim</a>
+      </div>
+    </footer>
+    <script>
+      var linkHome = document.getElementById("linkHome");
+      linkHome.href = window.location.origin;
+    </script>
+  </body>
+</html>
