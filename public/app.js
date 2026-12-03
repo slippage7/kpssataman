@@ -6,7 +6,7 @@
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İK Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kurumların personel alım ilanları ve başvuru süreçleri.' },
     { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dâhil olmak üzere yayımlanan açık iş ilanları.' },
     { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezî yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular, kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
-    { id: 'resmigazete', ad: 'Resmî Gazete İlanları', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmi Gazete\'de yayımladığı ilanlar.' }
+    { id: 'resmigazete', ad: 'Resmî Gazete İlanları', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmî Gazete\'de yayımladığı ilanlar.' }
   ];
   var LEVELS = { lisans: 'Lisans', onlisans: 'Ön lisans', orta: 'Ortaöğretim' };
   var KEY = 'kpssataman-v1';
@@ -136,22 +136,36 @@
       'Şu anda listelenebilen İŞKUR kaydı bulunmuyor. Açık iş ilanlarını İŞKUR’un resmî internet sitesinden inceleyebilirsiniz.');
   }
 
+  function sourceStatusText(status) {
+    var message = String(status && status.mesaj || '');
+    if (/403/.test(message)) return 'Kaynağa erişim engellendi (HTTP 403).';
+    if (/timeout|timed out|aborted/i.test(message)) return 'Zaman aşımı nedeniyle kaynağa erişilemedi.';
+    if (/ilan servisine erişilemiyor/i.test(message)) return 'Site açıldı ancak ilan servisine erişilemedi.';
+    if (/ilan listesi okunamadı/i.test(message)) return 'Siteye erişildi ancak ilan listesi okunamadı.';
+    return message || 'Kaynağın tarama durumu henüz bildirilmedi.';
+  }
+
   function renderKaynak() {
     var box = $('list-kaynak'); box.textContent = '';
     SOURCES.forEach(function (s) {
       var c = el('article', 'card');
+      c.classList.add('source-card');
       c.appendChild(el('h3', null, s.ad));
-      c.appendChild(el('p', 'hint', s.kurum + ' · ' + s.not));
+      c.appendChild(el('p', 'meta source-meta', s.kurum));
+      c.appendChild(el('p', 'hint source-description', s.not));
       var status = state.kaynaklar.find(function (x) { return x.id === s.id; });
-      if (status) c.appendChild(el('p', 'badge ' + (status.durum === 'ok' ? 'ok' : 'warn'), status.mesaj));
-      var a = el('a', 'go', 'Siteye git'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      if (status) {
+        c.appendChild(el('span', 'source-status-label', 'Tarama durumu'));
+        c.appendChild(el('p', 'badge source-status ' + (status.durum === 'ok' ? 'ok' : 'warn'), sourceStatusText(status)));
+      }
+      var a = el('a', 'go', 'Resmî siteye git'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       c.appendChild(a); box.appendChild(c);
     });
   }
 
   function paintTypes() {
     document.querySelectorAll('#types button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.level === state.level ? 'true' : 'false'); });
-    $('score-label').textContent = 'KPSS puanım (' + state.pt + ')';
+    $('score-label').textContent = 'KPSS puanınız (' + state.pt + ')';
   }
 
   function showTab(name) {
