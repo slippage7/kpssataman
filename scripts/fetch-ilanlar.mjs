@@ -13,6 +13,9 @@ const SOURCES = [
   { id: 'kamuilan', url: 'https://kamuilan.sbb.gov.tr/', base: 'https://kamuilan.sbb.gov.tr/' },
   { id: 'kariyerkapisi', url: 'https://kariyerkapisi.gov.tr/isealim', base: 'https://kariyerkapisi.gov.tr/' },
   { id: 'iskur', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', base: 'https://esube.iskur.gov.tr/Istihdam/' },
+  // ÖSYM'nin KPSS'ye özel duyuru arşivi; genel ana sayfadan daha hedefli.
+  { id: 'osym', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', base: 'https://www.osym.gov.tr/', pattern: /kpss.*(tercih|yerleştirme|kadro|pozisyon)|((tercih|yerleştirme).*)kpss/i },
+  { id: 'resmigazete', url: 'https://www.resmigazete.gov.tr/ilanlar', base: 'https://www.resmigazete.gov.tr/', pattern: /(personel|memur|işçi|sözleşmeli|kamu görevlisi|kadro|alım|istihdam)/i },
 ];
 
 const KEYWORDS = /(alım|alımı|ilan|personel|kadro|sözleşmeli|işçi|memur|sınav)/i;
@@ -49,7 +52,8 @@ function extract(html, src) {
   const seen = new Set();
   for (const m of html.matchAll(/<a\s[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     const text = stripTags(m[2]);
-    if (text.length < 20 || text.length > 300 || !KEYWORDS.test(text)) continue;
+    const relevance = src.pattern || KEYWORDS;
+    if (text.length < 12 || text.length > 300 || !relevance.test(text)) continue;
     let url;
     try { url = new URL(m[1], src.base).toString(); } catch { continue; }
     if (/^(mailto|tel|javascript):/i.test(url) || seen.has(url)) continue;
@@ -131,11 +135,11 @@ async function main() {
         ornekler: items.slice(0, 5).map((i) => ({ baslik: i.baslik, url: i.url })),
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      console.log(`${src.id}: ${items.length} ilan bağlantısı (HTTP ${res.status}, ${html.length} bayt)`);
+      console.log(`${src.id}: ${items.length} ilgili bağlantı (HTTP ${res.status}, ${html.length} bayt)`);
       found.push(...items);
       okCount++;
     } catch (err) {
-      report.push({ kaynak: src.id, hata: String(err.message) });
+      report.push({ kaynak: src.id, url: src.url, hata: String(err.message) });
       console.error(`${src.id}: alınamadı -> ${err.message}`);
     }
   }
