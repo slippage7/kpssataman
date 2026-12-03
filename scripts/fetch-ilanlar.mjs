@@ -1,0 +1,120 @@
+// Kaynak sitelerden ilanları çeker, public/data/ilanlar.json dosyasına yazar.
+// Çalıştırma: node scripts/fetch-ilanlar.mjs   (Node 20+)
+// Ham sayfalar debug/ klasörüne kaydedilir; bir kaynak bozulursa buradan ayarlanır.
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const OUT = 'public/data/ilanlar.json';
+const MANUEL = 'data/manuel.json';
+const UA = 'Mozilla/5.0 (compatible; KPSSAtamanBot/1.0; +https://kpssataman.vercel.app)';
+
+// Her kaynak: ilan listesi sayfası ve bağlantıların süzüleceği anahtar kelimeler.
+const SOURCES = [
+  { id: 'kamuilan', url: 'https://kamuilan.sbb.gov.tr/', base: 'https://kamuilan.sbb.gov.tr/' },
+  { id: 'kariyerkapisi', url: 'https://kariyerkapisi.gov.tr/isealim', base: 'https://kariyerkapisi.gov.tr/' },
+  { id: 'iskur', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', base: 'https://esube.iskur.gov.tr/Istihdam/' },
+];
+
+const KEYWORDS = /(alım|alımı|ilan|personel|kadro|sözleşmeli|işçi|memur|sınav)/i;
+const tr = (s) => s.toLocaleLowerCase('tr');
+
+const stripTags = (s) => s.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"')
+  .replace(/\s+/g, ' ').trim();
+
+function levelOf(text) {
+  const t = tr(text);
+  if (/ön\s?lisans/.test(t)) return 'onlisans';
+  if (/ortaöğretim|lise\b/.test(t)) return 'orta';
+  if (/lisans/.test(t)) return 'lisans';
+  return null;
+}
+function pointTypeOf(text) {
+  const m = text.match(/\bKPSS\s*P\s?(\d{1,3})\b/i) || text.match(/\bP\s?(3|93|94|\d{1,2})\b/);
+  return m ? 'P' + m[1] : null;
+}
+function cutoffOf(text) {
+  const m = text.match(/\b([5-9]\d)[,.](\d{1,3})\b/);
+  return m ? parseFloat(m[1] + '.' + m[2]) : null;
+}
+function deadlineOf(text) {
+  const all = [...text.matchAll(/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/g)];
+  if (!all.length) return null;
+  const [, d, mo, y] = all[all.length - 1];
+  return `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+}
+
+function extract(html, src) {
+  const out = [];
+  const seen = new Set();
+  for (const m of html.matchAll(/<a\s[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const text = stripTags(m[2]);
+    if (text.length < 20 || text.length > 300 || !KEYWORDS.test(text)) continue;
+    let url;
+    try { url = new URL(m[1], src.base).toString(); } catch { continue; }
+    if (/^(mailto|tel|javascript):/i.test(url) || seen.has(url)) continue;
+    seen.add(url);
+    out.push({
+      id: createHash('sha1').update(src.id + url).digest('hex').slice(0, 12),
+      baslik: text,
+      kurum: null,
+      kaynak: src.id,
+      il: null,
+      kadro: null,
+      ogrenim: levelOf(text),
+      puanTuru: pointTypeOf(text),
+      tabanPuan: cutoffOf(text),
+      sonBasvuru: deadlineOf(text),
+      url,
+    });
+  }
+  return out;
+}
+
+async function readJson(path, fallback) {
+  try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; }
+}
+
+async function main() {
+  await mkdir('debug', { recursive: true });
+  const found = [];
+  let okCount = 0;
+
+  for (const src of SOURCES) {
+    try {
+      const res = await fetch(src.url, { headers: { 'user-agent': UA, 'accept-language': 'tr-TR,tr;q=0.9' }, redirect: 'follow' });
+      const html = await res.text();
+      await writeFile(`debug/${src.id}.html`, html);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const items = extract(html, src);
+      console.log(`${src.id}: ${items.length} ilan bağlantısı (HTTP ${res.status}, ${html.length} bayt)`);
+      found.push(...items);
+      okCount++;
+    } catch (err) {
+      console.error(`${src.id}: alınamadı -> ${err.message}`);
+    }
+  }
+
+  const old = await readJson(OUT, { ilanlar: [] });
+  if (okCount === 0) {
+    console.error('Hiçbir kaynak alınamadı, mevcut veri korunuyor.');
+    return;
+  }
+
+  // Yeni bulunanlarla eski kayıtları birleştir; elle eklenenler her zaman girer.
+  const manuel = (await readJson(MANUEL, [])).map((i) => ({
+    id: i.id || createHash('sha1').update('manuel' + i.url).digest('hex').slice(0, 12),
+    kaynak: 'manuel',
+    ...i,
+  }));
+  const byId = new Map();
+  for (const i of [...old.ilanlar.filter((x) => x.kaynak !== 'manuel'), ...found, ...manuel]) byId.set(i.id, { ...byId.get(i.id), ...i });
+
+  const cutoff = Date.now() - 30 * 86400000;
+  const ilanlar = [...byId.values()].filter((i) => !i.sonBasvuru || new Date(i.sonBasvuru).getTime() >= cutoff);
+
+  await writeFile(OUT, JSON.stringify({ guncelleme: new Date().toISOString(), ilanlar }, null, 2) + '\n');
+  console.log(`Toplam ${ilanlar.length} ilan yazıldı.`);
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

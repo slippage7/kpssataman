@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPSS Ataman</title>
+<meta name="description" content="KPSS puanını gir, başvurabileceğin güncel kamu ilanlarını gör. Resmi kaynaklardaki ilanlar tek yerde.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <a class="brand" href="./">KPSS <span>Ataman</span></a>
+    <nav aria-label="Bölümler" id="tabs">
+      <button type="button" data-tab="uygun" aria-pressed="true">Bana uygun ilanlar</button>
+      <button type="button" data-tab="tum" aria-pressed="false">Tüm ilanlar</button>
+      <button type="button" data-tab="kaynak" aria-pressed="false">Resmi kaynaklar</button>
+    </nav>
+  </div>
+</header>
+
+<main class="inner">
+  <p class="status" id="status" role="status"></p>
+
+  <section id="tab-uygun" class="tab">
+    <div class="panel">
+      <h1>Puanına uygun ilanları bul</h1>
+      <div class="types" id="types" role="group" aria-label="Mezuniyet düzeyi">
+        <button type="button" data-level="lisans" data-pt="P3" aria-pressed="true">Lisans</button>
+        <button type="button" data-level="onlisans" data-pt="P93" aria-pressed="false">Önlisans</button>
+        <button type="button" data-level="orta" data-pt="P94" aria-pressed="false">Ortaöğretim</button>
+      </div>
+      <div class="field">
+        <label for="score" id="score-label">KPSS puanım (P3)</label>
+        <input id="score" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 78,250">
+      </div>
+      <p class="hint">Puanın yalnızca bu tarayıcıda saklanır. Başvurmadan önce ilan metnindeki puan türünü ve diğer şartları kontrol et.</p>
+    </div>
+    <div class="list" id="list-uygun"></div>
+  </section>
+
+  <section id="tab-tum" class="tab" hidden>
+    <div class="panel">
+      <h2>Güncel tüm ilanlar</h2>
+      <div class="filters">
+        <div class="field"><label for="q">Ara</label><input id="q" type="search" placeholder="Kurum, kadro veya il"></div>
+        <div class="field"><label for="f-level">Öğrenim</label>
+          <select id="f-level"><option value="">Hepsi</option><option value="lisans">Lisans</option><option value="onlisans">Önlisans</option><option value="orta">Ortaöğretim</option></select></div>
+        <div class="field"><label for="f-src">Kaynak</label><select id="f-src"><option value="">Hepsi</option></select></div>
+      </div>
+    </div>
+    <div class="list" id="list-tum"></div>
+  </section>
+
+  <section id="tab-kaynak" class="tab" hidden>
+    <div class="panel"><h2>Resmi kaynaklar</h2><p class="hint">Bu liste ilan çekilen kurum sitelerini gösterir. Başvurular her zaman ilgili kurumun kendi sisteminde yapılır.</p></div>
+    <div class="list" id="list-kaynak"></div>
+  </section>
+</main>
+
+<footer class="inner foot">
+  <p>KPSS Ataman resmi bir kurum sitesi değildir. İlanlar kamu kurumlarının sitelerinden derlenir; ilan metni ve başvuru şartları için ilgili bağlantıdaki resmi sayfa esastır.</p>
+  <p id="updated"></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

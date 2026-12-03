@@ -1,0 +1,35 @@
+name: İlanları güncelle
+
+on:
+  schedule:
+    - cron: "0 5,11,17 * * *"   # günde 3 kez (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: İlanları çek
+        run: node scripts/fetch-ilanlar.mjs
+      - name: Ham sayfaları sakla (hata ayıklama)
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
+          retention-days: 7
+      - name: Değişiklik varsa kaydet
+        run: |
+          if [ -n "$(git status --porcelain public/data/ilanlar.json)" ]; then
+            git config user.name "ilan-bot"
+            git config user.email "ilan-bot@users.noreply.github.com"
+            git add public/data/ilanlar.json
+            git commit -m "İlan listesi güncellendi"
+            git push
+          fi
