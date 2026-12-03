@@ -115,6 +115,25 @@
     rows.forEach(function (i) { box.appendChild(card(i, score)); });
   }
 
+  function renderFilteredList(containerId, predicate, emptyText) {
+    var box = $(containerId); box.textContent = '';
+    var rows = state.ilanlar.filter(predicate).sort(sortByDeadline);
+    if (!rows.length) { box.appendChild(el('div', 'empty', emptyText)); return; }
+    box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru şartları için resmî ilan metnini aç.'));
+    rows.forEach(function (i) { box.appendChild(card(i, null)); });
+  }
+
+  function renderMerkezi() {
+    renderFilteredList('list-merkezi', function (i) {
+      return i.kaynak === 'osym' || /merkezi (yerleştirme|atama)|tercih kılavuzu/i.test(i.baslik || '');
+    }, 'Şu an listelenebilen doğrulanmış ÖSYM kaydı yok. Merkezi yerleştirme duyuruları için ÖSYM kaynağını kontrol et.');
+  }
+
+  function renderIskur() {
+    renderFilteredList('list-iskur', function (i) { return i.kaynak === 'iskur'; },
+      'Şu an listelenebilen İŞKUR kaydı yok. Açık iş ilanları İŞKUR sitesinde ayrıca yayımlanır.');
+  }
+
   function renderKaynak() {
     var box = $('list-kaynak'); box.textContent = '';
     SOURCES.forEach(function (s) {
@@ -133,7 +152,7 @@
 
   function showTab(name) {
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'); });
-    ['uygun', 'tum', 'kaynak'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
+    ['uygun', 'tum', 'merkezi', 'iskur', 'kaynak'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
   }
 
@@ -148,9 +167,9 @@
     $('score').addEventListener('input', function () { state.score = this.value; save(); renderUygun(); renderTum(); });
     ['q', 'f-level', 'f-src'].forEach(function (id) { $(id).addEventListener('input', renderTum); });
     document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
-    renderKaynak(); renderUygun(); renderTum();
+    renderKaynak(); renderUygun(); renderTum(); renderMerkezi(); renderIskur();
     var h = (location.hash || '').replace('#', '');
-    if (['uygun', 'tum', 'kaynak'].indexOf(h) > -1) showTab(h);
+    if (['uygun', 'tum', 'merkezi', 'iskur', 'kaynak'].indexOf(h) > -1) showTab(h);
 
     fetch('data/ilanlar.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -160,7 +179,7 @@
           var t = new Date(d.guncelleme);
           if (!isNaN(t)) $('updated').textContent = 'Son güncelleme: ' + t.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' });
         }
-        renderUygun(); renderTum();
+        renderUygun(); renderTum(); renderMerkezi(); renderIskur(); renderMerkezi(); renderIskur();
       })
       .catch(function () {
         $('status').textContent = 'İlan listesi yüklenemedi. Kaynak sitelere doğrudan ulaşabilirsin.';
