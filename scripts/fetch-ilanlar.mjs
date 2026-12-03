@@ -83,6 +83,7 @@ function extract(html, src) {
     out.push({
       id: createHash('sha1').update(src.id + url).digest('hex').slice(0, 12),
       baslik: text,
+      yayinTarihi: dateFromTitle(text),
       kurum: null,
       kaynak: src.id,
       il: null,
@@ -159,6 +160,7 @@ async function main() {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       console.log(`${src.id}: ${items.length} ilgili bağlantı (HTTP ${res.status}, ${html.length} bayt)`);
       found.push(...items);
+      if (src.id !== 'kariyerkapisi') successfulSources.add(src.id);
       okCount++;
     } catch (err) {
       report.push({ kaynak: src.id, url: src.url, hata: String(err.message) });
@@ -213,6 +215,7 @@ async function main() {
     }).filter((i) => i.url && /^https?:/i.test(i.url));
     report.push({ kaynak: 'kariyerkapisi-api', http: res.status, bayt: text.length, tur: res.headers.get('content-type'), kayit: list.length, bulunanIlan: items.length, alanlar: list[0] ? Object.keys(list[0]) : null, ornekler: items.slice(0, 5).map((i) => ({ baslik: i.baslik, kurum: i.kurum, sonBasvuru: i.sonBasvuru, url: i.url })) });
     found.push(...items);
+    if (res.ok) successfulSources.add('kariyerkapisi');
     if (items.length) okCount++;
   } catch (err) {
     report.push({ kaynak: 'kariyerkapisi-api', hata: String(err.message), neden: err.cause ? `${err.cause.code || ''} ${err.cause.message || err.cause}`.trim() : null });
@@ -236,9 +239,11 @@ async function main() {
   for (const i of [...korunan, ...found, ...manuel]) byId.set(i.id, { ...byId.get(i.id), ...i });
 
   const cutoff = Date.now() - 30 * 86400000;
+  const osymCutoff = Date.now() - 90 * 86400000;
   const ilanlar = [...byId.values()]
     .filter((i) => i.url && !dosyaBaglantisi(i))
-    .filter((i) => !i.sonBasvuru || new Date(i.sonBasvuru).getTime() >= cutoff);
+    .filter((i) => !i.sonBasvuru || new Date(i.sonBasvuru).getTime() >= cutoff)
+    .filter((i) => i.kaynak !== 'osym' || (i.yayinTarihi && new Date(i.yayinTarihi).getTime() >= osymCutoff));
 
   const yeniVeri = found.length > 0 || manuel.length > 0;
   await writeFile(OUT, JSON.stringify({ guncelleme: yeniVeri ? new Date().toISOString() : old.guncelleme, ilanlar }, null, 2) + '\n');
