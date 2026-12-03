@@ -125,7 +125,8 @@
 
   function renderMerkezi() {
     renderFilteredList('list-merkezi', function (i) {
-      var date = i.yayinTarihi ? new Date(i.yayinTarihi).getTime() : 0;\n      return (i.kaynak === 'osym' || /merkezi (yerleştirme|atama)|tercih kılavuzu/i.test(i.baslik || '')) && date >= Date.now() - 90 * 86400000;
+      var date = i.yayinTarihi ? new Date(i.yayinTarihi).getTime() : 0;
+      return (i.kaynak === 'osym' || /merkezi (yerleştirme|atama)|tercih kılavuzu/i.test(i.baslik || '')) && date >= Date.now() - 90 * 86400000;
     }, 'Şu an listelenebilen doğrulanmış ÖSYM kaydı yok. Merkezi yerleştirme duyuruları için ÖSYM kaynağını kontrol et.');
   }
 
