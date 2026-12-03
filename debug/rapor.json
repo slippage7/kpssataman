@@ -42,10 +42,10 @@
     "kaynak": "iskur",
     "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
     "http": 200,
-    "bayt": 83400,
+    "bayt": 83373,
     "baslik": "Türkiye İş Kurumu - Açık İş İlanları",
     "scriptler": [
-      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350703631905895",
+      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350701263667304",
       "/ajaxpro/prototype.ashx",
       "/ajaxpro/core.ashx",
       "/ajaxpro/converter.ashx",
@@ -85,6 +85,7 @@
   },
   {
     "kaynak": "kariyerkapisi-api",
-    "hata": "fetch failed"
+    "hata": "fetch failed",
+    "neden": "UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: api.kariyerkapisi.gov.tr:443, timeout: 10000ms)"
   }
 ]
