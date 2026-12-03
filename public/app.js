@@ -2,11 +2,11 @@
   'use strict';
 
   var SOURCES = [
-    { id: 'kamuilan', ad: 'Kamu İlanları (SBB)', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'Kamu kurumlarının personel alım duyuruları.' },
-    { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İK Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kurumların personel alım ilanları ve başvuru süreçleri.' },
-    { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dâhil olmak üzere yayımlanan açık iş ilanları.' },
+    { id: 'kamuilan', ad: 'Kamu ilanları (SBB)', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'Kamu kurumlarının personel alım duyuruları.' },
+    { id: 'kariyerkapisi', ad: 'Kariyer Kapısı işe alım', kurum: 'Cumhurbaşkanlığı İnsan Kaynakları Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kurumların personel alım ilanları ve başvuru süreçleri.' },
+    { id: 'iskur', ad: 'İŞKUR açık iş ilanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dâhil olmak üzere yayımlanan açık iş ilanları.' },
     { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezî yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular, kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
-    { id: 'resmigazete', ad: 'Resmî Gazete İlanları', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmî Gazete\'de yayımladığı ilanlar.' }
+    { id: 'resmigazete', ad: 'Resmî Gazete ilanları', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmî Gazete\'de yayımladığı ilanlar.' }
   ];
   var LEVELS = { lisans: 'Lisans', onlisans: 'Ön lisans', orta: 'Ortaöğretim' };
   var KEY = 'kpssataman-v1';
@@ -43,7 +43,7 @@
     c.appendChild(el('h3', null, i.baslik || 'İlan'));
     var meta = el('div', 'meta');
     if (i.kurum) meta.appendChild(el('span', null, i.kurum));
-    if (i.yayinTarihi && !isNaN(new Date(i.yayinTarihi).getTime())) meta.appendChild(el('span', null, 'Yayımlanma tarihi: ' + new Date(i.yayinTarihi).toLocaleDateString('tr-TR')));
+    if (i.yayinTarihi && !isNaN(new Date(i.yayinTarihi).getTime())) meta.appendChild(el('span', null, 'Yayımlanma tarihi: ' + new Date(i.yayinTarihi).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })));
     if (i.il) meta.appendChild(el('span', null, i.il));
     if (i.kadro) meta.appendChild(el('span', null, 'Kadro: ' + i.kadro));
     c.appendChild(meta);
@@ -228,7 +228,11 @@
         state.kaynaklar = Array.isArray(d.kaynaklar) ? d.kaynaklar : [];
         if (d.guncelleme) {
           var t = new Date(d.guncelleme);
-          if (!isNaN(t)) $('updated').textContent = 'Son güncelleme: ' + t.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' });
+          if (!isNaN(t)) {
+            var dateText = t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+            var timeText = String(t.getHours()).padStart(2, '0') + '.' + String(t.getMinutes()).padStart(2, '0');
+            $('updated').textContent = 'Son güncelleme: ' + dateText + ', ' + timeText;
+          }
         }
         renderKaynak(); renderUygun(); renderTum(); renderMerkezi(); renderIskur();
       })
