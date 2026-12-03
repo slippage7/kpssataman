@@ -53,6 +53,7 @@ function extract(html, src) {
     let url;
     try { url = new URL(m[1], src.base).toString(); } catch { continue; }
     if (/^(mailto|tel|javascript):/i.test(url) || seen.has(url)) continue;
+    if (/\.(xls|xlsx|doc|docx|pdf|zip|rar|png|jpe?g)(\?|$)/i.test(url)) continue; // dosya bağlantıları ilan değildir
     seen.add(url);
     out.push({
       id: createHash('sha1').update(src.id + url).digest('hex').slice(0, 12),
@@ -78,22 +79,36 @@ async function readJson(path, fallback) {
 async function main() {
   await mkdir('debug', { recursive: true });
   const found = [];
+  const report = [];
   let okCount = 0;
 
   for (const src of SOURCES) {
     try {
       const res = await fetch(src.url, { headers: { 'user-agent': UA, 'accept-language': 'tr-TR,tr;q=0.9' }, redirect: 'follow' });
       const html = await res.text();
-      await writeFile(`debug/${src.id}.html`, html);
+      await writeFile(`debug/${src.id}.html`, html.slice(0, 150000));
+      const items = res.ok ? extract(html, src) : [];
+      report.push({
+        kaynak: src.id,
+        url: res.url,
+        http: res.status,
+        bayt: html.length,
+        baslik: (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.trim() || null,
+        scriptler: [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]).slice(0, 25),
+        baglantiSayisi: [...html.matchAll(/<a\s[^>]*href/gi)].length,
+        bulunanIlan: items.length,
+        ornekler: items.slice(0, 5).map((i) => ({ baslik: i.baslik, url: i.url })),
+      });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const items = extract(html, src);
       console.log(`${src.id}: ${items.length} ilan bağlantısı (HTTP ${res.status}, ${html.length} bayt)`);
       found.push(...items);
       okCount++;
     } catch (err) {
+      report.push({ kaynak: src.id, hata: String(err.message) });
       console.error(`${src.id}: alınamadı -> ${err.message}`);
     }
   }
+  await writeFile('debug/rapor.json', JSON.stringify(report, null, 2));
 
   const old = await readJson(OUT, { ilanlar: [] });
   if (okCount === 0) {

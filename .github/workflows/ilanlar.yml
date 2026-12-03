@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "0 5,11,17 * * *"   # günde 3 kez (UTC)
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/ilanlar.yml"
 
 permissions:
   contents: write
@@ -18,18 +22,13 @@ jobs:
           node-version: 22
       - name: İlanları çek
         run: node scripts/fetch-ilanlar.mjs
-      - name: Ham sayfaları sakla (hata ayıklama)
-        uses: actions/upload-artifact@v4
-        with:
-          name: debug
-          path: debug/
-          retention-days: 7
       - name: Değişiklik varsa kaydet
         run: |
-          if [ -n "$(git status --porcelain public/data/ilanlar.json)" ]; then
+          git add public/data/ilanlar.json debug/
+          if ! git diff --cached --quiet; then
             git config user.name "ilan-bot"
             git config user.email "ilan-bot@users.noreply.github.com"
-            git add public/data/ilanlar.json
             git commit -m "İlan listesi güncellendi"
+            git pull --rebase origin main
             git push
           fi
