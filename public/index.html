@@ -1,77 +1,132 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KPSS Ataman</title>
-<meta name="description" content="KPSS puanını gir, başvurabileceğin güncel kamu ilanlarını gör. Resmi kaynaklardaki ilanlar tek yerde.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123e73">
+  <title>KPSS Ataman | Kamu Personeli Alım İlanları</title>
+  <meta name="description" content="KPSS puanınızı ve öğrenim düzeyinizi seçin. Kamu personeli alım ilanlarını ve resmî kaynakları tek yerde takip edin.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <div class="inner">
-    <a class="brand" href="./">KPSS <span>Ataman</span></a>
-    <nav aria-label="Bölümler" id="tabs">
+  <div class="inner top-inner">
+    <a class="brand" href="./" aria-label="KPSS Ataman ana sayfa">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-name">KPSS <strong>Ataman</strong></span>
+    </a>
+    <nav aria-label="Ana menü" id="tabs">
       <button type="button" data-tab="uygun" aria-pressed="true">Bana uygun ilanlar</button>
       <button type="button" data-tab="tum" aria-pressed="false">Tüm ilanlar</button>
-      <button type="button" data-tab="merkezi" aria-pressed="false">Merkezi atamalar</button>
+      <button type="button" data-tab="merkezi" aria-pressed="false">Merkezî yerleştirmeler</button>
       <button type="button" data-tab="iskur" aria-pressed="false">İŞKUR / İşçi</button>
-      <button type="button" data-tab="kaynak" aria-pressed="false">Resmi kaynaklar</button>
+      <button type="button" data-tab="kaynak" aria-pressed="false">Resmî kaynaklar</button>
     </nav>
   </div>
 </header>
 
 <main class="inner">
-  <p class="status" id="status" role="status"></p>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
 
   <section id="tab-uygun" class="tab">
-    <div class="panel">
-      <h1>Puanına uygun ilanları bul</h1>
-      <div class="types" id="types" role="group" aria-label="Mezuniyet düzeyi">
-        <button type="button" data-level="lisans" data-pt="P3" aria-pressed="true">Lisans</button>
-        <button type="button" data-level="onlisans" data-pt="P93" aria-pressed="false">Önlisans</button>
-        <button type="button" data-level="orta" data-pt="P94" aria-pressed="false">Ortaöğretim</button>
+    <div class="panel hero-panel">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Kamu personeli alım ilanları</p>
+          <h1>KPSS puanınıza uygun ilanları tek yerde bulun.</h1>
+          <p class="hero-lead">Öğrenim düzeyinizi ve puanınızı seçin. Farklı kurumların duyurularını tek ekrandan inceleyin, başvuru koşullarına doğrudan resmî kaynaklardan ulaşın.</p>
+          <div class="hero-trust">
+            <span><span class="trust-check" aria-hidden="true">✓</span> Resmî kaynak bağlantıları</span>
+            <span><span class="trust-check" aria-hidden="true">✓</span> Öğrenim düzeyine göre filtreleme</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-orbit orbit-three"></div>
+          <div class="art-core"><span>KPSS</span><small>ATAMAN</small></div>
+          <div class="art-card art-card-top">
+            <span class="art-card-label">PUAN TÜRLERİ</span>
+            <strong>P3 <i>·</i> P93 <i>·</i> P94</strong>
+          </div>
+          <div class="art-card art-card-bottom">
+            <span class="art-live-dot"></span>
+            <span><strong>Tek noktadan takip</strong><small>Resmî kaynaklara erişim</small></span>
+          </div>
+        </div>
       </div>
-      <div class="field">
-        <label for="score" id="score-label">KPSS puanım (P3)</label>
-        <input id="score" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 78,250">
+
+      <div class="hero-controls">
+        <div class="level-picker">
+          <span class="control-label">Öğrenim düzeyiniz</span>
+          <div class="types" id="types" role="group" aria-label="Öğrenim düzeyi">
+            <button type="button" data-level="lisans" data-pt="P3" aria-pressed="true">Lisans</button>
+            <button type="button" data-level="onlisans" data-pt="P93" aria-pressed="false">Ön lisans</button>
+            <button type="button" data-level="orta" data-pt="P94" aria-pressed="false">Ortaöğretim</button>
+          </div>
+        </div>
+        <div class="field score-field">
+          <label for="score" id="score-label">KPSS puanınız (P3)</label>
+          <input id="score" type="text" inputmode="decimal" autocomplete="off" placeholder="Örn. 78,250" aria-describedby="score-help">
+        </div>
       </div>
-      <p class="hint">Puanın yalnızca bu tarayıcıda saklanır. Başvurmadan önce ilan metnindeki puan türünü ve diğer şartları kontrol et.</p>
+      <p class="hint hero-hint" id="score-help">Puanınız yalnızca bu tarayıcıda saklanır. Başvuru yapmadan önce ilan metnindeki puan türünü ve diğer koşulları mutlaka kontrol edin.</p>
     </div>
     <div class="list" id="list-uygun"></div>
   </section>
 
   <section id="tab-tum" class="tab" hidden>
+    <div class="section-heading">
+      <p class="section-eyebrow">İLAN ARŞİVİ</p>
+      <h1>Tüm ilanlar</h1>
+      <p>Yayımlanan duyuruları kurum, kadro veya il bilgisine göre arayın.</p>
+    </div>
     <div class="panel">
-      <h2>Güncel tüm ilanlar</h2>
       <div class="filters">
-        <div class="field"><label for="q">Ara</label><input id="q" type="search" placeholder="Kurum, kadro veya il"></div>
-        <div class="field"><label for="f-level">Öğrenim</label>
-          <select id="f-level"><option value="">Hepsi</option><option value="lisans">Lisans</option><option value="onlisans">Önlisans</option><option value="orta">Ortaöğretim</option></select></div>
-        <div class="field"><label for="f-src">Kaynak</label><select id="f-src"><option value="">Hepsi</option></select></div>
+        <div class="field"><label for="q">İlanlarda ara</label><input id="q" type="search" placeholder="Kurum, kadro veya il"></div>
+        <div class="field"><label for="f-level">Öğrenim düzeyi</label>
+          <select id="f-level"><option value="">Tüm düzeyler</option><option value="lisans">Lisans</option><option value="onlisans">Ön lisans</option><option value="orta">Ortaöğretim</option></select></div>
+        <div class="field"><label for="f-src">İlan kaynağı</label><select id="f-src"><option value="">Tüm kaynaklar</option></select></div>
       </div>
     </div>
     <div class="list" id="list-tum"></div>
   </section>
 
   <section id="tab-merkezi" class="tab" hidden>
-    <div class="panel"><h2>ÖSYM merkezi yerleştirmeleri</h2><p class="hint">KPSS merkezi tercih kılavuzları ve yerleştirme duyuruları. Nitelik kodlarını ve tercih şartlarını ÖSYM kılavuzundan mutlaka kontrol et.</p></div>
+    <div class="section-heading">
+      <p class="section-eyebrow">ÖSYM</p>
+      <h1>Merkezî yerleştirmeler</h1>
+      <p>KPSS tercih kılavuzları ve merkezî yerleştirme duyuruları.</p>
+    </div>
+    <div class="panel section-note"><p class="hint">Tercih yapmadan önce ÖSYM kılavuzundaki nitelik kodlarını, öğrenim koşullarını ve diğer özel şartları dikkatle inceleyin.</p></div>
     <div class="list" id="list-merkezi"></div>
   </section>
 
   <section id="tab-iskur" class="tab" hidden>
-    <div class="panel"><h2>İŞKUR açık işler</h2><p class="hint">Kamu işçisi ilanları burada ayrı gösterilir. İlanın KPSS şartı olduğu ayrıca doğrulanmadıkça KPSS puanına göre uygunluk hesabına katılmaz.</p></div>
+    <div class="section-heading">
+      <p class="section-eyebrow">İŞKUR</p>
+      <h1>Açık iş ilanları</h1>
+      <p>Kamu işçisi alımları ve diğer açık iş fırsatları.</p>
+    </div>
+    <div class="panel section-note"><p class="hint">İŞKUR ilanları ayrı gösterilir. İlanda KPSS şartı açıkça belirtilmediği sürece bu ilanlar KPSS puanına göre uygunluk hesabına katılmaz.</p></div>
     <div class="list" id="list-iskur"></div>
   </section>
 
   <section id="tab-kaynak" class="tab" hidden>
-    <div class="panel"><h2>Resmi kaynaklar</h2><p class="hint">Bu liste ilan çekilen kurum sitelerini gösterir. Başvurular her zaman ilgili kurumun kendi sisteminde yapılır.</p></div>
+    <div class="section-heading">
+      <p class="section-eyebrow">DOĞRUDAN ERİŞİM</p>
+      <h1>Resmî kaynaklar</h1>
+      <p>Duyuruları yayımlayan kurumların internet sitelerine doğrudan ulaşın.</p>
+    </div>
+    <div class="panel section-note"><p class="hint">Başvurular ilgili kurumun kendi sistemi üzerinden yapılır. Güncel koşullar ve son başvuru tarihi için resmî ilan metnini esas alın.</p></div>
     <div class="list" id="list-kaynak"></div>
   </section>
 </main>
 
 <footer class="inner foot">
-  <p>KPSS Ataman resmi bir kurum sitesi değildir. İlanlar kamu kurumlarının sitelerinden derlenir; ilan metni ve başvuru şartları için ilgili bağlantıdaki resmi sayfa esastır.</p>
+  <p>KPSS Ataman, herhangi bir kamu kurumunun resmî internet sitesi değildir. İlanlar farklı kaynaklardan derlenir. İlan metni ve başvuru koşulları bakımından ilgili kurumun resmî duyurusu esas alınmalıdır.</p>
   <p id="updated"></p>
 </footer>
 
