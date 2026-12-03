@@ -1,0 +1,461 @@
+
+
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta name="robots" content="isealim, follow">
+    <meta name="googlebot" content="isealim" />
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Kariyer Kapısı" />
+    <meta name="author" content="T.C. Cumhurbaşkanlığı" />
+    <title>Kariyer Kapısı - Anasayfa</title> <!-- Test -->
+    <!-- Custom fonts for this template-->
+    <link href="/lib/fontawesome/css/all.min.cmhhdwqdyz.css" rel="stylesheet" type="text/css" />
+
+    <link href="/css/fonts/montserrat.je45zfbkar.css" rel="stylesheet" />
+
+
+    <!-- Custom styles for this template-->
+    <link href="/css/sb-admin-2.min.144i151rki.css" rel="stylesheet" />
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/lib/jquery/dist/jquery.min.o1o13a6vjx.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.493y06b0oq.js"></script>
+    <!-- Core plugin JavaScript-->
+    <script src="/lib/jquery-easing/jquery.easing.min.5n6xhusdby.js"></script>
+
+
+
+    <!-- Custom scripts for all pages-->
+    <script src="/js/sb-admin-2.min.yi7fovv7uo.js"></script>
+
+    <link href="/lib/colorbox/example1/colorbox.t1wv51xbek.css" rel="stylesheet" />
+    <script src="/lib/colorbox/jquery.colorbox-min.fwjkep9pfy.js"></script>
+    <link href="/lib/toastr/toastr.min.fuwkiubrsj.css" rel="stylesheet" />
+    <script src="/lib/toastr/toastr.min.oosw0sin1v.js"></script>
+    <script src="/js/Infrastructure.ncmia0gyd4.js"></script>
+    <style>
+        body { font-family: Montserrat; -webkit-background-size: cover; -moz-background-size: cover; background-size: cover; -o-background-size: cover; }
+
+        .beyazrenk { color: #fff; font-size: 13px; }
+
+        .footer { position: absolute; bottom: 0; width: 100%; height: 100px; line-height: 60px; background: 0% 0% no-repeat padding-box; opacity: 1; text-align: left; font: Bold 13px/16px Montserrat; letter-spacing: 0; color: #FFFFFF; }
+
+        .cumhurLogo { height: 80px; }
+
+        @media (max-width: 576px) {
+             .cbiko-logo-area {
+                height:90px;
+            } 
+
+            .cumhurLogo {
+                height: 70px;
+            }
+
+            .ilan-centered-mobile{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .kurum_logolari_icin {
+                max-width: 100px;
+            }
+        }
+
+        .center { margin: auto; width: 100%; padding: 5px; }
+
+        .sticky-social { margin-top: 120px; position: fixed; top: 200px; right: 0px; float: right; padding: 0px; }
+
+        .social { list-style: none; }
+
+        .social li { padding: 10px 10px; font-size: 15px; }
+
+        .fb { background-color: #033980; }
+
+        .twitter { background-color: #033980; }
+
+        .insta { background-color: #033980; }
+
+        .pin { background-color: #033980; }
+
+        .vim { background-color: #033980; }
+    </style>
+    <style>
+        label { font-size: small; }
+
+        th, td { font-size: small; }
+
+
+        .table-responsive { min-height: 50px !important; }
+
+        .logo { height: 30px; }
+        /*  */
+        @media (min-width: 577px) {
+            .kurum_logolari_icin {
+                width: 80%;
+                position: inherit;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                max-width: 100px;
+            }
+        }
+        
+        .ortaladikey { vertical-align: middle; }
+
+
+    </style>
+    <link href="/lib/select2/css/select2.min.17p9pdjmb1.css" rel="stylesheet" />
+    <script src="/lib/select2/js/select2.min.z1f3u68ax1.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".select2").select2();
+        });
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-756JYX7QPN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-756JYX7QPN');
+    </script>
+
+    <style>
+        /* Popup Container */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            padding: 15px; /* Add padding for mobile */
+        }
+
+            .popup-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        /* Popup Content */
+        .popup {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh; /* Limit height to 90% of viewport */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Hide overflow for the container */
+        }
+
+        /* Popup Header - Fixed at the top */
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eaeaea;
+            background-color: white; /* Ensure the header has a background */
+            z-index: 2; /* Keep header above content */
+        }
+
+        .popup-logo {
+            display: flex;
+            align-items: center;
+        }
+
+            .popup-logo img {
+/*                 width: 32px;*/
+                height: 32px;
+                margin-right: 10px;
+            }
+
+            .popup-logo span {
+                font-weight: bold;
+                font-size: 18px;
+            }
+
+        .popup-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 32px;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .popup-close:hover {
+                color: #333;
+            }
+
+        /* Popup Content - Scrollable */
+        .popup-content-wrapper {
+            flex: 1;
+            overflow-y: auto; /* Make this container scrollable */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        .popup-content {
+            color: black;
+            padding: 20px;
+        }
+
+            .popup-content h2 {
+                margin-top: 0;
+                margin-bottom: 15px;
+                font-size: 22px;
+            }
+
+            .popup-content p {
+                margin-bottom: 15px;
+            }
+
+            .popup-content a {
+                color: #033980;
+            }
+
+        /* Button */
+        .popup-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #033980;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .popup-button:hover {
+            background-color: #035380;
+        }
+
+        @media screen and (max-width: 600px) {
+            .popup-content {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <div class="" style="box-shadow: 0px 0px 5px #00000029;height: 106px;border-bottom: 1px solid #707070;">
+        <nav class="navbar  navbar-expand-lg  navbar-light">
+            <div class="  navbar-collapse cbiko-logo-area">
+                <a class=" navbar-brand " href=" #">
+                    <img src="/img/tccbYatayLogo.924ix2w9f3.png" class="cumhurLogo  ml-2 " />
+                </a>
+            </div>
+            <div class="navbar-brand mt-2 ">
+                <a class="navbar-brand " href="#">
+                    <img src="/img/logokariyerkapisi.so47xbtens.png" class="logo  " />
+                </a>
+            </div>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse">
+            </div>
+            <div class="navbar-btn mr-10 DisBlkc">
+
+                <div id="uyegiris" class="dropdown p-0 mt-0">
+
+
+                    <a style="background-color: #d0011b; color: #ffffff; display: inline-block; border-radius: 6px; padding-right: 9px; padding-left: 3px; font-size: 12px; font-weight: 600;" href="https://giris.turkiye.gov.tr/OAuth2AuthorizationServer/AuthorizationController?response_type=code&amp;client_id=887456ea-c32d-446f-8b10-6167e55eaf36&amp;state=random_value&amp;scope=Kimlik-Dogrula&amp;redirect_uri=https://kariyerkapisi.gov.tr/elogin">
+                        <img style="height: 33px; border-radius: 10px/10px;" src="/img/e-devlet_logo.ba0gcob1dk.png" />e-Devlet ile Giriş
+                    </a>
+                    <a href="sss" class="btn iframe cboxElement" style="background-color: #033980; color: #fff; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 7px 9px 7px 9px; display: inline-block;">
+                       Sıkça Sorulan Sorular
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <!---->
+
+    </div>
+    <br />
+
+    <div class="container-fluid mt-5">
+        <div class="row mt-2">
+            
+            <div class="offset-md-1 col-md-10">
+
+                <div class="row justify-content-center">
+                    <div class="col-xl-12 col-lg-12 col-md-12">
+                        <div class="card-body p-0">
+                            <!-- Nested Row within Card Body -->
+                            <div class="text-center kalin2">
+                                <br />
+                            </div>
+                            <div class="row ml-2 mr-2 mt-4">
+                                <div class="col-md-3 mt-2">
+                                    <select id="ddl_Kurum" style="width: 100%" class="form-control small select2">
+                                        <option selected="selected" value="0">Kurum Seçiniz</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mt-2 ">
+                                    <select id="ddl_IlanTuru" style="width: 100%" class="form-control small select2">
+                                        <option selected="selected" value="0"> İlan Türünü Seçiniz</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <select id="ddl_Il" style="width: 100%" class="form-control small select2">
+                                        <option selected="selected" value="0"> İl Se&#231;iniz</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 mt-2" style="position: relative;">
+                                    <input type="text" id="txt_SearchMetin" style="width: 100%" placeholder="Kelime İle Ara" class="form-control small text" />
+                                    <a href="#" id="btn_Search" class="btn btn-block small" style="width: 100%;background:transparent !important ;border-radius: 10px/10px;color: white;position: absolute;top: 0;right: 10px;width: 50px;border-radius: 20px; color:#000 !important;">
+                                    <i class="fa fa-search"></i>  
+                                    </a>
+                                </div>
+
+                            </div>
+                            
+                            <div>
+                                <!-- rpt_ilanlar -->
+                                <div class="card-body ilan-centered-mobile" style="padding:32px;">
+                                    
+                                    <div class="row" style="border: 1px solid;background-color: #033980;height: 41px;color: white;border-radius: 10px 10px;padding-top: 4px;">
+                                        <div class="col-md-1 col-xl-1 col-lg-1 pt-1">Kurum/Birim</div>
+                                        <div class="col-md-3 col-xl-3 col-lg-3 pt-1"></div>
+                                        <div class="col-md-4 col-xl-4 col-lg-4 pt-1">Aktif İlanlar</div>
+                                        <div class="col-md-2 col-xl-2 col-lg-2 pt-1">Bitiş Tarihi</div>
+                                        <div class="col-md-2 col-xl-2 col-lg-2 pt-1"></div>
+                                    </div>
+                                    <div id="pnlIlanlar"></div>
+                                </div>
+                            </div>
+
+                            <div class="card-body d-none" id="kayityok">
+                                <div class="card mt-1 shadow-lg">
+                                    <div class="card-body" style="text-align: center"><b>Şu an aktif bir ilan bulunmamaktadır.</b></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="sticky-social">
+                    <ul class="social">
+                        <li class="pin"><a href="https://twitter.com/kariyerkapisi"><i class="fab fa-twitter fa-lg" aria-hidden="true" style="color: white;"></i></a></li>
+                        <li class="fb"><a href="https://www.linkedin.com/showcase/kariyerkapisi/"><i class="fab fa-linkedin fa-lg" aria-hidden="true" style="color: white;"></i></a></li>
+                        <li class="vim"><a href="https://www.instagram.com/kariyerkapisi/?igshid=sj6wm9vis9se"><i class="fab fa-instagram fa-lg" aria-hidden="true" style="color: white;"></i></a></li>
+                        <li class="twitter"><a href="https://www.facebook.com/kariyerkapisi/"><i class="fab fa-facebook-f fa-lg" aria-hidden="true" style="color: white;"></i></a></li>
+                    </ul>
+
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+
+
+    <br />
+    <br />
+
+    <div id="iletisim" style="width: 100%; height: auto; background: #033980  0% 0% no-repeat padding-box; opacity: 1;">
+        <div class="container yazilar">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row ">
+                        <br />
+                        <div class="col-md-12 mt-3 text-center" style="text-align: center">
+                            <div style="display: block; margin-left: auto; margin-right: auto; width: 100%;">
+                                <a class="navbar-brand mt-3" href="/isealim">
+                                    <br />
+                                    <img src="/img/beyazlogo.paqz8hdqew.png" style="width: 100%" />
+                                </a>
+                            </div>
+                            <div class="col-md-12 mt-3 text-center">
+                                <a class="navbar-brand beyazrenk" href="https://kariyerkapisi.gov.tr/RSS/RssLinkiAl" target="_blank">
+                                    <i class="fa fa-rss-square"></i>
+                                </a>
+
+                                <a class="navbar-brand beyazrenk" href="https://www.linkedin.com/showcase/kariyerkapisi" target="_blank">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a class="navbar-brand beyazrenk" href="https://www.facebook.com/kariyerkapisi/" target="_blank">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a class="navbar-brand beyazrenk" href="https://twitter.com/kariyerkapisi" target="_blank">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a class="navbar-brand beyazrenk" href="https://instagram.com/kariyerkapisi?igshid=sj6wm9vis9se" target="_blank">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                            <br />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3"></div>
+                <div class="col-6" style="text-align: center">
+                    <span class="beyazrenk">© 2026 - <b>Kariyer Kapısı - T.C. Cumhurbaşkanlığı</b></span>
+                </div>
+                <div class="col-3"></div>
+                <br />
+                <br />
+            </div>
+
+        </div>
+    </div>
+    <style>
+        .select2-container--default .select2-selection--single { background-color: #fff; border: 1px solid #aaa; border-radius: 4px; height: 38px; padding: 5px; }
+        .select2-container--default .select2-selection--single .select2-selection__arrow b { border-color: #000 transparent transparent transparent; border-style: solid; border-width: 5px 4px 0 4px; height: 0; left: 50%; margin-left: -4px; margin-top: 2px; position: absolute; top: 50%; }
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered {color:#000 !important;}
+
+        .select2-container--default .select2-selection--single {
+            border-radius: 20px !important;
+        }
+
+        .form-control {
+            border-color: #9b9aa7 !important; border-radius: 20px !important;
+        }
+      
+
+    </style>
+    <script charset="UTF-8" src="/lib/toastr/toastr.min.oosw0sin1v.js"></script>
+    <script charset="utf-8" src="/lib/moment/moment.min.z27ubpdown.js"></script>
+    <script charset="UTF-8" src="/js/Index/Main.dit3odhcc9.js" type="text/javascript"></script>
+    <script>
+        $(document).ready(function () {
+            $(".iframe").colorbox({ iframe: true, width: "95%", height: "95%" });
+            $("#cboxTitle").css("display", "none");
+        });
+    </script>
+</body>
+</html>
+
