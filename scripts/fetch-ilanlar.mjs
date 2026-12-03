@@ -24,8 +24,8 @@ const KEYWORDS = /(alım|alımı|ilan|personel|kadro|sözleşmeli|işçi|memur|s
 const tr = (s) => s.toLocaleLowerCase('tr');
 const MONTHS = { ocak:1, subat:2, mart:3, nisan:4, mayis:5, haziran:6, temmuz:7, agustos:8, eylul:9, ekim:10, kasim:11, aralik:12 };
 function decodeHtml(s) {
-  return String(s).replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([\\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  return String(s).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'").replace(/&uuml;/gi, 'ü').replace(/&Uuml;/g, 'Ü')
     .replace(/&ouml;/gi, 'ö').replace(/&Ouml;/g, 'Ö').replace(/&ccedil;/gi, 'ç')
@@ -35,7 +35,7 @@ function decodeHtml(s) {
 }
 function dateFromTitle(value) {
   const t = tr(decodeHtml(value));
-  let m = t.match(/\\b(\\d{1,2})\\s+([a-zçğıöşü]+)\\s+(20\\d{2})\\b/i);
+  let m = t.match(/\b(\d{1,2})\s+([a-zçğıöşü]+)\s+(20\d{2})\b/i);
   if (!m) return null;
   const month = MONTHS[m[2].replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c')];
   if (!month) return null;
