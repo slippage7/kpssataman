@@ -6,7 +6,7 @@
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İK Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kurumların personel alım ilanları ve başvuru süreçleri.' },
     { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dâhil olmak üzere yayımlanan açık iş ilanları.' },
     { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezî yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular, kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
-    { id: 'resmigazete', ad: 'Resmî Gazete İlanları', kurum: 'Resmi Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmi Gazete\'de yayımladığı ilanlar.' }
+    { id: 'resmigazete', ad: 'Resmî Gazete İlanları', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmi Gazete\'de yayımladığı ilanlar.' }
   ];
   var LEVELS = { lisans: 'Lisans', onlisans: 'Ön lisans', orta: 'Ortaöğretim' };
   var KEY = 'kpssataman-v1';
@@ -55,10 +55,10 @@
       var ok = score !== null && score >= i.tabanPuan;
       b.appendChild(el('span', 'badge' + (score === null ? '' : ok ? ' ok' : ' warn'), 'Taban puan: ' + fmt(i.tabanPuan)));
     } else {
-      b.appendChild(el('span', 'badge warn', 'Taban puan: ilanda belirtilmemiş'));
+      b.appendChild(el('span', 'badge warn', 'Taban puan belirtilmemiş'));
     }
     var d = daysLeft(i.sonBasvuru);
-    if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son başvuru günü' : 'Son başvuruya ' + d + ' gün kaldı'));
+    if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son başvuru tarihi bugün' : 'Son başvuruya ' + d + ' gün kaldı'));
     else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanmadı; aktif ilan sayılmaz.'));
     c.appendChild(b);
     var a = el('a', 'go', 'İlanı görüntüle');
