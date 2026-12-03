@@ -42,10 +42,10 @@
     "kaynak": "iskur",
     "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
     "http": 200,
-    "bayt": 83381,
+    "bayt": 83400,
     "baslik": "Türkiye İş Kurumu - Açık İş İlanları",
     "scriptler": [
-      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637346880242505677",
+      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350703631905895",
       "/ajaxpro/prototype.ashx",
       "/ajaxpro/core.ashx",
       "/ajaxpro/converter.ashx",
@@ -56,10 +56,10 @@
       "/WebResource.axd?d=E1kycqiRljbjMUX9Ih7CexhbUUiwYtZRuack6RK2VYQO-lNLY6jXwIlM1J6oixhujUVK1bbxIaUVswsJOus-6ka5ytahUKKHE_WbvsW0DdgCQNIHUmwvbGtig-RIkZ9QpTYrup8jO-enHFgXGOR4e9atSBE1&amp;t=639317572340000000",
       "/Misc/Js/MessageBox.js",
       "/WebResource.axd?d=0Hq-3ai5RY-vv1wU1un-XoTbFuL9yjGTTZrERANEvXdw_wjIHf9ypuV4QamRN0bLgEbLXrYuCjYzWx6AgvvGA9YBDncouthH-axW5vi3OC6hJGAC17s5NOajBGuG156dIW6H9_udZhnubs9SOfqbAQViDCT890VUXBLhUmTbY-WUuuv20&amp;t=639317576300000000",
-      "/ScriptResource.axd?d=1HpV3OVB0CaEXoaafcqmhvHaonTamf33Mevpio93agSg7DcrBSIbEu4AW7ZZZZcFT-CyLWFDtOeM_igBgaVLAstKNfFM9Sc1lhXNGEA2shBInyJ93FtAZoqwBeuiHSEKf64w4w2&amp;t=ffffffffc7af5c66",
+      "/ScriptResource.axd?d=1HpV3OVB0CaEXoaafcqmhvHaonTamf33Mevpio93agSg7DcrBSIbEu4AW7ZZZZcFT-CyLWFDtOeM_igBgaVLAstKNfFM9Sc1lhXNGEA2shBInyJ93FtAZoqwBeuiHSEKf64w4w2&amp;t=125d5fef",
       "/WebResource.axd?d=AGSrmhMchTqHskf9OTMJ2-CHIuPXYXkRQwpx2op-2S9uECGN2byIe4zGlj5IbmOoSTpKVMVs4UuMq26S-BDRCQ26rYtXSVyALTzx9mqA8KeWRR7PZc62owjpGcj8AYjseP0SpGFeTvJlxenCPyFgKNXNjAo1&amp;t=639317572340000000",
-      "/ScriptResource.axd?d=uHIkleVeDJf4xS50Krz-yOtXKuhQAhHhU2IvAWkL9DX3bos6J-QrzOW0dThQKGCdnaqpBAB2CuVBgjivsA_Bl_NFrP_HNwpIcD221WBnqF4xWcTsUfegD95fV9DDIFJ6bssRHBW-NxxLjl67HyMCiaqc7lY1&amp;t=ffffffffb4e3605f",
-      "/ScriptResource.axd?d=Jw6tUGWnA15YEa3ai3FadEv3x6fcqNb7R3Cgtaa8J3-3WfrAtbWI5OrbdcIK7ctzuEdZ-fP-qSfdLWe1N_zqENihgZy8491tikUECFQBX_J4VvusPeRT3CaPjj4gcwBixS3xmFBBZCDDnxsG3_7v2QG2ipc1&amp;t=ffffffffb4e3605f",
+      "/ScriptResource.axd?d=uHIkleVeDJf4xS50Krz-yOtXKuhQAhHhU2IvAWkL9DX3bos6J-QrzOW0dThQKGCdnaqpBAB2CuVBgjivsA_Bl_NFrP_HNwpIcD221WBnqF4xWcTsUfegD95fV9DDIFJ6bssRHBW-NxxLjl67HyMCiaqc7lY1&amp;t=ffffffffe6d5a9ac",
+      "/ScriptResource.axd?d=Jw6tUGWnA15YEa3ai3FadEv3x6fcqNb7R3Cgtaa8J3-3WfrAtbWI5OrbdcIK7ctzuEdZ-fP-qSfdLWe1N_zqENihgZy8491tikUECFQBX_J4VvusPeRT3CaPjj4gcwBixS3xmFBBZCDDnxsG3_7v2QG2ipc1&amp;t=ffffffffe6d5a9ac",
       "/Assets/js/jquery-1.11.0.min.js",
       "/Assets/js/html5shiv.js",
       "/Assets/js/jquery-ui-1.10.4.custom.min.js",
@@ -85,12 +85,6 @@
   },
   {
     "kaynak": "kariyerkapisi-api",
-    "http": 406,
-    "bayt": 16299,
-    "tur": "text/html; charset=utf-8",
-    "kayit": 0,
-    "bulunanIlan": 0,
-    "alanlar": null,
-    "ornekler": []
+    "hata": "fetch failed"
   }
 ]
