@@ -5,7 +5,7 @@
     { id: 'kamuilan', ad: 'Kamu ilanları (SBB)', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'Kamu kurumlarının personel alım duyuruları.' },
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı işe alım', kurum: 'Cumhurbaşkanlığı İnsan Kaynakları Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kurumların personel alım ilanları ve başvuru süreçleri.' },
     { id: 'iskur', ad: 'İŞKUR açık iş ilanları', kurum: 'İŞKUR', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dâhil olmak üzere yayımlanan açık iş ilanları.' },
-    { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezî yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular, kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
+    { id: 'osym', ad: 'ÖSYM', kurum: 'ÖSYM Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezî yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
     { id: 'resmigazete', ad: 'Resmî Gazete ilanları', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kurumların Resmî Gazete\'de yayımladığı ilanlar.' }
   ];
   var LEVELS = { lisans: 'Lisans', onlisans: 'Ön lisans', orta: 'Ortaöğretim' };
@@ -119,7 +119,7 @@
     var box = $(containerId); box.textContent = '';
     var rows = state.ilanlar.filter(predicate).sort(sortByDeadline);
     if (!rows.length) { box.appendChild(el('div', 'empty', emptyText)); return; }
-    box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmî duyurusundan inceleyin.'));
+    box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmî duyurusunda inceleyin.'));
     rows.forEach(function (i) { box.appendChild(card(i, null)); });
   }
 
