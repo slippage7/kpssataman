@@ -70,7 +70,7 @@
   function sourceFallback(container, text) {
     var empty = el('div', 'empty');
     empty.appendChild(el('p', null, text));
-    var button = el('button', 'empty-action', 'Resmî kaynakları incele');
+    var button = el('button', 'empty-action', 'Resmî kaynakları görüntüle');
     button.type = 'button';
     button.addEventListener('click', function () { showTab('kaynak'); });
     empty.appendChild(button);
@@ -90,7 +90,7 @@
       return true;
     }).sort(sortByDeadline);
     if (!rows.length) { box.appendChild(el('div', 'empty', 'Kayıtlı ilanlar arasında öğrenim düzeyi ve puan türü eşleşen bir sonuç bulunamadı. Diğer duyurular için “Tüm ilanlar” bölümünü ve resmî kaynakları inceleyebilirsiniz.')); return; }
-    box.appendChild(el('p', 'hint', rows.length + ' uygun ilan bulundu. Son başvuru tarihi yaklaşan ilanlar üstte gösterilir.'));
+    box.appendChild(el('p', 'hint', rows.length + ' uygun ilan bulundu. Son başvuru tarihi yaklaşan ilanlar listenin üst kısmında gösterilir.'));
     rows.forEach(function (i) { box.appendChild(card(i, score)); });
   }
 
