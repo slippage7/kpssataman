@@ -43,10 +43,10 @@
     "kaynak": "iskur",
     "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
     "http": 200,
-    "bayt": 83399,
+    "bayt": 83373,
     "baslik": "Türkiye İş Kurumu - Açık İş İlanları",
     "scriptler": [
-      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350700830577397",
+      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637350701316480723",
       "/ajaxpro/prototype.ashx",
       "/ajaxpro/core.ashx",
       "/ajaxpro/converter.ashx",
