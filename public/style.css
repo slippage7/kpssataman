@@ -140,3 +140,107 @@ html[data-theme=dark] .source-card .source-meta{color:#b6c9e0}
 html[data-theme=dark] .score-field input{color:#e5edf8;border-color:#526985;background:#0e192a}
 html[data-theme=dark] .score-field input::placeholder{color:#8295ae}
 html[data-theme=dark] .hero-hint{color:rgba(220,237,252,.78)}html[data-theme=dark] .visual-foot{color:rgba(226,242,255,.86)}
+
+
+/* Mobil uyumluluk: iOS Safari ve Android Chrome */
+.status:empty{display:none}
+html,body{width:100%;min-width:320px;overflow-x:clip}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+@supports(padding:max(0px)){
+  .top-inner{padding-top:max(12px,env(safe-area-inset-top))}
+  .footer-inner{padding-bottom:max(19px,env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){
+  .top{position:sticky;top:0}
+  .top-inner{gap:9px}
+  .top-actions{min-width:0}
+  .top-actions nav{min-width:0;max-width:100%;padding:2px 1px 7px;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .top-actions nav button{min-height:44px;scroll-snap-align:start}
+  .theme-toggle{min-width:44px;min-height:44px}
+  .hero-panel,.hero-visual,.panel,.card,.feature-item{min-width:0}
+  .hero-copy h1{overflow-wrap:anywhere}
+  .hero-lead,.hero-note,.hero-hint,.section-note p,.footer-inner>p{overflow-wrap:anywhere}
+  .score-field{max-width:none;width:100%}
+  .score-field input,.filters input,.filters select{min-height:48px;font-size:16px}
+  .types button{min-height:44px}
+  .go,.hero-link,.empty-action{min-height:44px}
+  .results-heading>div{min-width:0}
+  .results-heading p:last-child{max-width:100%}
+  .card h3{overflow-wrap:anywhere}
+  .meta,.badges{width:100%;min-width:0}
+  .badge{white-space:normal;overflow-wrap:anywhere}
+  .footer-inner{padding-bottom:max(17px,env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+  .inner{padding-inline:16px}
+  main.inner{gap:21px;padding-top:18px;padding-bottom:38px}
+  .top-inner{padding-block:9px}
+  .brand{gap:9px}
+  .brand-caption{font-size:.65rem}
+  .top-actions{gap:6px}
+  .top-actions nav{flex:1 1 0;gap:4px;padding-bottom:6px}
+  .top-actions nav button{min-height:44px;padding:8px 11px;font-size:.75rem}
+  .theme-toggle{width:44px;height:44px;padding:0}
+  .hero-panel{padding:20px 15px;gap:19px;border-radius:19px}
+  .hero-layout{gap:20px}
+  .hero-copy h1{font-size:clamp(1.9rem,8.5vw,2.5rem);line-height:1.1}
+  .hero-lead{margin-top:13px;font-size:.9rem;line-height:1.7}
+  .hero-actions{margin-top:18px}
+  .hero-link{width:100%;justify-content:space-between}
+  .hero-note{font-size:.74rem;line-height:1.5}
+  .hero-visual{min-height:0;padding:14px;border-radius:15px}
+  .score-cards{grid-template-columns:1fr;gap:7px;margin-top:14px}
+  .score-type,.score-type:nth-child(2){display:grid;grid-template-columns:minmax(76px,.8fr) auto minmax(0,1.7fr);align-items:center;gap:10px;min-height:62px;padding:9px 11px;transform:none}
+  .score-type:hover,.score-type:nth-child(2):hover{transform:translateY(-1px)}
+  .score-type>span{font-size:.72rem;line-height:1.3}
+  .score-type strong{margin:0;font-size:1.45rem}
+  .score-type small{margin:0;padding:0;font-size:.66rem;line-height:1.35}
+  .visual-lines{bottom:36px;height:20px}
+  .visual-foot{margin-top:16px;font-size:.7rem}
+  .hero-controls{gap:14px;padding:14px 11px}
+  .level-picker{gap:9px}
+  .control-label,.score-field label{font-size:.8rem}
+  .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .types button{justify-content:center;gap:5px;min-width:0;padding:8px 5px;font-size:.73rem}
+  .types button small{font-size:.68rem}
+  .hero-hint{font-size:.72rem;line-height:1.5}
+  .feature-row{gap:8px}
+  .feature-item{min-height:68px;padding:13px}
+  .results-heading{gap:10px;margin-top:5px}
+  .results-heading h2{font-size:1.55rem}
+  .results-heading p:last-child{font-size:.82rem;line-height:1.55}
+  .results-tag{align-self:flex-start}
+  .section-heading{padding-top:4px}
+  .section-heading h1{font-size:2rem}
+  .section-heading>p:last-child{font-size:.86rem}
+  .filter-panel{padding:13px}
+  .filters{gap:11px}
+  .section-note{padding:13px}
+  .list{gap:11px}
+  .card{gap:10px;padding:15px;border-radius:14px}
+  .card h3{font-size:1rem}
+  .meta{font-size:.74rem}
+  .badges{gap:6px}
+  .badge{font-size:.68rem}
+  .empty{gap:11px;padding:17px;font-size:.83rem}
+  .footer-inner{gap:12px;padding-top:16px}
+  .footer-inner>p{font-size:.72rem}
+  #updated{font-size:.69rem}
+}
+@media(max-width:360px){
+  .inner{padding-inline:12px}
+  .top-inner{padding-inline:12px}
+  .top-actions nav button{padding-inline:8px;font-size:.7rem}
+  .brand-name{font-size:1.08rem}
+  .brand-caption{font-size:.61rem}
+  .hero-panel{padding-inline:12px}
+  .score-type,.score-type:nth-child(2){grid-template-columns:minmax(68px,.8fr) auto minmax(0,1.5fr);gap:7px;padding-inline:8px}
+  .score-type>span{font-size:.67rem}
+  .score-type small{font-size:.61rem}
+  .types button{font-size:.68rem}
+  .types button small{font-size:.63rem}
+}
+@media(hover:none){
+  .feature-item:hover,.card:hover,.go:hover,.hero-link:hover{transform:none}
+}
