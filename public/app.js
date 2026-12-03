@@ -43,9 +43,9 @@
     c.appendChild(el('h3', null, i.baslik || 'İlan'));
     var meta = el('div', 'meta');
     if (i.kurum) meta.appendChild(el('span', null, i.kurum));
-    if (i.yayinTarihi && !isNaN(new Date(i.yayinTarihi).getTime())) meta.appendChild(el('span', null, 'Yayın: ' + new Date(i.yayinTarihi).toLocaleDateString('tr-TR')));
+    if (i.yayinTarihi && !isNaN(new Date(i.yayinTarihi).getTime())) meta.appendChild(el('span', null, 'Yayımlanma tarihi: ' + new Date(i.yayinTarihi).toLocaleDateString('tr-TR')));
     if (i.il) meta.appendChild(el('span', null, i.il));
-    if (i.kadro) meta.appendChild(el('span', null, i.kadro + ' kadro'));
+    if (i.kadro) meta.appendChild(el('span', null, 'Kadro: ' + i.kadro));
     c.appendChild(meta);
     var b = el('div', 'badges');
     b.appendChild(el('span', 'badge', srcName(i.kaynak)));
@@ -55,13 +55,13 @@
       var ok = score !== null && score >= i.tabanPuan;
       b.appendChild(el('span', 'badge' + (score === null ? '' : ok ? ' ok' : ' warn'), 'Taban puan: ' + fmt(i.tabanPuan)));
     } else {
-      b.appendChild(el('span', 'badge warn', 'Taban puan belirtilmemiş'));
+      b.appendChild(el('span', 'badge warn', 'Taban puan bilgisi bulunmuyor'));
     }
     var d = daysLeft(i.sonBasvuru);
-    if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son başvuru tarihi bugün' : 'Son başvuruya ' + d + ' gün kaldı'));
-    else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanmadı; aktif ilan sayılmaz.'));
+    if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son başvuru tarihi bugün' : 'Son başvuru tarihine ' + d + ' gün kaldı'));
+    else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanmadı. Bu ilan aktif ilan olarak değerlendirilmez.'));
     c.appendChild(b);
-    var a = el('a', 'go', 'İlanı görüntüle');
+    var a = el('a', 'go', 'İlana git');
     a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
     c.appendChild(a);
     return c;
@@ -80,8 +80,8 @@
   function renderUygun() {
     var box = $('list-uygun'); box.textContent = '';
     var score = num(state.score);
-    if (score === null) { box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Koşulları doğrulanmış uygun ilanlar burada listelenecektir.')); return; }
-    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda listelenebilen ilan bulunmuyor. Güncel duyurular için resmî kaynakları inceleyebilirsiniz.'); return; }
+    if (score === null) { box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Başvuru koşulları doğrulanmış ve puanınıza uygun ilanlar burada listelenir.')); return; }
+    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda listelenebilen ilan bulunmuyor. Güncel duyurular için resmî kaynakları ziyaret edebilirsiniz.'); return; }
     var rows = state.ilanlar.filter(function (i) {
       if (!isActive(i)) return false;
       // Eğitim ve puan türü açıkça eşleşmiyorsa ilanı 'uygun' diye göstermeyiz.
@@ -139,7 +139,7 @@
     var message = String(status && status.mesaj || '');
     if (/403/.test(message)) return 'Kaynağa erişim engellendi (HTTP 403).';
     if (/timeout|timed out|aborted/i.test(message)) return 'Zaman aşımı nedeniyle kaynağa erişilemedi.';
-    if (/ilan servisine erişilemiyor/i.test(message)) return 'Site açıldı ancak ilan servisine erişilemedi.';
+    if (/ilan servisine erişilemiyor/i.test(message)) return 'Siteye erişildi ancak ilan servisine ulaşılamadı.';
     if (/ilan listesi okunamadı/i.test(message)) return 'Siteye erişildi ancak ilan listesi okunamadı.';
     return message || 'Kaynağın tarama durumu henüz bildirilmedi.';
   }
@@ -154,10 +154,10 @@
       c.appendChild(el('p', 'hint source-description', s.not));
       var status = state.kaynaklar.find(function (x) { return x.id === s.id; });
       if (status) {
-        c.appendChild(el('span', 'source-status-label', 'Tarama durumu'));
+        c.appendChild(el('span', 'source-status-label', 'Son tarama durumu'));
         c.appendChild(el('p', 'badge source-status ' + (status.durum === 'ok' ? 'ok' : 'warn'), sourceStatusText(status)));
       }
-      var a = el('a', 'go', 'Resmî siteye git'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      var a = el('a', 'go', 'Kaynağı aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       c.appendChild(a); box.appendChild(c);
     });
   }
@@ -201,7 +201,7 @@
         renderKaynak(); renderUygun(); renderTum(); renderMerkezi(); renderIskur();
       })
       .catch(function () {
-        $('status').textContent = 'İlan listesi yüklenemedi. Duyuruları ilgili kurumların resmî internet sitelerinden inceleyebilirsiniz.';
+        $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmî internet sitelerini ziyaret edebilirsiniz.';
         renderUygun(); renderTum();
       });
   }
