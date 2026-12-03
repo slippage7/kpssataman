@@ -136,7 +136,8 @@ async function main() {
   await mkdir('debug', { recursive: true });
   const found = [];
   const report = [];
-  let okCount = 0;\n  const successfulSources = new Set();
+  let okCount = 0;
+  const successfulSources = new Set();
 
   for (const src of SOURCES) {
     try {
@@ -197,7 +198,8 @@ async function main() {
       const metin = [i.ilanBaslik, i.kurumAdi, i.birimAdi].join(' ');
       return {
         id: createHash('sha1').update('kariyerkapisi' + (i.guid || url)).digest('hex').slice(0, 12),
-        baslik: decodeHtml(String(i.ilanBaslik).trim()),\n        yayinTarihi: dateFromTitle(i.ilanBaslik),
+        baslik: decodeHtml(String(i.ilanBaslik).trim()),
+        yayinTarihi: dateFromTitle(i.ilanBaslik),
         kurum: [i.kurumAdi, i.birimAdi].filter(Boolean).join(' / ') || null,
         kaynak: 'kariyerkapisi',
         il: null,
