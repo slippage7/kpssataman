@@ -221,6 +221,29 @@ async function main() {
     report.push({ kaynak: 'kariyerkapisi-api', hata: String(err.message), neden: err.cause ? `${err.cause.code || ''} ${err.cause.message || err.cause}`.trim() : null });
   }
   await writeFile('debug/rapor.json', JSON.stringify(report, null, 2));
+  const kaynakDurumlari = SOURCES.map((src) => {
+    const main = report.find((r) => r.kaynak === src.id && typeof r.http === 'number');
+    const api = src.id === 'kariyerkapisi' ? report.find((r) => r.kaynak === 'kariyerkapisi-api') : null;
+    let mesaj = 'Kaynak kontrol edilemedi';
+    let durum = 'error';
+    if (src.id === 'kariyerkapisi') {
+      if (api && api.http === 200) { mesaj = 'Kariyer Kapısı ilan servisine erişildi'; durum = 'ok'; }
+      else { mesaj = 'Site açılıyor ancak ilan servisine erişilemiyor'; durum = 'error'; }
+    } else if (main && main.http === 200) {
+      if (src.id === 'osym') {
+        const recent = found.filter((i) => i.kaynak === 'osym' && i.yayinTarihi && new Date(i.yayinTarihi).getTime() >= Date.now() - 90 * 86400000).length;
+        mesaj = recent ? recent + ' yeni tarihli KPSS duyurusu bulundu' : 'Arşiv tarandı; son 90 günde yeni KPSS duyurusu bulunamadı';
+        durum = 'ok';
+      } else if (main.bulunanIlan > 0) { mesaj = main.bulunanIlan + ' bağlantı bulundu'; durum = 'ok'; }
+      else { mesaj = 'Sayfaya erişildi ancak ilan listesi okunamadı'; durum = 'warn'; }
+    } else if (main) {
+      mesaj = main.hata || ('HTTP ' + main.http);
+    } else {
+      const err = report.find((r) => r.kaynak === src.id && r.hata);
+      if (err) mesaj = err.hata;
+    }
+    return { id: src.id, durum, mesaj };
+  });
 
   const old = await readJson(OUT, { guncelleme: null, ilanlar: [] });
   // Bu çalışmada ilan döndüren kaynakların eski kayıtları yenilenir; ilan döndürmeyen
@@ -246,7 +269,7 @@ async function main() {
     .filter((i) => i.kaynak !== 'osym' || (i.yayinTarihi && new Date(i.yayinTarihi).getTime() >= osymCutoff));
 
   const yeniVeri = found.length > 0 || manuel.length > 0;
-  await writeFile(OUT, JSON.stringify({ guncelleme: yeniVeri ? new Date().toISOString() : old.guncelleme, ilanlar }, null, 2) + '\n');
+  await writeFile(OUT, JSON.stringify({ guncelleme: new Date().toISOString(), kaynaklar: kaynakDurumlari, ilanlar }, null, 2) + '\n');
   console.log(`Toplam ${ilanlar.length} ilan yazıldı.`);
 }
 
