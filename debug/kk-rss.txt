@@ -115,7 +115,7 @@
                         <a href="https://kariyerkapisi.gov.tr/Ups/Evraklar/Kariyer_Kapisi_RSS_Tasarim_Kilavuzu.pdf" class="btn btn-success w-100">RSS Tasarım Kılavuzu</a>
                     </div>
                 </div>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8IYzMaIU_ChLhus6hnFk3V0O5VstThbfQdncarFVWThh_MVRneYkpttkVDshwoHw2XC1URsHylXMR2J6gjAn8XK3OvNwp-K_ICK-G1KqjjtZGCD_disr1z_RHS7jm-BeW4Gh-eyAf9O0eRvVcl5-PUk" /></form>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8IYzMaIU_ChLhus6hnFk3V1zo_5joJ_XZpDwEbNDhBCaKcWKgIYNMxlNOl82tSXfHH7VjkJUeWKoTJWJmcjPTnPiOfqG8zDyt21wX76W3gAaC89UiOHRVCa5JRHSORGrayJJngx8d22C-4e3F4Vqp00" /></form>
         </div>
     </form>
 
