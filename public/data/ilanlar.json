@@ -1,31 +1,72 @@
 {
-  "guncelleme": "2026-12-04T07:18:28.688Z",
+  "guncelleme": "2026-12-04T15:01:48.828Z",
+  "sonBasarili": "2026-12-04T15:01:48.828Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
+      "ad": "SBB Kamu İlanları",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "durum": "error",
-      "mesaj": "HTTP 403"
+      "mesaj": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
+      "tur": "canli",
+      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonBasarili": null,
+      "ilanSayisi": 0,
+      "hataTuru": "kisit"
     },
     {
       "id": "kariyerkapisi",
+      "ad": "Kariyer Kapısı İşe Alım",
+      "url": "https://kariyerkapisi.gov.tr/isealim",
       "durum": "error",
-      "mesaj": "Site açılıyor ancak ilan servisine erişilemiyor"
+      "mesaj": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
+      "tur": "canli",
+      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonBasarili": null,
+      "ilanSayisi": 0,
+      "hataTuru": "zaman-asimi"
     },
     {
       "id": "iskur",
+      "ad": "İŞKUR Açık İş İlanları",
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
       "durum": "warn",
-      "mesaj": "Sayfaya erişildi ancak ilan listesi okunamadı"
+      "mesaj": "Sayfa okundu, listelenecek ilan bulunamadı.",
+      "tur": "canli",
+      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonBasarili": "2026-12-04T15:01:48.828Z",
+      "ilanSayisi": 0
     },
     {
       "id": "osym",
+      "ad": "ÖSYM",
+      "url": "https://www.osym.gov.tr/SinavGrubu/Menu/338",
       "durum": "ok",
-      "mesaj": "Arşiv tarandı; son 90 günde yeni KPSS duyurusu bulunamadı"
+      "mesaj": "Arşiv tarandı. Son 90 günde yeni KPSS yerleştirme duyurusu yok.",
+      "tur": "canli",
+      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonBasarili": "2026-12-04T15:01:48.828Z",
+      "ilanSayisi": 0
     },
     {
       "id": "resmigazete",
-      "durum": "warn",
-      "mesaj": "Sayfaya erişildi ancak ilan listesi okunamadı"
+      "ad": "Resmî Gazete",
+      "url": "https://www.resmigazete.gov.tr/ilanlar",
+      "durum": "error",
+      "mesaj": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
+      "tur": "canli",
+      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonBasarili": null,
+      "ilanSayisi": 0,
+      "hataTuru": "zaman-asimi"
     }
   ],
+  "istatistik": {
+    "yeni": 0,
+    "mukerrer": 0,
+    "aktif": 0,
+    "arsiv": 0,
+    "reddedilen": {}
+  },
   "ilanlar": []
 }

@@ -1,177 +1,28 @@
 [
   {
     "kaynak": "kamuilan",
-    "url": "https://kamuilan.sbb.gov.tr/",
-    "http": 403,
-    "bayt": 1881,
-    "baslik": "Access Restricted",
-    "scriptler": [],
-    "baglantiSayisi": 1,
-    "bulunanIlan": 0,
-    "ornekler": []
-  },
-  {
-    "kaynak": "kamuilan",
-    "url": "https://kamuilan.sbb.gov.tr/",
-    "hata": "HTTP 403"
+    "hata": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
+    "hataTuru": "kisit",
+    "okunan": 0
   },
   {
     "kaynak": "kariyerkapisi",
-    "url": "https://kariyerkapisi.gov.tr/isealim",
-    "http": 200,
-    "bayt": 18761,
-    "baslik": "Kariyer Kapısı - Anasayfa",
-    "scriptler": [
-      "/lib/jquery/dist/jquery.min.o1o13a6vjx.js",
-      "/lib/bootstrap/dist/js/bootstrap.bundle.min.493y06b0oq.js",
-      "/lib/jquery-easing/jquery.easing.min.5n6xhusdby.js",
-      "/js/sb-admin-2.min.yi7fovv7uo.js",
-      "/lib/colorbox/jquery.colorbox-min.fwjkep9pfy.js",
-      "/lib/toastr/toastr.min.oosw0sin1v.js",
-      "/js/Infrastructure.ncmia0gyd4.js",
-      "/lib/select2/js/select2.min.z1f3u68ax1.js",
-      "https://www.googletagmanager.com/gtag/js?id=G-756JYX7QPN",
-      "/lib/toastr/toastr.min.oosw0sin1v.js",
-      "/lib/moment/moment.min.z27ubpdown.js",
-      "/js/Index/Main.dit3odhcc9.js"
-    ],
-    "baglantiSayisi": 15,
-    "bulunanIlan": 0,
-    "ornekler": []
+    "hata": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
+    "hataTuru": "zaman-asimi",
+    "okunan": 0
   },
   {
     "kaynak": "iskur",
-    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-    "http": 200,
-    "bayt": 83381,
-    "baslik": "Türkiye İş Kurumu - Açık İş İlanları",
-    "scriptler": [
-      "/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZHLPux4K3ZFOoHq9iEU6HeTBvzpMC8BN9dWhEi-Ve-rG19hLHQ2&amp;t=637346880242505677",
-      "/ajaxpro/prototype.ashx",
-      "/ajaxpro/core.ashx",
-      "/ajaxpro/converter.ashx",
-      "/ajaxpro/Iskur.Shared.Web.Controls.General.ListBoxes.IskurAjaxParameterComboBox,Iskur.Shared.ashx",
-      "/WebResource.axd?d=4Z8fsCksghgAVVYZWikO6QQSLX0U6AUAHC_SLC3szY5c-jk1XMe1Bye5Pvj-r3myt-nIsGvMmdjnQK3o_ACpTRRVYkW5wvDjTmGaargR5MXPAQr5qdQdu9G1pFto7lC3z1_hkw2&amp;t=639319293280000000",
-      "/WebResource.axd?d=dRiBGPdejDvRSZACHjQpqAQQI20lDOB-ssxlk5KRHWf0QqCclrkyP6FmB3oUhZOFWce8WSR2llbUyecg36gr8hktKu_U2JMdSRQToXDhxoneorphKnt7gC-8WdjAyhsyutc2Yw2&amp;t=639319293280000000",
-      "/Misc/Js/MessageBoxAjaxExtesions.js",
-      "/WebResource.axd?d=E1kycqiRljbjMUX9Ih7CexhbUUiwYtZRuack6RK2VYQO-lNLY6jXwIlM1J6oixhujUVK1bbxIaUVswsJOus-6ka5ytahUKKHE_WbvsW0DdgCQNIHUmwvbGtig-RIkZ9QpTYrup8jO-enHFgXGOR4e9atSBE1&amp;t=639319293280000000",
-      "/Misc/Js/MessageBox.js",
-      "/WebResource.axd?d=0Hq-3ai5RY-vv1wU1un-XoTbFuL9yjGTTZrERANEvXdw_wjIHf9ypuV4QamRN0bLgEbLXrYuCjYzWx6AgvvGA9YBDncouthH-axW5vi3OC6hJGAC17s5NOajBGuG156dIW6H9_udZhnubs9SOfqbAQViDCT890VUXBLhUmTbY-WUuuv20&amp;t=639319297100000000",
-      "/ScriptResource.axd?d=1HpV3OVB0CaEXoaafcqmhvHaonTamf33Mevpio93agSg7DcrBSIbEu4AW7ZZZZcFT-CyLWFDtOeM_igBgaVLAstKNfFM9Sc1lhXNGEA2shBInyJ93FtAZoqwBeuiHSEKf64w4w2&amp;t=ffffffffc7af5c66",
-      "/WebResource.axd?d=AGSrmhMchTqHskf9OTMJ2-CHIuPXYXkRQwpx2op-2S9uECGN2byIe4zGlj5IbmOoSTpKVMVs4UuMq26S-BDRCQ26rYtXSVyALTzx9mqA8KeWRR7PZc62owjpGcj8AYjseP0SpGFeTvJlxenCPyFgKNXNjAo1&amp;t=639319293280000000",
-      "/ScriptResource.axd?d=uHIkleVeDJf4xS50Krz-yOtXKuhQAhHhU2IvAWkL9DX3bos6J-QrzOW0dThQKGCdnaqpBAB2CuVBgjivsA_Bl_NFrP_HNwpIcD221WBnqF4xWcTsUfegD95fV9DDIFJ6bssRHBW-NxxLjl67HyMCiaqc7lY1&amp;t=ffffffffb4e3605f",
-      "/ScriptResource.axd?d=Jw6tUGWnA15YEa3ai3FadEv3x6fcqNb7R3Cgtaa8J3-3WfrAtbWI5OrbdcIK7ctzuEdZ-fP-qSfdLWe1N_zqENihgZy8491tikUECFQBX_J4VvusPeRT3CaPjj4gcwBixS3xmFBBZCDDnxsG3_7v2QG2ipc1&amp;t=ffffffffb4e3605f",
-      "/Assets/js/jquery-1.11.0.min.js",
-      "/Assets/js/html5shiv.js",
-      "/Assets/js/jquery-ui-1.10.4.custom.min.js",
-      "/Assets/js/jquery.maskedinput.min.js",
-      "/Assets/js/bootstrap.min.js",
-      "/Assets/js/select2.js",
-      "/Assets/js/select2_locale_tr.js",
-      "/Assets/js/bootstrap-switch.min.js",
-      "/Assets/js/iskur.portal.shared.js?v=202602191725",
-      "/Assets/js/iskur-domainsetter.js"
-    ],
-    "baglantiSayisi": 27,
-    "bulunanIlan": 0,
-    "ornekler": []
+    "okunan": 0
   },
   {
     "kaynak": "osym",
-    "url": "https://www.osym.gov.tr/SinavGrubu/Menu/338",
-    "http": 200,
-    "bayt": 446616,
-    "baslik": "Kamu Personel Se&#xE7;me S&#x131;nav&#x131; | T.C. Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı",
-    "scriptler": [
-      "/js/vendor/jquery-3.6.0.min.js",
-      "/js/bootstrap.bundle.min.js",
-      "/js/jquery.magnific-popup.min.js",
-      "/js/jquery.odometer.min.js",
-      "/js/jquery.appear.js",
-      "/js/gsap.js",
-      "/js/ScrollTrigger.js",
-      "/js/SplitText.js",
-      "/js/gsap-animation.js",
-      "/js/jquery.parallaxScroll.min.js",
-      "/js/ajax-form.js",
-      "/js/wow.min.js",
-      "/js/aos.js",
-      "/js/main.js",
-      "/js/select2.min.js",
-      "/js/jquery.cookie.min.js",
-      "/js/yeniTakvim.js?v=-Fv1eKH77xj4wm7xw1sUUsB2bPNCHA71dzoCPidGvTg",
-      "/js/sorukalibi.js",
-      "/js/accessibility.js"
-    ],
-    "baglantiSayisi": 338,
-    "bulunanIlan": 143,
-    "ornekler": [
-      {
-        "baslik": "3 Temmuz 2026 KPSS-2026/1: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
-        "url": "https://www.osym.gov.tr/kpss20261-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
-      },
-      {
-        "baslik": "17 Aralık 2025 KPSS-2025/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
-        "url": "https://www.osym.gov.tr/kpss20252-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
-      },
-      {
-        "baslik": "29 Eylül 2025 KPSS-2025/5: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
-        "url": "https://www.osym.gov.tr/kpss20255-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
-      },
-      {
-        "baslik": "10 Temmuz 2025 KPSS-2025/1: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
-        "url": "https://www.osym.gov.tr/kpss20251-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
-      },
-      {
-        "baslik": "2 Mayıs 2025 KPSS-2025/4: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
-        "url": "https://www.osym.gov.tr/kpss20254-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
-      }
-    ]
+    "okunan": 0
   },
   {
     "kaynak": "resmigazete",
-    "url": "https://www.resmigazete.gov.tr/ilanlar",
-    "http": 200,
-    "bayt": 207477,
-    "baslik": "T.C. Resmî Gazete",
-    "scriptler": [
-      "/assets/src/js/jquery-3.5.1.min.js?v=1.1",
-      "/assets/formhelper/formhelper.min.js",
-      "/assets/src/js/bootstrap.bundle.min.js?v=1.4",
-      "/assets/vendors/jquery-validation/jquery.validate.js",
-      "/assets/vendors/jquery-validation/additional-methods.js",
-      "/assets/vendors/jquery-validation/localization/messages_tr.js",
-      "/assets/vendors/jquery-validation/jquery.validate.unobtrusive.min.js",
-      "https://www.googletagmanager.com/gtag/js?id=UA-21405575-7",
-      "https://www.google.com/recaptcha/api.js",
-      "/assets/js/moment-with-locales-2_30_1.js",
-      "/assets/src/js/tempusdominus-bootstrap-4-prod.js?v=1.02&amp;v=Ug3Xnp2xa41wXOB5oTmkE-u106I6uh94K0c2tEpQbiQ",
-      "/assets/src/js/sweetalert2.min.js?v=1.1",
-      "/assets/src/js/combodate.js",
-      "/assets/vendors/datatables/jquery.dataTables_1_11_3.min.js",
-      "/assets/vendors/datatables/Responsive-2.2.2/js/dataTables.responsive.min.js",
-      "/assets/vendors/datatables/Scroller-1.5.0/js/dataTables.scroller.min.js",
-      "/assets/vendors/datatables/dataTables.bootstrap4.min.js",
-      "/assets/vendors/datatables/Responsive-2.2.2/js/responsive.bootstrap4.min.js",
-      "/assets/vendors/datatables/Scroller-1.5.0/js/scroller.bootstrap4.min.js",
-      "/assets/src/js/jquery.redirect.js",
-      "/assets/vendors/remotemodal/remotemodal.js"
-    ],
-    "baglantiSayisi": 69,
-    "bulunanIlan": 0,
-    "ornekler": []
-  },
-  {
-    "kaynak": "kariyerkapisi-rss",
-    "http": 200,
-    "bayt": 5560,
-    "tur": "text/html; charset=utf-8",
-    "bulunanIlan": 0,
-    "ornekler": []
-  },
-  {
-    "kaynak": "kariyerkapisi-api",
-    "hata": "fetch failed",
-    "neden": "UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: api.kariyerkapisi.gov.tr:443, timeout: 10000ms)"
+    "hata": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
+    "hataTuru": "zaman-asimi",
+    "okunan": 0
   }
 ]
