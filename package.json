@@ -1,0 +1,10 @@
+{
+  "name": "kpssataman",
+  "private": true,
+  "description": "KPSS Ataman: kamu personeli ilan takip platformu",
+  "scripts": {
+    "test": "node --test tests/test.mjs",
+    "cek": "node scripts/fetch-ilanlar.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

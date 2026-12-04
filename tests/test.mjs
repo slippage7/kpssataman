@@ -1,0 +1,105 @@
+// Sentetik test verisi: yalnızca bu dosyada kullanılır, siteye hiçbir zaman girmez.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { levelsOf, pointTypeOf, cutoffOf, deadlineOf, kontenjanOf, kategoriOf, normalizeIlan, gecersizNeden, extractLinks } from '../scripts/lib/common.mjs';
+import { birlestir } from '../scripts/lib/store.mjs';
+
+const M = createRequire(import.meta.url)('../public/assets/match.js');
+
+const tam = (o = {}) => ({ id: 't1', ogrenim: ['onlisans'], puanTuru: 'P93', tabanPuan: 70, bolumler: ['Bilgisayar Programcılığı'], nitelikKodlari: ['3010'], sartlarDogrulandi: true, ...o });
+const profil = (o = {}) => ({ level: 'onlisans', pt: 'P93', score: 78, bolum: 'Bilgisayar Programcılığı', kodlar: ['3010'], ...o });
+
+test('tüm şartlar bilinip karşılanıyorsa uygun', () => {
+  assert.equal(M.evaluate(tam(), profil()).durum, 'uygun');
+});
+test('puan düşükse uygunDegil', () => {
+  assert.equal(M.evaluate(tam({ tabanPuan: 85 }), profil()).durum, 'uygunDegil');
+});
+test('öğrenim düzeyi uyuşmazsa uygunDegil', () => {
+  assert.equal(M.evaluate(tam({ ogrenim: ['lisans'] }), profil()).durum, 'uygunDegil');
+});
+test('puan türü uyuşmazsa uygunDegil', () => {
+  assert.equal(M.evaluate(tam({ puanTuru: 'P3' }), profil()).durum, 'uygunDegil');
+});
+test('bölüm listede yoksa uygunDegil, bölüm girilmediyse kontrol', () => {
+  assert.equal(M.evaluate(tam({ bolumler: ['Hemşirelik'] }), profil()).durum, 'uygunDegil');
+  assert.equal(M.evaluate(tam(), profil({ bolum: '' })).durum, 'kontrol');
+});
+test('nitelik kodu eşleşmezse uygunDegil', () => {
+  assert.equal(M.evaluate(tam({ nitelikKodlari: ['9999'] }), profil()).durum, 'uygunDegil');
+});
+test('ilanda bilgi eksikse asla uygun denmez', () => {
+  const s = M.evaluate(tam({ tabanPuan: null }), profil());
+  assert.equal(s.durum, 'kontrol');
+  assert.ok(s.nedenler.some((n) => n.t === 'eksik' && n.k === 'puan'));
+  const bos = M.evaluate({ id: 'x' }, profil());
+  assert.equal(bos.durum, 'kontrol');
+  assert.ok(bos.eksik >= 4);
+});
+test('sıralama: uygun, kontrol, uygunDegil', () => {
+  const r = M.evaluateAll([tam({ id: 'c', tabanPuan: 99 }), tam({ id: 'b', tabanPuan: null }), tam({ id: 'a' })], profil());
+  assert.deepEqual(r.map((x) => x.ilan.id), ['a', 'b', 'c']);
+});
+test('bölüm eşleşmesi Türkçe karakter ve kısmi ad toleranslı', () => {
+  assert.ok(M.departmentMatches('Bilgisayar Programcılığı', ['BİLGİSAYAR PROGRAMCILIĞI Ön Lisans']));
+  assert.ok(!M.departmentMatches('Hemşirelik', ['Bilgisayar Programcılığı']));
+});
+
+test('metinden alan çıkarma', () => {
+  assert.deepEqual(levelsOf('Ön lisans ve lisans mezunu'), ['onlisans', 'lisans']);
+  assert.deepEqual(levelsOf('Ortaöğretim mezunu'), ['orta']);
+  assert.equal(levelsOf('Lisansüstü'), null);
+  assert.equal(pointTypeOf('KPSS P93 puan türü'), 'P93');
+  assert.equal(cutoffOf('Taban puan: 72,5 olmalı'), 72.5);
+  assert.equal(cutoffOf('Başvuru 05.12.2026'), null);
+  assert.equal(deadlineOf('Son başvuru tarihi: 15.12.2026'), '2026-12-15');
+  assert.equal(deadlineOf('Yayın 15.12.2026'), null);
+  assert.equal(deadlineOf('Son başvuru 31.02.2026'), null);
+  assert.equal(kontenjanOf('12 sözleşmeli personel alınacaktır'), 12);
+  assert.equal(kontenjanOf('Kontenjan hakkında bilgi'), null);
+  assert.equal(kategoriOf('X Üniversitesi personel alımı'), 'universite');
+});
+test('geçersiz kayıtlar elenir', () => {
+  assert.ok(gecersizNeden(normalizeIlan({ baslik: 'Uzun bir ilan başlığı', url: 'https://a.gov.tr/x.xls' }, 'k')));
+  assert.ok(gecersizNeden(normalizeIlan({ baslik: 'Uzun bir ilan başlığı' }, 'k')));
+  assert.equal(gecersizNeden(normalizeIlan({ baslik: 'Uzun bir ilan başlığı', url: 'https://a.gov.tr/ilan/1' }, 'k')), null);
+});
+test('bağlantı çıkarma dosya bağlantılarını almaz', () => {
+  const l = extractLinks('<a href="/a.pdf">Personel alım ilanı duyurusu</a><a href="/i/1">Personel alım ilanı duyurusu</a>', 'https://x.gov.tr/', { anahtar: /alım/i });
+  assert.equal(l.length, 1);
+});
+
+const kayit = (o) => normalizeIlan({ baslik: 'Sentetik personel alımı ilanı', url: 'https://x.gov.tr/' + (o.u || '1'), kurum: 'Kurum A', sonBasvuru: '2026-12-30', ...o }, o.kaynak || 'kariyerkapisi');
+const simdi = new Date('2026-12-03T09:00:00Z');
+
+test('depo: yeni ilan eklenir, tekrar çekimde mükerrer olmaz, ilk görülme korunur', () => {
+  const a = birlestir({ eski: { ilanlar: [], arsiv: [] }, yeni: [kayit({})], basarili: new Set(['kariyerkapisi']), simdi });
+  assert.equal(a.ilanlar.length, 1);
+  assert.equal(a.istatistik.yeni, 1);
+  const b = birlestir({ eski: a, yeni: [kayit({})], basarili: new Set(['kariyerkapisi']), simdi: new Date('2026-12-04T09:00:00Z') });
+  assert.equal(b.ilanlar.length, 1);
+  assert.equal(b.istatistik.yeni, 0);
+  assert.equal(b.ilanlar[0].ilkGorulme, a.ilanlar[0].ilkGorulme);
+  assert.notEqual(b.ilanlar[0].sonKontrol, a.ilanlar[0].sonKontrol);
+});
+test('depo: süresi dolan arşive gider', () => {
+  const a = birlestir({ eski: { ilanlar: [], arsiv: [] }, yeni: [kayit({ sonBasvuru: '2026-12-02' })], basarili: new Set(['kariyerkapisi']), simdi });
+  assert.equal(a.ilanlar.length, 0);
+  assert.equal(a.arsiv[0].arsivNedeni, 'başvuru süresi doldu');
+});
+test('depo: başarılı kaynakta kaybolan ilan arşive, başarısız kaynakta kalan ilan korunur', () => {
+  const a = birlestir({ eski: { ilanlar: [], arsiv: [] }, yeni: [kayit({})], basarili: new Set(['kariyerkapisi']), simdi });
+  const kaldi = birlestir({ eski: a, yeni: [], basarili: new Set(), simdi });
+  assert.equal(kaldi.ilanlar.length, 1);
+  const gitti = birlestir({ eski: a, yeni: [], basarili: new Set(['kariyerkapisi']), simdi });
+  assert.equal(gitti.ilanlar.length, 0);
+  assert.equal(gitti.arsiv[0].arsivNedeni, 'kaynaktan kaldırıldı');
+});
+test('depo: kaynaklar arası aynı ilan tek kayıtta birleşir', () => {
+  const r = birlestir({ eski: { ilanlar: [], arsiv: [] }, yeni: [kayit({ kaynak: 'iskur', u: '9' }), kayit({ kaynak: 'kamuilan', u: '8' })], basarili: new Set(['iskur', 'kamuilan']), simdi });
+  assert.equal(r.ilanlar.length, 1);
+  assert.equal(r.ilanlar[0].kaynak, 'kamuilan');
+  assert.deepEqual([...r.ilanlar[0].kaynaklar].sort(), ['iskur', 'kamuilan']);
+  assert.equal(r.istatistik.mukerrer, 1);
+});
