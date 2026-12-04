@@ -4,7 +4,7 @@
   const M = window.KPSSMatch;
   const TABS = ['uygun', 'tum', 'merkezi', 'iskur', 'arsiv', 'kaynak'];
   const LEVELS = M.LEVELS;
-  const KATEGORI = { memur: 'Memur', sozlesmeli: 'Sözleşmeli personel', isci: 'İşçi', universite: 'Üniversite', belediye: 'Belediye', bakanlik: 'Bakanlık', merkezi: 'Merkezî yerleştirme', diger: 'Diğer' };
+  const KATEGORI = { memur: 'Memur', sozlesmeli: 'Sözleşmeli personel', isci: 'İşçi', universite: 'Üniversite', belediye: 'Belediye', bakanlik: 'Bakanlık', merkezi: 'Merkezi yerleştirme', diger: 'Diğer' };
   const KEY = 'kpssataman-v2';
   const STALE_SAAT = 36;
 
@@ -12,8 +12,8 @@
     { id: 'kamuilan', ad: 'SBB Kamu İlanları', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'Kamu kurumlarının personel alım duyuruları.' },
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İnsan Kaynakları Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kamu kurumlarının personel alım ilanları ve başvuru süreçleri.' },
     { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'Türkiye İş Kurumu', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dahil olmak üzere yayımlanan açık iş ilanları.' },
-    { id: 'osym', ad: 'ÖSYM', kurum: 'Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezî yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
-    { id: 'resmigazete', ad: 'Resmî Gazete', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kamu kurumlarının Resmî Gazete\'de yayımladığı resmî ilanlar.' },
+    { id: 'osym', ad: 'ÖSYM', kurum: 'Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezi yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
+    { id: 'resmigazete', ad: 'Resmî Gazete', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kamu kurumlarının Resmî Gazete\'de yayımladığı resmi ilanlar.' },
   ];
   const kaynakAdi = (id) => { const s = SOURCES.find((x) => x.id === id); return s ? s.ad : id === 'manuel' ? 'Elle eklendi' : id || 'Kaynak'; };
 
@@ -71,34 +71,33 @@
     if (sonuc) c.classList.add('card-' + DURUM[sonuc.durum].sinif);
     c.appendChild(el('h3', null, i.baslik || 'İlan'));
 
-    const meta = el('div', 'meta');
     const kurum = [i.kurum, i.birim].filter(Boolean).join(' · ');
-    if (kurum) meta.appendChild(el('span', null, kurum));
-    if (i.il) meta.appendChild(el('span', null, i.il));
-    if (i.kadro) meta.appendChild(el('span', null, 'Kadro: ' + i.kadro));
-    if (Number.isInteger(i.kontenjan)) meta.appendChild(el('span', null, 'Kontenjan: ' + i.kontenjan));
-    if (meta.childNodes.length) c.appendChild(meta);
+    if (kurum) c.appendChild(el('p', 'card-org', kurum));
 
-    const tarihler = el('div', 'dates');
     const bas = fmtTarih(i.baslangicTarihi), yay = fmtTarih(i.yayinTarihi), son = fmtTarih(i.sonBasvuru);
-    if (bas) tarihler.appendChild(el('span', null, 'Başvuru başlangıcı: ' + bas));
-    if (yay && !bas) tarihler.appendChild(el('span', null, 'Yayım tarihi: ' + yay));
-    if (son) {
-      const d = kalan(i);
-      const s = el('strong', d !== null && d >= 0 && d <= 3 ? 'urgent' : null, 'Son başvuru: ' + son);
-      tarihler.appendChild(s);
-      if (d !== null) tarihler.appendChild(el('span', null, d < 0 ? 'Süresi doldu' : d === 0 ? 'Son gün bugün' : d + ' gün kaldı'));
-    } else if (!secenek.tarihsizGizle) {
-      tarihler.appendChild(el('span', 'unknown', 'Son başvuru tarihi okunamadı. Resmî ilandan doğrulayın.'));
-    }
-    c.appendChild(tarihler);
+    const d = kalan(i);
+    const gerekli = !secenek.tarihsizGizle;
+    const olgular = el('dl', 'facts');
+    const olgu = (k, v, cls) => {
+      const w = el('div', cls || null);
+      w.appendChild(el('dt', null, k));
+      const dd = el('dd', v ? null : 'na', v || 'Belirtilmemiş');
+      w.appendChild(dd); olgular.appendChild(w);
+    };
+    if (i.il) olgu('İl', i.il);
+    if (gerekli || i.kadro) olgu('Kadro', i.kadro || null);
+    if (gerekli || Number.isInteger(i.kontenjan)) olgu('Kontenjan', Number.isInteger(i.kontenjan) ? String(i.kontenjan) : null);
+    if (gerekli || (i.ogrenim && i.ogrenim.length)) olgu('Öğrenim', i.ogrenim && i.ogrenim.length ? i.ogrenim.map((l) => LEVELS[l] || l).join(' / ') : null);
+    if (gerekli || i.puanTuru || typeof i.tabanPuan === 'number') olgu('Puan', [i.puanTuru, typeof i.tabanPuan === 'number' ? 'taban ' + fmtPuan(i.tabanPuan) : null].filter(Boolean).join(' · ') || null);
+    if (bas) olgu('Başvuru başlangıcı', bas);
+    else if (yay) olgu('Yayım tarihi', yay);
+    if (son) olgu('Son başvuru', son + (d === null ? '' : d < 0 ? ' (süresi doldu)' : d === 0 ? ' (son gün bugün)' : ' (' + d + ' gün kaldı)'), d !== null && d >= 0 && d <= 3 ? 'urgent' : null);
+    else if (gerekli) olgu('Son başvuru', null);
+    c.appendChild(olgular);
 
     const b = el('div', 'badges');
     (i.kaynaklar && i.kaynaklar.length ? i.kaynaklar : [i.kaynak]).forEach((k) => b.appendChild(el('span', 'badge', kaynakAdi(k))));
     if (i.kategori && KATEGORI[i.kategori] && i.kategori !== 'diger') b.appendChild(el('span', 'badge', KATEGORI[i.kategori]));
-    if (i.ogrenim && i.ogrenim.length) b.appendChild(el('span', 'badge', i.ogrenim.map((l) => LEVELS[l] || l).join(' / ')));
-    if (i.puanTuru) b.appendChild(el('span', 'badge', i.puanTuru));
-    if (typeof i.tabanPuan === 'number') b.appendChild(el('span', 'badge', 'Taban puan: ' + fmtPuan(i.tabanPuan)));
     if (secenek.arsivNedeni) b.appendChild(el('span', 'badge warn', 'Arşiv nedeni: ' + secenek.arsivNedeni));
     if (sonuc) b.appendChild(el('span', 'badge ' + DURUM[sonuc.durum].sinif, DURUM[sonuc.durum].etiket));
     c.appendChild(b);
@@ -120,7 +119,7 @@
     const alt = el('div', 'card-foot');
     const z = fmtZaman(i.sonKontrol);
     alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
-    const a = el('a', 'go', secenek.arsiv ? 'Resmî sayfayı aç' : 'Resmî ilanı gör');
+    const a = el('a', 'go', secenek.arsiv ? 'Resmi sayfayı aç' : 'Resmi ilanı gör');
     a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
     alt.appendChild(a);
     c.appendChild(alt);
@@ -131,20 +130,20 @@
   function kaynakOzeti() {
     const hatali = state.kaynaklar.filter((k) => k.durum !== 'ok').length;
     if (!state.kaynaklar.length) return '';
-    return hatali ? ' Şu anda ' + state.kaynaklar.length + ' kaynağın ' + hatali + ' tanesi tam okunamıyor. Ayrıntı için “Resmî kaynaklar” bölümüne bakın.' : '';
+    return hatali ? ' Şu anda ' + state.kaynaklar.length + ' kaynağın ' + hatali + ' tanesi tam okunamıyor. Ayrıntı için “Resmi kaynaklar” bölümüne bakın.' : '';
   }
   function bos(container, metin, buton) {
     const empty = el('div', 'empty');
     empty.appendChild(el('p', null, metin));
     if (buton !== false) {
-      const button = el('button', 'empty-action', 'Resmî kaynakları görüntüle');
+      const button = el('button', 'empty-action', 'Resmi kaynakları görüntüle');
       button.type = 'button';
       button.addEventListener('click', () => showTab('kaynak'));
       empty.appendChild(button);
     }
     container.appendChild(empty);
   }
-  const VERI_YOK = () => 'Sistemde şu anda doğrulanmış ve aktif bir ilan kaydı yok. Bu, kurumların ilan yayımlamadığı anlamına gelmez.' + kaynakOzeti() + ' Güncel duyurular için resmî kaynakları inceleyin.';
+  const VERI_YOK = () => 'Sistemde şu anda doğrulanmış ve aktif bir ilan kaydı yok. Bu, kurumların ilan yayımlamadığı anlamına gelmez.' + kaynakOzeti() + ' Güncel duyurular için resmi kaynakları inceleyin.';
 
   /* ---------- Listeler ---------- */
   function aktifIlanlar() { return state.ilanlar.filter((i) => !kaynakDisi(i) && aktifMi(i)); }
@@ -183,7 +182,7 @@
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
     const bolumler = [
       ['uygun', 'Koşullar karşılanıyor', 'Bu ilanlarda öğrenim, puan türü, puan, bölüm ve nitelik şartlarının tamamı okunabildi ve sizinle uyuşuyor.'],
-      ['kontrol', 'Koşulları kontrol edin', 'Çelişen bir şart yok. Ancak bazı şartlar ilan listesinden okunamadı veya bilgi girmediniz. Resmî ilan metnini inceleyin.'],
+      ['kontrol', 'Koşulları kontrol edin', 'Çelişen bir şart yok. Ancak bazı şartlar ilan listesinden okunamadı veya bilgi girmediniz. Resmi ilan metnini inceleyin.'],
     ];
     if (state.hepsi) bolumler.push(['uygunDegil', 'Koşulları karşılamıyor', 'En az bir şart sizinle uyuşmuyor. Ayrıntıyı kartta görebilirsiniz.']);
     bolumler.forEach((g) => {
@@ -236,13 +235,13 @@
     const box = $(id); box.textContent = '';
     const rows = state.ilanlar.filter(tahmin).sort((a, b) => (b.yayinTarihi || b.ilkGorulme || '') < (a.yayinTarihi || a.ilkGorulme || '') ? -1 : 1);
     if (!rows.length) { bos(box, bosMetin + kaynakOzeti()); return; }
-    box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmî duyurusundan doğrulayın.'));
+    box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmi duyurusundan doğrulayın.'));
     rows.forEach((i) => box.appendChild(kart(i, null, secenek)));
   }
   const renderMerkezi = () => renderListe('list-merkezi', (i) => i.kaynak === 'osym' || i.kategori === 'merkezi',
-    'Son 90 gün içinde yayımlanmış bir ÖSYM merkezî yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmî duyurularını inceleyin.', { tarihsizGizle: true });
+    'Son 90 gün içinde yayımlanmış bir ÖSYM merkezi yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmi duyurularını inceleyin.', { tarihsizGizle: true });
   const renderIskur = () => renderListe('list-iskur', (i) => i.kaynak === 'iskur',
-    'Şu anda listelenebilen bir İŞKUR ilanı yok. Güncel açık iş ilanları için İŞKUR’un resmî internet sitesini ziyaret edin.');
+    'Şu anda listelenebilen bir İŞKUR ilanı yok. Güncel açık iş ilanları için İŞKUR’un resmi internet sitesini ziyaret edin.');
 
   function renderArsiv() {
     const box = $('list-arsiv'); box.textContent = '';
@@ -277,7 +276,7 @@
       } else {
         c.appendChild(el('p', 'source-message', 'Bu kaynak henüz kontrol edilmedi.'));
       }
-      const a = el('a', 'go', 'Resmî sayfayı aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      const a = el('a', 'go', 'Resmi sayfayı aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       c.appendChild(a); box.appendChild(c);
     });
   }
@@ -335,7 +334,7 @@
     const s = $('status');
     const notlar = [];
     const ok = state.kaynaklar.filter((k) => k.durum === 'ok').length;
-    if (state.kaynaklar.length && ok === 0) notlar.push('Şu anda hiçbir kaynaktan ilan okunamıyor. Aşağıdaki liste boş olabilir. Güncel ilanlar için resmî kaynakları doğrudan ziyaret edin.');
+    if (state.kaynaklar.length && ok === 0) notlar.push('Şu anda hiçbir kaynaktan ilan okunamıyor. Aşağıdaki liste boş olabilir. Güncel ilanlar için resmi kaynakları doğrudan ziyaret edin.');
     else if (state.kaynaklar.length && ok < state.kaynaklar.length) notlar.push((state.kaynaklar.length - ok) + ' kaynak tam okunamıyor. Listelenen ilanlar yalnızca okunabilen kaynaklara dayanır.');
     if (d.guncelleme) {
       const saat = (Date.now() - new Date(d.guncelleme).getTime()) / 3600000;
@@ -383,7 +382,7 @@
       })
       .catch(() => {
         state.yuklendi = true;
-        $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmî internet sitelerini ziyaret edebilirsiniz.';
+        $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmi internet sitelerini ziyaret edebilirsiniz.';
         renderHepsi();
       });
   }

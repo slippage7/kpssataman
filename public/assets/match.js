@@ -5,7 +5,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var LEVELS = { orta: 'Ortaöğretim', onlisans: 'Ön lisans', lisans: 'Lisans' };
+  var LEVELS = { orta: 'Ortaöğretim', onlisans: 'Önlisans', lisans: 'Lisans' };
   var DEFAULT_PT = { orta: 'P94', onlisans: 'P93', lisans: 'P3' };
 
   function norm(s) {
