@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-04T06:01:48.210Z",
+  "guncelleme": "2026-12-04T07:18:28.688Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
@@ -23,8 +23,8 @@
     },
     {
       "id": "resmigazete",
-      "durum": "error",
-      "mesaj": "The operation was aborted due to timeout"
+      "durum": "warn",
+      "mesaj": "Sayfaya erişildi ancak ilan listesi okunamadı"
     }
   ],
   "ilanlar": []
