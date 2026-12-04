@@ -166,12 +166,22 @@ async function resmiGazeteCanli(ctx) {
 
 /* ---------- İŞKUR (kamu işyerleri filtresi) ---------- */
 
-function aspnetAlanlari(html) {
+// ASP.NET formunun tarayıcının göndereceği tüm alanlarını (gizli alanlar, varsayılan seçimler) toplar.
+export function aspnetAlanlari(html) {
   const f = {};
-  for (const m of html.matchAll(/<input[^>]+type="hidden"[^>]*>/gi)) {
-    const ad = (m[0].match(/name="([^"]+)"/) || [])[1];
-    const deger = decodeHtml((m[0].match(/value="([^"]*)"/) || [])[1] || '');
-    if (ad) f[ad] = deger;
+  const nitelik = (etiket, ad) => { const m = etiket.match(new RegExp('\\s' + ad + '="([^"]*)"', 'i')); return m ? decodeHtml(m[1]) : null; };
+  for (const m of html.matchAll(/<input\b[^>]*>/gi)) {
+    const ad = nitelik(m[0], 'name'); if (!ad) continue;
+    const tur = (nitelik(m[0], 'type') || 'text').toLowerCase();
+    if (['submit', 'button', 'image', 'reset', 'file'].includes(tur)) continue;
+    if ((tur === 'radio' || tur === 'checkbox') && !/\schecked\b/i.test(m[0])) continue;
+    f[ad] = nitelik(m[0], 'value') ?? (tur === 'checkbox' ? 'on' : '');
+  }
+  for (const m of html.matchAll(/<select\b[^>]*name="([^"]+)"[^>]*>([\s\S]*?)<\/select>/gi)) {
+    const secenekler = [...m[2].matchAll(/<option\b([^>]*)>/gi)];
+    if (!secenekler.length) continue;
+    const secili = secenekler.find((o) => /\sselected\b/i.test(o[1])) || secenekler[0];
+    f[decodeHtml(m[1])] = nitelik(secili[1], 'value') ?? '';
   }
   return f;
 }
