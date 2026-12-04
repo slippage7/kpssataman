@@ -1,250 +1,390 @@
 (function () {
   'use strict';
 
-  var SOURCES = [
+  const M = window.KPSSMatch;
+  const TABS = ['uygun', 'tum', 'merkezi', 'iskur', 'arsiv', 'kaynak'];
+  const LEVELS = M.LEVELS;
+  const KATEGORI = { memur: 'Memur', sozlesmeli: 'Sözleşmeli personel', isci: 'İşçi', universite: 'Üniversite', belediye: 'Belediye', bakanlik: 'Bakanlık', merkezi: 'Merkezî yerleştirme', diger: 'Diğer' };
+  const KEY = 'kpssataman-v2';
+  const STALE_SAAT = 36;
+
+  const SOURCES = [
     { id: 'kamuilan', ad: 'SBB Kamu İlanları', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'Kamu kurumlarının personel alım duyuruları.' },
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İnsan Kaynakları Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kamu kurumlarının personel alım ilanları ve başvuru süreçleri.' },
-    { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'Türkiye İş Kurumu', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dâhil olmak üzere yayımlanan açık iş ilanları.' },
+    { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'Türkiye İş Kurumu', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dahil olmak üzere yayımlanan açık iş ilanları.' },
     { id: 'osym', ad: 'ÖSYM', kurum: 'Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', not: 'KPSS merkezî yerleştirme tercih kılavuzları ve sonuçları. Bu duyurular kurumların doğrudan personel alımlarından ayrı değerlendirilir.' },
-    { id: 'resmigazete', ad: 'Resmî Gazete', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kamu kurumlarının Resmî Gazete\'de yayımladığı resmî ilanlar.' }
+    { id: 'resmigazete', ad: 'Resmî Gazete', kurum: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', not: 'Kamu kurumlarının Resmî Gazete\'de yayımladığı resmî ilanlar.' },
   ];
-  var LEVELS = { lisans: 'Lisans', onlisans: 'Ön lisans', orta: 'Ortaöğretim' };
-  var KEY = 'kpssataman-v1';
+  const kaynakAdi = (id) => { const s = SOURCES.find((x) => x.id === id); return s ? s.ad : id === 'manuel' ? 'Elle eklendi' : id || 'Kaynak'; };
 
-  var state = { level: 'lisans', pt: 'P3', score: '', ilanlar: [], kaynaklar: [], loaded: false };
-  var $ = function (id) { return document.getElementById(id); };
+  const state = {
+    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', hepsi: false,
+    ilanlar: [], arsiv: null, kaynaklar: [], meta: {}, yuklendi: false,
+  };
+  const $ = (id) => document.getElementById(id);
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ level: state.level, pt: state.pt, score: state.score })); } catch (e) {} }
+  /* ---------- Yardımcılar ---------- */
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  const num = M.parseScore;
+  const fmtPuan = (n) => n.toFixed(3).replace('.', ',');
+  function fmtTarih(iso) {
+    if (!iso) return null;
+    const d = new Date(iso + 'T00:00:00Z');
+    return isNaN(d) ? null : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
+  function fmtZaman(iso) {
+    if (!iso) return null;
+    const d = new Date(iso);
+    return isNaN(d) ? null : d.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
+  }
+  const gunTR = (iso) => iso ? new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }) : null;
+  const kalan = (i) => M.daysLeft(i);
+  const aktifMi = (i) => i.sonBasvuru && i.sonBasvuru >= M.today();
+  const resmiUrl = (i) => i.basvuruUrl || i.url;
+  const kaynakDisi = (i) => i.kaynak === 'osym' || i.kaynak === 'iskur' || i.kategori === 'merkezi';
+  const sonBasvuruSirasi = (a, b) => (a.sonBasvuru || '9999') < (b.sonBasvuru || '9999') ? -1 : (a.sonBasvuru || '9999') > (b.sonBasvuru || '9999') ? 1 : 0;
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ level: state.level, pt: state.pt, score: state.score, bolum: state.bolum, kodlar: state.kodlar })); } catch (e) {}
+  }
   function load() {
     try {
-      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (d) { state.level = d.level || state.level; state.pt = d.pt || state.pt; state.score = d.score || ''; }
+      const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d) ['level', 'pt', 'score', 'bolum', 'kodlar'].forEach((k) => { if (typeof d[k] === 'string') state[k] = d[k]; });
     } catch (e) {}
   }
-  function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
-  function fmt(n) { return n.toFixed(3).replace('.', ','); }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function srcName(id) { for (var i = 0; i < SOURCES.length; i++) if (SOURCES[i].id === id) return SOURCES[i].ad; return id || 'Kaynak'; }
-
-  function daysLeft(iso) {
-    if (!iso) return null;
-    var t = new Date(iso + 'T23:59:59');
-    if (isNaN(t)) return null;
-    return Math.ceil((t - new Date()) / 86400000);
-  }
-  function isActive(i) { var d = daysLeft(i.sonBasvuru); return d !== null && d >= 0; }
-  function sortByDeadline(a, b) {
-    var da = daysLeft(a.sonBasvuru), db = daysLeft(b.sonBasvuru);
-    if (da === null) return 1; if (db === null) return -1; return da - db;
+  function profil() {
+    return { level: state.level, pt: state.pt, score: num(state.score), bolum: state.bolum, kodlar: state.kodlar.split(/[\s,;]+/).filter(Boolean) };
   }
 
-  function card(i, score) {
-    var c = el('article', 'card');
+  /* ---------- Kart ---------- */
+  const DURUM = {
+    uygun: { sinif: 'ok', etiket: 'Koşullar karşılanıyor' },
+    kontrol: { sinif: 'warn', etiket: 'Koşulları kontrol edin' },
+    uygunDegil: { sinif: 'bad', etiket: 'Koşullar karşılanmıyor' },
+  };
+  const NEDEN_ETIKET = { ok: 'Uygun', eksik: 'Kontrol edin', ret: 'Uygun değil' };
+
+  function kart(i, sonuc, secenek) {
+    secenek = secenek || {};
+    const c = el('article', 'card');
+    if (sonuc) c.classList.add('card-' + DURUM[sonuc.durum].sinif);
     c.appendChild(el('h3', null, i.baslik || 'İlan'));
-    var meta = el('div', 'meta');
-    if (i.kurum) meta.appendChild(el('span', null, i.kurum));
-    if (i.yayinTarihi && !isNaN(new Date(i.yayinTarihi).getTime())) meta.appendChild(el('span', null, 'Yayımlanma tarihi: ' + new Date(i.yayinTarihi).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })));
+
+    const meta = el('div', 'meta');
+    const kurum = [i.kurum, i.birim].filter(Boolean).join(' · ');
+    if (kurum) meta.appendChild(el('span', null, kurum));
     if (i.il) meta.appendChild(el('span', null, i.il));
-    if (i.kadro) meta.appendChild(el('span', null, 'Kadro bilgisi: ' + i.kadro));
-    c.appendChild(meta);
-    var b = el('div', 'badges');
-    b.appendChild(el('span', 'badge', srcName(i.kaynak)));
-    if (i.ogrenim && LEVELS[i.ogrenim]) b.appendChild(el('span', 'badge', LEVELS[i.ogrenim]));
-    if (i.puanTuru) b.appendChild(el('span', 'badge', i.puanTuru));
-    if (typeof i.tabanPuan === 'number') {
-      var ok = score !== null && score >= i.tabanPuan;
-      b.appendChild(el('span', 'badge' + (score === null ? '' : ok ? ' ok' : ' warn'), 'Taban puan: ' + fmt(i.tabanPuan)));
-    } else {
-      b.appendChild(el('span', 'badge warn', 'Taban puan bilgisi bulunmuyor.'));
+    if (i.kadro) meta.appendChild(el('span', null, 'Kadro: ' + i.kadro));
+    if (Number.isInteger(i.kontenjan)) meta.appendChild(el('span', null, 'Kontenjan: ' + i.kontenjan));
+    if (meta.childNodes.length) c.appendChild(meta);
+
+    const tarihler = el('div', 'dates');
+    const bas = fmtTarih(i.baslangicTarihi), yay = fmtTarih(i.yayinTarihi), son = fmtTarih(i.sonBasvuru);
+    if (bas) tarihler.appendChild(el('span', null, 'Başvuru başlangıcı: ' + bas));
+    if (yay && !bas) tarihler.appendChild(el('span', null, 'Yayım tarihi: ' + yay));
+    if (son) {
+      const d = kalan(i);
+      const s = el('strong', d !== null && d >= 0 && d <= 3 ? 'urgent' : null, 'Son başvuru: ' + son);
+      tarihler.appendChild(s);
+      if (d !== null) tarihler.appendChild(el('span', null, d < 0 ? 'Süresi doldu' : d === 0 ? 'Son gün bugün' : d + ' gün kaldı'));
+    } else if (!secenek.tarihsizGizle) {
+      tarihler.appendChild(el('span', 'unknown', 'Son başvuru tarihi okunamadı. Resmî ilandan doğrulayın.'));
     }
-    var d = daysLeft(i.sonBasvuru);
-    if (d !== null) b.appendChild(el('span', 'badge' + (d <= 3 ? ' warn' : ''), d === 0 ? 'Son başvuru tarihi bugün.' : 'Son başvuru tarihine ' + d + ' gün kaldı.'));
-    else b.appendChild(el('span', 'badge warn', 'Son başvuru tarihi doğrulanamadı. Bu kayıt aktif ilan olarak gösterilmez.'));
+    c.appendChild(tarihler);
+
+    const b = el('div', 'badges');
+    (i.kaynaklar && i.kaynaklar.length ? i.kaynaklar : [i.kaynak]).forEach((k) => b.appendChild(el('span', 'badge', kaynakAdi(k))));
+    if (i.kategori && KATEGORI[i.kategori] && i.kategori !== 'diger') b.appendChild(el('span', 'badge', KATEGORI[i.kategori]));
+    if (i.ogrenim && i.ogrenim.length) b.appendChild(el('span', 'badge', i.ogrenim.map((l) => LEVELS[l] || l).join(' / ')));
+    if (i.puanTuru) b.appendChild(el('span', 'badge', i.puanTuru));
+    if (typeof i.tabanPuan === 'number') b.appendChild(el('span', 'badge', 'Taban puan: ' + fmtPuan(i.tabanPuan)));
+    if (secenek.arsivNedeni) b.appendChild(el('span', 'badge warn', 'Arşiv nedeni: ' + secenek.arsivNedeni));
+    if (sonuc) b.appendChild(el('span', 'badge ' + DURUM[sonuc.durum].sinif, DURUM[sonuc.durum].etiket));
     c.appendChild(b);
-    var a = el('a', 'go', 'İlana git');
-    a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    c.appendChild(a);
+
+    if (sonuc) {
+      const det = el('details', 'reasons');
+      det.appendChild(el('summary', null, 'Eşleşme ayrıntısı'));
+      const ul = el('ul');
+      sonuc.nedenler.forEach((n) => {
+        const li = el('li', 'reason-' + n.t);
+        li.appendChild(el('b', null, NEDEN_ETIKET[n.t] + ': '));
+        li.appendChild(document.createTextNode(n.m));
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      c.appendChild(det);
+    }
+
+    const alt = el('div', 'card-foot');
+    const z = fmtZaman(i.sonKontrol);
+    alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
+    const a = el('a', 'go', secenek.arsiv ? 'Resmî sayfayı aç' : 'Resmî ilanı gör');
+    a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
+    alt.appendChild(a);
+    c.appendChild(alt);
     return c;
   }
 
-  function sourceFallback(container, text) {
-    var empty = el('div', 'empty');
-    empty.appendChild(el('p', null, text));
-    var button = el('button', 'empty-action', 'Resmî kaynakları görüntüle');
-    button.type = 'button';
-    button.addEventListener('click', function () { showTab('kaynak'); });
-    empty.appendChild(button);
+  /* ---------- Boş durumlar ---------- */
+  function kaynakOzeti() {
+    const hatali = state.kaynaklar.filter((k) => k.durum !== 'ok').length;
+    if (!state.kaynaklar.length) return '';
+    return hatali ? ' Şu anda ' + state.kaynaklar.length + ' kaynağın ' + hatali + ' tanesi tam okunamıyor. Ayrıntı için “Resmî kaynaklar” bölümüne bakın.' : '';
+  }
+  function bos(container, metin, buton) {
+    const empty = el('div', 'empty');
+    empty.appendChild(el('p', null, metin));
+    if (buton !== false) {
+      const button = el('button', 'empty-action', 'Resmî kaynakları görüntüle');
+      button.type = 'button';
+      button.addEventListener('click', () => showTab('kaynak'));
+      empty.appendChild(button);
+    }
     container.appendChild(empty);
+  }
+  const VERI_YOK = () => 'Sistemde şu anda doğrulanmış ve aktif bir ilan kaydı yok. Bu, kurumların ilan yayımlamadığı anlamına gelmez.' + kaynakOzeti() + ' Güncel duyurular için resmî kaynakları inceleyin.';
+
+  /* ---------- Listeler ---------- */
+  function aktifIlanlar() { return state.ilanlar.filter((i) => !kaynakDisi(i) && aktifMi(i)); }
+
+  function renderIstatistik() {
+    const kutu = $('stats'); kutu.textContent = '';
+    const aktif = aktifIlanlar();
+    const bugun = M.today();
+    const yeni = aktif.filter((i) => gunTR(i.ilkGorulme) === bugun).length;
+    const yaklasan = aktif.filter((i) => { const d = kalan(i); return d !== null && d >= 0 && d <= 7; }).length;
+    const calisan = state.kaynaklar.filter((k) => k.durum === 'ok').length;
+    const ogeler = [
+      ['Aktif ilan', String(aktif.length), 'Son başvuru tarihi doğrulanmış'],
+      ['Bugün eklenen', String(yeni), 'İlk kez görülen ilan'],
+      ['Süresi yaklaşan', String(yaklasan), '7 gün içinde bitiyor'],
+      ['Çalışan kaynak', calisan + '/' + (state.kaynaklar.length || SOURCES.length), 'Son kontrolde okunabilen'],
+    ];
+    ogeler.forEach((o) => {
+      const s = el('div', 'stat');
+      s.appendChild(el('span', 'stat-label', o[0]));
+      s.appendChild(el('strong', 'stat-value', state.yuklendi ? o[1] : '–'));
+      s.appendChild(el('small', null, o[2]));
+      kutu.appendChild(s);
+    });
   }
 
   function renderUygun() {
-    var box = $('list-uygun'); box.textContent = '';
-    var score = num(state.score);
-    if (score === null) { box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz ve puan türünüzle eşleşen ilanlar burada listelenir.')); return; }
-    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda sistemde doğrulanmış ve listelenebilir bir ilan kaydı yok. Bu, kamu kurumlarının ilan yayımlamadığı anlamına gelmez. Güncel duyurular için resmî kaynakları inceleyin.'); return; }
-    var rows = state.ilanlar.filter(function (i) {
-      if (!isActive(i)) return false;
-      // Eğitim ve puan türü açıkça eşleşmiyorsa ilanı 'uygun' diye göstermeyiz.
-      if (i.ogrenim !== state.level || i.puanTuru !== state.pt) return false;
-      if (typeof i.tabanPuan === 'number' && score < i.tabanPuan) return false;
-      return true;
-    }).sort(sortByDeadline);
-    if (!rows.length) { box.appendChild(el('div', 'empty', 'Seçtiğiniz öğrenim düzeyi ve puan türüyle eşleşen bir ilan bulunamadı. Diğer duyurular için arama ölçütlerinizi değiştirebilir veya resmî kaynakları inceleyebilirsiniz.')); return; }
-    box.appendChild(el('p', 'hint', rows.length + ' ilan ölçütlerinizle eşleşti. Son başvuru tarihi yaklaşan ilanlar önce gösteriliyor.'));
-    rows.forEach(function (i) { box.appendChild(card(i, score)); });
+    const box = $('list-uygun'); box.textContent = '';
+    const p = profil();
+    if (p.score === null) { box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
+    const havuz = aktifIlanlar();
+    if (!havuz.length) { bos(box, VERI_YOK()); return; }
+    const sonuclar = M.evaluateAll(havuz, p);
+    const grup = { uygun: [], kontrol: [], uygunDegil: [] };
+    sonuclar.forEach((r) => grup[r.sonuc.durum].push(r));
+    box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
+    const bolumler = [
+      ['uygun', 'Koşullar karşılanıyor', 'Bu ilanlarda öğrenim, puan türü, puan, bölüm ve nitelik şartlarının tamamı okunabildi ve sizinle uyuşuyor.'],
+      ['kontrol', 'Koşulları kontrol edin', 'Çelişen bir şart yok. Ancak bazı şartlar ilan listesinden okunamadı veya bilgi girmediniz. Resmî ilan metnini inceleyin.'],
+    ];
+    if (state.hepsi) bolumler.push(['uygunDegil', 'Koşulları karşılamıyor', 'En az bir şart sizinle uyuşmuyor. Ayrıntıyı kartta görebilirsiniz.']);
+    bolumler.forEach((g) => {
+      if (!grup[g[0]].length) return;
+      const h = el('div', 'group-title');
+      h.appendChild(el('h3', null, g[1] + ' (' + grup[g[0]].length + ')'));
+      h.appendChild(el('p', null, g[2]));
+      box.appendChild(h);
+      grup[g[0]].forEach((r) => box.appendChild(kart(r.ilan, r.sonuc)));
+    });
+    if (!grup.uygun.length && !grup.kontrol.length) {
+      box.appendChild(el('div', 'empty', 'Bu profille eşleşen veya kontrol edilebilecek ilan bulunamadı. “Koşulları karşılamayanları da göster” seçeneğiyle nedenlerine bakabilirsiniz.'));
+    }
   }
 
   function renderTum() {
-    var box = $('list-tum'); box.textContent = '';
-    var q = $('q').value.trim().toLocaleLowerCase('tr');
-    var lv = $('f-level').value, sr = $('f-src').value;
-    var score = num(state.score);
-    var rows = state.ilanlar.filter(function (i) {
-      if (!isActive(i)) return false;
-      if (lv && i.ogrenim !== lv) return false;
-      if (sr && i.kaynak !== sr) return false;
-      if (q) {
-        var hay = [i.baslik, i.kurum, i.il, i.kadro].join(' ').toLocaleLowerCase('tr');
-        if (hay.indexOf(q) === -1) return false;
-      }
+    const box = $('list-tum'); box.textContent = '';
+    const q = M.norm($('q').value);
+    const lv = $('f-level').value, sr = $('f-src').value, pt = $('f-pt').value, kt = $('f-kat').value, il = $('f-il').value;
+    const yeniMi = $('f-yeni').checked, yakinMi = $('f-yakin').checked;
+    const pmin = num($('f-pmin').value), pmax = num($('f-pmax').value);
+    const bugun = M.today();
+    const havuz = aktifIlanlar();
+    if (!havuz.length) { bos(box, VERI_YOK()); renderTarihsizNotu(box); return; }
+    const rows = havuz.filter((i) => {
+      if (lv && !(i.ogrenim || []).includes(lv)) return false;
+      if (sr && i.kaynak !== sr && !(i.kaynaklar || []).includes(sr)) return false;
+      if (pt && i.puanTuru !== pt) return false;
+      if (kt && i.kategori !== kt) return false;
+      if (il && i.il !== il) return false;
+      if (yeniMi && !(i.ilkGorulme && (new Date(bugun) - new Date(gunTR(i.ilkGorulme))) / 86400000 <= 3)) return false;
+      if (yakinMi) { const d = kalan(i); if (d === null || d > 7) return false; }
+      if (pmin !== null && !(typeof i.tabanPuan === 'number' && i.tabanPuan >= pmin)) return false;
+      if (pmax !== null && !(typeof i.tabanPuan === 'number' && i.tabanPuan <= pmax)) return false;
+      if (q && M.norm([i.baslik, i.kurum, i.birim, i.il, i.kadro].join(' ')).indexOf(q) === -1) return false;
       return true;
-    }).sort(sortByDeadline);
-    if (!state.ilanlar.length) { sourceFallback(box, 'Şu anda sistemde doğrulanmış ve listelenebilir bir ilan kaydı yok. Bu, kamu kurumlarının ilan yayımlamadığı anlamına gelmez. Güncel duyurular için resmî kaynakları inceleyin.'); return; }
-    if (!rows.length) { box.appendChild(el('div', 'empty', 'Aramanızla eşleşen ilan bulunamadı. Arama ölçütlerinizi değiştirebilirsiniz.')); return; }
-    box.appendChild(el('p', 'hint', rows.length + ' aktif ilan listeleniyor.'));
-    rows.forEach(function (i) { box.appendChild(card(i, score)); });
+    }).sort(sonBasvuruSirasi);
+    if (!rows.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Filtreleri gevşetmeyi deneyin.')); renderTarihsizNotu(box); return; }
+    box.appendChild(el('p', 'hint', rows.length + ' aktif ilan listeleniyor. Son başvuru tarihi yakın olanlar önce gelir.'));
+    rows.forEach((i) => box.appendChild(kart(i, null)));
+    renderTarihsizNotu(box);
   }
 
-  function renderFilteredList(containerId, predicate, emptyText) {
-    var box = $(containerId); box.textContent = '';
-    var rows = state.ilanlar.filter(predicate).sort(sortByDeadline);
-    if (!rows.length) { box.appendChild(el('div', 'empty', emptyText)); return; }
+  function renderTarihsizNotu(box) {
+    const n = state.ilanlar.filter((i) => !kaynakDisi(i) && !i.sonBasvuru).length;
+    if (n) box.appendChild(el('p', 'hint', n + ' kayıt son başvuru tarihi okunamadığı için aktif listeye alınmadı.'));
+  }
+
+  function renderListe(id, tahmin, bosMetin, secenek) {
+    const box = $(id); box.textContent = '';
+    const rows = state.ilanlar.filter(tahmin).sort((a, b) => (b.yayinTarihi || b.ilkGorulme || '') < (a.yayinTarihi || a.ilkGorulme || '') ? -1 : 1);
+    if (!rows.length) { bos(box, bosMetin + kaynakOzeti()); return; }
     box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmî duyurusundan doğrulayın.'));
-    rows.forEach(function (i) { box.appendChild(card(i, null)); });
+    rows.forEach((i) => box.appendChild(kart(i, null, secenek)));
   }
+  const renderMerkezi = () => renderListe('list-merkezi', (i) => i.kaynak === 'osym' || i.kategori === 'merkezi',
+    'Son 90 gün içinde yayımlanmış bir ÖSYM merkezî yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmî duyurularını inceleyin.', { tarihsizGizle: true });
+  const renderIskur = () => renderListe('list-iskur', (i) => i.kaynak === 'iskur',
+    'Şu anda listelenebilen bir İŞKUR ilanı yok. Güncel açık iş ilanları için İŞKUR’un resmî internet sitesini ziyaret edin.');
 
-  function renderMerkezi() {
-    renderFilteredList('list-merkezi', function (i) {
-      var date = i.yayinTarihi ? new Date(i.yayinTarihi).getTime() : 0;
-      return (i.kaynak === 'osym' || /merkez[iî] (yerleştirme|atama)|tercih kılavuzu/i.test(i.baslik || '')) && date >= Date.now() - 90 * 86400000;
-    }, 'Son 90 gün içinde yayımlanmış bir ÖSYM merkezî yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmî duyurularını inceleyin.');
-  }
-
-  function renderIskur() {
-    renderFilteredList('list-iskur', function (i) { return i.kaynak === 'iskur'; },
-      'Şu anda listelenebilen bir İŞKUR ilanı yok. Güncel açık iş ilanları için İŞKUR’un resmî internet sitesini ziyaret edin.');
-  }
-
-  function sourceStatusText(status) {
-    var message = String(status && status.mesaj || '');
-    if (/403/.test(message)) return 'Kaynağa erişim sağlanamadı (HTTP 403).';
-    if (/timeout|timed out|aborted/i.test(message)) return 'Zaman aşımı nedeniyle kaynağa erişilemedi.';
-    if (/ilan servisine erişilemiyor/i.test(message)) return 'Siteye erişildi ancak ilan servisine ulaşılamadı.';
-    if (/Kariyer Kapısı ilan servisine erişildi/i.test(message)) return 'Kariyer Kapısı ilan servisine erişilebildi.';
-    if (/ilan listesi okunamadı/i.test(message)) return 'Siteye erişildi ancak ilan listesi okunamadı.';
-    if (/Arşiv tarandı/i.test(message)) return 'ÖSYM arşivi tarandı; son 90 gün içinde yeni bir KPSS duyurusu bulunamadı.';
-    var count = message.match(/^(\d+) bağlantı bulundu$/);
-    if (count) return count[1] + ' ilgili bağlantı bulundu.';
-    var recent = message.match(/^(\d+) yeni tarihli KPSS duyurusu bulundu$/);
-    if (recent) return recent[1] + ' yeni tarihli KPSS duyurusu bulundu.';
-    return message ? (/[.!?]$/.test(message) ? message : message + '.') : 'Bu kaynak henüz kontrol edilmedi.';
+  function renderArsiv() {
+    const box = $('list-arsiv'); box.textContent = '';
+    if (state.arsiv === null) { box.appendChild(el('div', 'empty', 'Arşiv yükleniyor.')); return; }
+    const q = M.norm($('q-arsiv').value);
+    const rows = state.arsiv.filter((i) => !q || M.norm([i.baslik, i.kurum, i.birim].join(' ')).indexOf(q) > -1);
+    if (!rows.length) { box.appendChild(el('div', 'empty', state.arsiv.length ? 'Aramanızla eşleşen arşiv kaydı yok.' : 'Arşivde henüz kayıt yok. Süresi dolan veya kaynaktan kalkan ilanlar burada saklanır.')); return; }
+    box.appendChild(el('p', 'hint', rows.length + ' arşiv kaydı' + (rows.length > 60 ? ', ilk 60 tanesi gösteriliyor.' : '.')));
+    rows.slice(0, 60).forEach((i) => box.appendChild(kart(i, null, { arsiv: true, arsivNedeni: i.arsivNedeni, tarihsizGizle: true })));
   }
 
   function renderKaynak() {
-    var box = $('list-kaynak'); box.textContent = '';
-    SOURCES.forEach(function (s) {
-      var c = el('article', 'card');
-      c.classList.add('source-card');
-      c.appendChild(el('h3', null, s.ad));
+    const box = $('list-kaynak'); box.textContent = '';
+    SOURCES.forEach((s) => {
+      const d = state.kaynaklar.find((x) => x.id === s.id);
+      const c = el('article', 'card source-card');
+      const baslik = el('div', 'source-head');
+      baslik.appendChild(el('h3', null, s.ad));
+      if (d) baslik.appendChild(el('span', 'badge ' + (d.durum === 'ok' ? 'ok' : d.durum === 'warn' ? 'warn' : 'bad'), d.durum === 'ok' ? 'Çalışıyor' : d.durum === 'warn' ? 'Kısmen' : 'Okunamıyor'));
+      c.appendChild(baslik);
       c.appendChild(el('p', 'meta source-meta', s.kurum));
       c.appendChild(el('p', 'hint source-description', s.not));
-      var status = state.kaynaklar.find(function (x) { return x.id === s.id; });
-      if (status) {
-        c.appendChild(el('span', 'source-status-label', 'Son kontrol durumu'));
-        c.appendChild(el('p', 'badge source-status ' + (status.durum === 'ok' ? 'ok' : 'warn'), sourceStatusText(status)));
+      if (d) {
+        c.appendChild(el('p', 'source-message', d.mesaj));
+        const satirlar = el('dl', 'source-facts');
+        const ekle = (k, v) => { if (v) { satirlar.appendChild(el('dt', null, k)); satirlar.appendChild(el('dd', null, v)); } };
+        ekle('Son başarılı okuma', fmtZaman(d.sonBasarili) || 'Henüz yok');
+        ekle('Son deneme', fmtZaman(d.sonDeneme));
+        ekle('Okunan ilan', typeof d.ilanSayisi === 'number' ? String(d.ilanSayisi) : null);
+        if (d.tur === 'kayitli-sayfa') ekle('Okuma türü', 'Kaydedilmiş sayfa');
+        c.appendChild(satirlar);
+      } else {
+        c.appendChild(el('p', 'source-message', 'Bu kaynak henüz kontrol edilmedi.'));
       }
-      var a = el('a', 'go', 'Resmî sayfayı aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      const a = el('a', 'go', 'Resmî sayfayı aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       c.appendChild(a); box.appendChild(c);
     });
   }
 
-  function setTheme(theme, persist) {
-    var isDark = theme === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    var toggle = $('theme-toggle');
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      toggle.setAttribute('aria-label', isDark ? 'Açık temaya geç' : 'Koyu temaya geç');
-      var icon = toggle.querySelector('.theme-icon');
-      var label = toggle.querySelector('.theme-label');
-      if (icon) icon.textContent = isDark ? '☀' : '☾';
-      if (label) label.textContent = isDark ? 'Açık tema' : 'Koyu tema';
-    }
-    var metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B1220' : '#1E3A8A');
-    if (persist) {
-      try { localStorage.setItem('kpssataman-theme', isDark ? 'dark' : 'light'); } catch (e) {}
-    }
+  function renderHepsi() {
+    renderIstatistik(); renderUygun(); renderTum(); renderMerkezi(); renderIskur(); renderKaynak();
   }
 
+  /* ---------- Tema ve sekmeler ---------- */
+  function setTheme(theme, persist) {
+    const koyu = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', koyu ? 'dark' : 'light');
+    const t = $('theme-toggle');
+    if (t) {
+      t.setAttribute('aria-pressed', koyu ? 'true' : 'false');
+      t.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
+      const icon = t.querySelector('.theme-icon'), label = t.querySelector('.theme-label');
+      if (icon) icon.textContent = koyu ? '☀' : '☾';
+      if (label) label.textContent = koyu ? 'Açık tema' : 'Koyu tema';
+    }
+    const mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', koyu ? '#0B1220' : '#1E3A8A');
+    if (persist) { try { localStorage.setItem('kpssataman-theme', koyu ? 'dark' : 'light'); } catch (e) {} }
+  }
   function initTheme() {
-    var preferred = 'light';
-    try {
-      preferred = localStorage.getItem('kpssataman-theme') === 'dark' ? 'dark' : 'light';
-    } catch (e) {}
-    setTheme(preferred, false);
-    $('theme-toggle').addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark', true);
-    });
+    let tercih = 'light';
+    try { tercih = localStorage.getItem('kpssataman-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+    setTheme(tercih, false);
+    $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true));
   }
 
   function paintTypes() {
-    document.querySelectorAll('#types button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.level === state.level ? 'true' : 'false'); });
+    document.querySelectorAll('#types button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === state.level ? 'true' : 'false'));
     $('score-label').textContent = 'KPSS puanınız (' + state.pt + ')';
     $('results-point').textContent = state.pt;
   }
 
   function showTab(name) {
-    document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'); });
-    ['uygun', 'tum', 'merkezi', 'iskur', 'kaynak'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
+    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'));
+    TABS.forEach((t) => { $('tab-' + t).hidden = t !== name; });
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    if (name === 'arsiv' && state.arsiv === null) arsivYukle();
+    window.scrollTo({ top: 0 });
+  }
+
+  function arsivYukle() {
+    fetch('data/arsiv.json', { cache: 'no-cache' })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => { state.arsiv = Array.isArray(d.arsiv) ? d.arsiv : []; renderArsiv(); })
+      .catch(() => { state.arsiv = []; renderArsiv(); });
+  }
+
+  /* ---------- Veri yükleme ---------- */
+  function durumBandi(d) {
+    const s = $('status');
+    const notlar = [];
+    const ok = state.kaynaklar.filter((k) => k.durum === 'ok').length;
+    if (state.kaynaklar.length && ok === 0) notlar.push('Şu anda hiçbir kaynaktan ilan okunamıyor. Aşağıdaki liste boş olabilir. Güncel ilanlar için resmî kaynakları doğrudan ziyaret edin.');
+    else if (state.kaynaklar.length && ok < state.kaynaklar.length) notlar.push((state.kaynaklar.length - ok) + ' kaynak tam okunamıyor. Listelenen ilanlar yalnızca okunabilen kaynaklara dayanır.');
+    if (d.guncelleme) {
+      const saat = (Date.now() - new Date(d.guncelleme).getTime()) / 3600000;
+      if (saat > STALE_SAAT) notlar.push('Veri ' + Math.floor(saat) + ' saattir güncellenmedi. İlanlar güncel olmayabilir.');
+    }
+    s.textContent = notlar.join(' ');
+  }
+
+  function illeriDoldur() {
+    const sel = $('f-il');
+    const iller = [...new Set(state.ilanlar.map((i) => i.il).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+    iller.forEach((il) => { const o = el('option', null, il); o.value = il; sel.appendChild(o); });
   }
 
   function init() {
     load();
     initTheme();
-    $('score').value = state.score;
+    $('score').value = state.score; $('bolum').value = state.bolum; $('kodlar').value = state.kodlar;
     paintTypes();
-    SOURCES.forEach(function (s) { var o = el('option', null, s.ad); o.value = s.id; $('f-src').appendChild(o); });
-    document.querySelectorAll('#types button').forEach(function (b) {
-      b.addEventListener('click', function () { state.level = b.dataset.level; state.pt = b.dataset.pt; paintTypes(); save(); renderUygun(); });
-    });
-    $('score').addEventListener('input', function () { state.score = this.value; save(); renderUygun(); renderTum(); });
-    ['q', 'f-level', 'f-src'].forEach(function (id) { $(id).addEventListener('input', renderTum); });
-    document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
-    renderKaynak(); renderUygun(); renderTum(); renderMerkezi(); renderIskur();
-    var h = (location.hash || '').replace('#', '');
-    if (['uygun', 'tum', 'merkezi', 'iskur', 'kaynak'].indexOf(h) > -1) showTab(h);
+    SOURCES.forEach((s) => { const o = el('option', null, s.ad); o.value = s.id; $('f-src').appendChild(o); });
+    Object.keys(KATEGORI).forEach((k) => { const o = el('option', null, KATEGORI[k]); o.value = k; $('f-kat').appendChild(o); });
+
+    document.querySelectorAll('#types button').forEach((b) => b.addEventListener('click', () => {
+      state.level = b.dataset.level; state.pt = b.dataset.pt; paintTypes(); save(); renderUygun();
+    }));
+    [['score', 'score'], ['bolum', 'bolum'], ['kodlar', 'kodlar']].forEach((p) => $(p[0]).addEventListener('input', function () { state[p[1]] = this.value; save(); renderUygun(); }));
+    $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
+    ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax'].forEach((id) => $(id).addEventListener('input', renderTum));
+    $('q-arsiv').addEventListener('input', renderArsiv);
+    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+    renderHepsi();
+    const h = (location.hash || '').replace('#', '');
+    if (TABS.includes(h)) showTab(h);
 
     fetch('data/ilanlar.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => {
         state.ilanlar = Array.isArray(d.ilanlar) ? d.ilanlar : [];
         state.kaynaklar = Array.isArray(d.kaynaklar) ? d.kaynaklar : [];
-        if (d.guncelleme) {
-          var t = new Date(d.guncelleme);
-          if (!isNaN(t)) {
-            var dateText = t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-            var timeText = String(t.getHours()).padStart(2, '0') + '.' + String(t.getMinutes()).padStart(2, '0');
-            $('updated').textContent = 'Son güncelleme: ' + dateText + ', ' + timeText;
-          }
-        }
-        renderKaynak(); renderUygun(); renderTum(); renderMerkezi(); renderIskur();
+        state.meta = d; state.yuklendi = true;
+        const k = fmtZaman(d.guncelleme), b = fmtZaman(d.sonBasarili);
+        $('updated').textContent = k ? 'Son kontrol: ' + k + (b ? ' · Son başarılı okuma: ' + b : ' · Henüz başarılı okuma yok') : '';
+        illeriDoldur(); durumBandi(d); renderHepsi();
       })
-      .catch(function () {
+      .catch(() => {
+        state.yuklendi = true;
         $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmî internet sitelerini ziyaret edebilirsiniz.';
-        renderUygun(); renderTum();
+        renderHepsi();
       });
   }
   init();

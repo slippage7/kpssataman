@@ -1,22 +1,31 @@
 # KPSS Ataman
 
-KPSS puanını yazınca başvurabileceğin güncel kamu ilanlarını gösteren sade, statik site.
+KPSS puanına göre aktif kamu personeli alım ilanlarını bulmaya yarayan statik site.
 
-- `public/` : site (HTML, CSS, JS). Vercel bu klasörü yayınlar.
-- `public/data/ilanlar.json` : ilan listesi. Site bunu okur.
-- `scripts/fetch-ilanlar.mjs` : kaynak sitelerden ilanları çekip listeyi günceller.
-- `.github/workflows/ilanlar.yml` : çekiciyi günde 3 kez çalıştırır ve değişikliği repoya yazar. Vercel her commit'te siteyi yeniden yayınlar.
-- `data/manuel.json` : elle ilan eklemek için. Her ilan: `baslik, kurum, il, kadro, ogrenim (lisans|onlisans|orta), puanTuru, tabanPuan, sonBasvuru (YYYY-MM-DD), url`.
+## Nasıl çalışır
 
-## Vercel'e bağlama
+- `public/`: site (HTML, CSS, JS). Vercel bu klasörü yayınlar. Eşleştirme `public/assets/match.js` içinde.
+- `scripts/fetch-ilanlar.mjs`: kaynakları okur, doğrular, birleştirir. Çıktı: `public/data/ilanlar.json` (aktif) ve `public/data/arsiv.json` (arşiv).
+- `scripts/lib/sources.mjs`: kaynak adaptörleri. `common.mjs` metinden alan çıkarır, `store.mjs` mükerrer ve arşiv mantığını yürütür.
+- `.github/workflows/ilanlar.yml`: testleri çalıştırır, çekiciyi günde 3 kez (08.00, 14.00, 20.00 TSİ) çalıştırır ve değişikliği repoya yazar. Vercel her commit'te siteyi yeniler. Zamanlanmış görev olarak GitHub Actions kullanılır, çünkü Vercel Cron veriyi repoya yazamaz.
+- `data/manuel.json`: elle ilan eklemek için. Her kayıt resmî bir `url` ve en az 8 karakterlik `baslik` içermelidir.
+- `yerel/`: erişilemeyen kaynaklar için kaydedilmiş sayfalar (bkz. `yerel/README.md`).
 
-1. vercel.com'da GitHub ile giriş yap, **Add New > Project** de, bu repoyu seç.
-2. Ayarlara dokunma (`vercel.json` hazır), **Deploy**'a bas.
-3. Proje adını `kpssataman` yaparsan adres `kpssataman.vercel.app` olur (Settings > General > Project Name).
+## Veri kuralları
 
-## İlan çekici
+- Uydurma veri yok: ilandan okunamayan alan boş kalır ve sitede "okunamadı" olarak görünür.
+- Resmî bağlantısı olmayan, dosya bağlantısı olan veya başlığı eksik kayıtlar yayına girmez.
+- Son başvuru tarihi okunamayan kayıtlar aktif listeye alınmaz.
+- Süresi dolan veya kaynağından kalkan ilanlar arşive taşınır. Aynı ilan birden çok kaynakta çıkarsa tek kayıtta birleşir.
+- Bir kaynak okunamazsa eski kayıtları korunur, hata sitede ve `kaynaklar` alanında görünür.
 
-İlk kurulumdan sonra GitHub'da **Actions > İlanları güncelle > Run workflow** ile elle çalıştır.
-Çalışma bitince **debug** çıktısındaki ham sayfalar, her kaynağın gerçek yapısını gösterir. Kaynak sitelerin yapısı değişirse `extract` fonksiyonu buna göre ayarlanır.
+## Bilinen kısıtlar
 
-Çekici, ilan metnindeki puan türü, taban puan ve son başvuru tarihini tahmin eder. Bulamadığını boş bırakır; site bu ilanlarda "Taban puan ilan metninde" yazar.
+Bazı kaynaklar yurt dışı IP'lerinden erişime kapalıdır. GitHub Actions yurt dışında çalıştığı için bu kaynaklar canlı okunamayabilir. Durumları sitede "Resmî kaynaklar" bölümünde görünür. Bu kısıt aşılmaya çalışılmaz; bunun yerine `yerel/` klasörüne kaydedilen sayfa okunur.
+
+## Geliştirme
+
+```
+npm test        # testler
+npm run cek     # ilanları çek (Node 20+)
+```

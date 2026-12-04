@@ -35,6 +35,7 @@
         <button type="button" data-tab="tum" aria-pressed="false">Tüm ilanlar</button>
         <button type="button" data-tab="merkezi" aria-pressed="false">Merkezî yerleştirmeler</button>
         <button type="button" data-tab="iskur" aria-pressed="false">İŞKUR iş ilanları</button>
+        <button type="button" data-tab="arsiv" aria-pressed="false">Arşiv</button>
         <button type="button" data-tab="kaynak" aria-pressed="false">Resmî kaynaklar</button>
       </nav>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Koyu temaya geç" aria-pressed="false">
@@ -87,8 +88,17 @@
           <input id="score" type="text" inputmode="decimal" autocomplete="off" placeholder="Örnek: 78,250" aria-describedby="score-help">
         </div>
       </div>
+      <details class="adv">
+        <summary>Bölüm ve nitelik kodu ekleyin <small>İsteğe bağlı. Eşleşmeyi netleştirir.</small></summary>
+        <div class="adv-fields">
+          <div class="field score-field"><label for="bolum">Mezun olduğunuz bölüm veya program</label><input id="bolum" type="text" autocomplete="off" placeholder="Örnek: Bilgisayar Programcılığı"></div>
+          <div class="field score-field"><label for="kodlar">Nitelik kodları</label><input id="kodlar" type="text" autocomplete="off" placeholder="Örnek: 3010, 3011"></div>
+        </div>
+      </details>
       <p class="hero-hint" id="score-help"><span aria-hidden="true">ⓘ</span> Puanınız yalnızca bu tarayıcıda saklanır. Başvuru yapmadan önce ilanın tüm koşullarını okuyun.</p>
     </div>
+
+    <div class="stats" id="stats" aria-label="Güncel durum"></div>
 
     <div class="feature-row">
       <div class="feature-item"><span class="feature-number">01</span><span><strong>Akıllı filtreleme</strong><small>Öğrenim düzeyi ve puan türüne göre eşleştirme</small></span></div>
@@ -98,18 +108,27 @@
 
     <div class="results-heading">
       <div><p class="section-kicker">Size özel liste</p><h2>Size uygun ilanlar</h2><p>Seçtiğiniz öğrenim düzeyi ve KPSS puanına göre eşleşen ilanlar burada listelenir.</p></div>
-      <span class="results-tag">KPSS <b id="results-point">P3</b></span>
+      <div class="results-side"><span class="results-tag">KPSS <b id="results-point">P3</b></span><label class="check" for="f-hepsi"><input type="checkbox" id="f-hepsi"> Koşulları karşılamayanları da göster</label></div>
     </div>
     <div class="list" id="list-uygun"></div>
   </section>
 
   <section id="tab-tum" class="tab" hidden>
-    <div class="section-heading"><p class="section-kicker">İlan arşivi</p><h1>Tüm ilanlar</h1><p>Kurum, kadro veya il adına göre arama yapın.</p></div>
+    <div class="section-heading"><p class="section-kicker">Güncel ilanlar</p><h1>Tüm ilanlar</h1><p>Süresi dolmamış ilanları kurum, kadro, il ve puan ölçütüne göre süzün.</p></div>
     <div class="panel filter-panel">
       <div class="filters">
-        <div class="field"><label for="q">İlanlarda ara</label><input id="q" type="search" placeholder="Kurum, kadro veya il"></div>
+        <div class="field wide"><label for="q">İlanlarda ara</label><input id="q" type="search" placeholder="Kurum, kadro veya il"></div>
         <div class="field"><label for="f-level">Öğrenim düzeyi</label><select id="f-level"><option value="">Tüm düzeyler</option><option value="lisans">Lisans</option><option value="onlisans">Ön lisans</option><option value="orta">Ortaöğretim</option></select></div>
+        <div class="field"><label for="f-pt">KPSS puan türü</label><select id="f-pt"><option value="">Tüm puan türleri</option><option value="P3">P3</option><option value="P93">P93</option><option value="P94">P94</option></select></div>
+        <div class="field"><label for="f-kat">Kategori</label><select id="f-kat"><option value="">Tüm kategoriler</option></select></div>
+        <div class="field"><label for="f-il">Şehir</label><select id="f-il"><option value="">Tüm şehirler</option></select></div>
         <div class="field"><label for="f-src">İlan kaynağı</label><select id="f-src"><option value="">Tüm kaynaklar</option></select></div>
+        <div class="field"><label for="f-pmin">En düşük taban puan</label><input id="f-pmin" type="text" inputmode="decimal" placeholder="Örnek: 60"></div>
+        <div class="field"><label for="f-pmax">En yüksek taban puan</label><input id="f-pmax" type="text" inputmode="decimal" placeholder="Örnek: 85"></div>
+      </div>
+      <div class="filter-checks">
+        <label class="check" for="f-yeni"><input type="checkbox" id="f-yeni"> Yalnızca yeni ilanlar (son 3 gün)</label>
+        <label class="check" for="f-yakin"><input type="checkbox" id="f-yakin"> Süresi 7 gün içinde bitenler</label>
       </div>
     </div>
     <div class="list" id="list-tum"></div>
@@ -127,6 +146,12 @@
     <div class="list" id="list-iskur"></div>
   </section>
 
+  <section id="tab-arsiv" class="tab" hidden>
+    <div class="section-heading"><p class="section-kicker">Geçmiş kayıtlar</p><h1>İlan arşivi</h1><p>Başvuru süresi dolan veya kaynağından kaldırılan ilanlar burada saklanır. Aktif listelerde gösterilmezler.</p></div>
+    <div class="panel filter-panel"><div class="field"><label for="q-arsiv">Arşivde ara</label><input id="q-arsiv" type="search" placeholder="Kurum veya ilan başlığı"></div></div>
+    <div class="list" id="list-arsiv"></div>
+  </section>
+
   <section id="tab-kaynak" class="tab" hidden>
     <div class="section-heading"><p class="section-kicker">Doğrudan erişim</p><h1>Resmî kaynaklar</h1><p>İlanları yayımlayan kurumların resmî internet sitelerine doğrudan erişin.</p></div>
     <div class="panel section-note"><span class="note-icon">i</span><p>Başvurular ilgili kurumun kendi sistemi üzerinden yapılır. Başvuru koşulları ve son başvuru tarihi için kurumun resmî ilan metnini esas alın.</p></div>
@@ -142,6 +167,7 @@
   </div>
 </footer>
 
+<script src="assets/match.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

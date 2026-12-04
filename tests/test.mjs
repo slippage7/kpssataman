@@ -103,3 +103,33 @@ test('depo: kaynaklar arası aynı ilan tek kayıtta birleşir', () => {
   assert.deepEqual([...r.ilanlar[0].kaynaklar].sort(), ['iskur', 'kamuilan']);
   assert.equal(r.istatistik.mukerrer, 1);
 });
+
+// ---- Kaynak ayrıştırıcıları (sentetik şablon, gerçek ilan değildir) ----
+import { parseKariyerKapisiDom } from '../scripts/lib/sources.mjs';
+import { trDate, decodeHtml } from '../scripts/lib/common.mjs';
+
+const satir = (k, b, t, d, l) => `<div class="row"><div class="col-md-1"><img class="kurum_logolari_icin" src="/UPS/x.png"></div><div class="col-md-3"><span><br><b>${k}</b><br><span>${b}</span><br><br></span></div><div class="col-md-4"><br><span style="color: black;font-weight:600;font-size:14px;">${t}</span></div><div class="col-md-2"><br><span><b>${d}</b><br><b>Perşembe</b></span></div><div class="col-md-2"><br><a href="${l}" class="btn btn-block small">Başvur</a></div></div><hr style="x">`;
+
+test('Kariyer Kapısı satırı: kurum, başlık, tarih ve bağlantı okunur, bilinmeyen alan null kalır', () => {
+  const r = parseKariyerKapisiDom(satir('TEST KURUMU', 'Test Birimi', 'Test 5 sözleşmeli personel alınacaktır Ön lisans KPSS P93', '15.12.2026', 'IlanDetay?i=abc'));
+  assert.equal(r.length, 1);
+  assert.equal(r[0].url, 'https://kariyerkapisi.gov.tr/IlanDetay?i=abc');
+  assert.equal(r[0].kurum, 'TEST KURUMU');
+  assert.equal(r[0].sonBasvuru, '2026-12-15');
+  assert.equal(r[0].kontenjan, 5);
+  assert.deepEqual(r[0].ogrenim, ['onlisans']);
+  assert.equal(r[0].tabanPuan, null);
+});
+test('Kariyer Kapısı: başlığı veya bağlantısı olmayan satır atlanır', () => {
+  assert.equal(parseKariyerKapisiDom(satir('K', 'B', '', '15.12.2026', 'x')).length, 0);
+  assert.equal(parseKariyerKapisiDom('<html>ilan yok</html>').length, 0);
+});
+test('Türkçe tarih biçimleri ve geçersiz tarih', () => {
+  assert.equal(trDate('20 Aralık 2026'), '2026-12-20');
+  assert.equal(trDate('03.12.2026'), '2026-12-03');
+  assert.equal(trDate('31.02.2026'), null);
+  assert.equal(trDate('tarih yok'), null);
+});
+test('manuel kayıtta öğrenim metni diziye çevrilir', () => {
+  assert.deepEqual(normalizeIlan({ baslik: 'Deneme ilan başlığı', url: 'https://x.gov.tr/a', ogrenim: 'lisans' }, 'manuel').ogrenim, ['lisans']);
+});

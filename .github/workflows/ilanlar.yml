@@ -2,16 +2,18 @@ name: İlanları güncelle
 
 on:
   schedule:
-    - cron: "0 5,11,17 * * *"   # günde 3 kez (UTC)
+    - cron: "0 5,11,17 * * *"   # günde 3 kez (UTC): 08.00, 14.00, 20.00 Türkiye saati
   workflow_dispatch:
   push:
     paths:
       - "scripts/**"
+      - "yerel/**"
+      - "data/manuel.json"
       - ".github/workflows/ilanlar.yml"
 
 concurrency:
   group: ilan-guncelleme
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -21,14 +23,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Testleri çalıştır
+        run: node --test tests/test.mjs
       - name: İlanları çek
         run: node scripts/fetch-ilanlar.mjs
       - name: Değişiklik varsa kaydet
         run: |
-          git add public/data/ilanlar.json debug/
+          git add public/data/ilanlar.json public/data/arsiv.json debug/
           if ! git diff --cached --quiet; then
             git config user.name "ilan-bot"
             git config user.email "ilan-bot@users.noreply.github.com"

@@ -6,6 +6,30 @@ export const norm = (s) => tr(s).replace(/[^a-z0-9çğıöşü\s]/g, ' ').replac
 
 export const istanbulToday = (d = new Date()) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
 
+export function decodeHtml(s) {
+  return String(s ?? '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/gi, ' ').replace(/&quot;/gi, '"').replace(/&apos;/gi, "'")
+    .replace(/&uuml;/g, 'ü').replace(/&Uuml;/g, 'Ü').replace(/&ouml;/g, 'ö').replace(/&Ouml;/g, 'Ö')
+    .replace(/&ccedil;/g, 'ç').replace(/&Ccedil;/g, 'Ç').replace(/&amp;/gi, '&');
+}
+
+const AYLAR = { ocak: 1, subat: 2, mart: 3, nisan: 4, mayis: 5, haziran: 6, temmuz: 7, agustos: 8, eylul: 9, ekim: 10, kasim: 11, aralik: 12 };
+const asciiTr = (s) => String(s).toLowerCase().replace(/ı/g, 'i').replace(/İ/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c');
+
+// "15.12.2026", "15/12/2026" veya "15 Aralık 2026" biçimindeki ilk geçerli tarihi ISO olarak döner.
+export function trDate(text) {
+  const t = String(text ?? '');
+  let m = t.match(/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/);
+  if (m && validDate(m[3], m[2], m[1])) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  m = t.match(/\b(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(20\d{2})\b/);
+  if (m) {
+    const ay = AYLAR[asciiTr(m[2])];
+    if (ay && validDate(m[3], ay, m[1])) return `${m[3]}-${String(ay).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  }
+  return null;
+}
+
 export function stripTags(s) {
   return String(s ?? '')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -106,7 +130,7 @@ export function normalizeIlan(raw, kaynak) {
     birim: raw.birim || null,
     kadro: raw.kadro || null,
     kontenjan: Number.isInteger(raw.kontenjan) ? raw.kontenjan : null,
-    ogrenim: raw.ogrenim && raw.ogrenim.length ? raw.ogrenim : null,
+    ogrenim: raw.ogrenim && raw.ogrenim.length ? [].concat(raw.ogrenim) : null,
     bolumler: raw.bolumler && raw.bolumler.length ? raw.bolumler : null,
     puanTuru: raw.puanTuru || null,
     tabanPuan: typeof raw.tabanPuan === 'number' ? raw.tabanPuan : null,
