@@ -133,3 +133,15 @@ test('Türkçe tarih biçimleri ve geçersiz tarih', () => {
 test('manuel kayıtta öğrenim metni diziye çevrilir', () => {
   assert.deepEqual(normalizeIlan({ baslik: 'Deneme ilan başlığı', url: 'https://x.gov.tr/a', ogrenim: 'lisans' }, 'manuel').ogrenim, ['lisans']);
 });
+
+test('İŞKUR sonuç satırı okunur', async () => {
+  const { parseIskur } = await import('../scripts/lib/sources.mjs');
+  const satir = `<tr style="background-color:#F0F0F0;"> <td align="left" style="width:600px;"> <div><a onclick="PopupJobDetails(&#39;00000000001&#39;,&#39;Kamu&#39;,&#39;0&#39;);return false;" id="x_ctl02_flag_1" style="font-weight:bold;"> Test Pozisyonu</a> &nbsp; </div> <span id="x_ctl02_ctlIsverenDL" style="font-weight:bold;">TEST KURUMU MÜDÜRLÜĞÜ</span> <br /> <span id="x_ctl02_ctlIsverenTurDL">Kamu</span> / <span id="x_ctl02_ctlCalismaPeriyotDL">Daimi</span> / <span id="x_ctl02_ctlCalismaSekliDL">Tam Zamanlı</span> <br /> <strong> <span id="x_ctl02_Label9">3</span></strong> Açık Pozisyon </td><td align="center"> <span id="x_ctl02_ctlCalismaYeriDL" style="font-weight:bold;">İlçe Geneli Başvuru <br> (Çalışma Yeri: TESTİL / TESTİLÇE) </span> </td><td align="right"> <span id="x_ctl02_ctlSonBasvuruTarihi" title="Son Başvuru Tarihi">8.12.2026</span></td></tr>`;
+  const r = parseIskur(satir);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].kontenjan, 3);
+  assert.equal(r[0].sonBasvuru, '2026-12-08');
+  assert.equal(r[0].il, 'Testil');
+  assert.equal(r[0].kadro, 'Test Pozisyonu');
+  assert.equal(r[0].ogrenim, undefined);
+});

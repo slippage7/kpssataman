@@ -186,27 +186,70 @@ export function aspnetAlanlari(html) {
   return f;
 }
 
-export function parseIskur(html, base = 'https://esube.iskur.gov.tr/Istihdam/') {
-  return extractLinks(html, base, { anahtar: /./, enAz: 12 })
-    .filter((l) => /Ilan|ilan/.test(l.url) && !/AcikIsIlanAra\.aspx/i.test(l.url) && !NAV.test(l.metin))
-    .map((l) => ({ anahtar: l.url, url: l.url, baslik: decodeHtml(l.metin), kategori: 'isci' }));
+const ILK_HARF = (x) => { const t = String(x || '').toLocaleLowerCase('tr'); return t.replace(/(^|[\s/(-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('tr')); };
+const IS_ADRES = 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx';
+
+// İŞKUR sonuç tablosundaki her satırı okur. Tabloda olmayan alan (öğrenim, KPSS şartı) null kalır.
+export function parseIskur(html) {
+  const out = [];
+  const alan = (parca, ek) => {
+    const m = parca.match(new RegExp('id="[^"]*_' + ek + '"[^>]*>([\\s\\S]*?)</span>', 'i'));
+    return m ? decodeHtml(stripTags(m[1])).replace(/\s+/g, ' ').trim() : null;
+  };
+  for (const parca of String(html).split(/<tr[^>]*>\s*<td align="left" style="width:600px;">/i).slice(1)) {
+    const no = (parca.match(/PopupJobDetails\('(\d+)'/) || [])[1];
+    const pozisyon = decodeHtml(stripTags((parca.match(/PopupJobDetails[^>]*>([\s\S]*?)<\/a>/i) || [])[1] || '')).replace(/\s+/g, ' ').trim();
+    const kurum = alan(parca, 'ctlIsverenDL');
+    const son = trDate(alan(parca, 'ctlSonBasvuruTarihi') || '');
+    if (!no || !pozisyon || !kurum) continue;
+    const yer = alan(parca, 'ctlCalismaYeriDL') || '';
+    const ilM = yer.match(/Çalışma Yeri:\s*([^/)]+)/i);
+    const adet = parseInt(alan(parca, 'Label9'), 10);
+    out.push({
+      anahtar: 'iskur-' + no,
+      url: IS_ADRES,
+      baslik: kurum + ' – ' + pozisyon,
+      kurum: ILK_HARF(kurum),
+      birim: 'İŞKUR ilan no: ' + no + [alan(parca, 'ctlCalismaPeriyotDL'), alan(parca, 'ctlCalismaSekliDL')].filter(Boolean).map((x) => ' · ' + x).join(''),
+      kadro: pozisyon,
+      kontenjan: Number.isInteger(adet) ? adet : null,
+      il: ilM ? ILK_HARF(ilM[1].trim()) : null,
+      sonBasvuru: son,
+      kategori: 'isci',
+    });
+  }
+  return out;
 }
 
 async function iskurCanli(ctx) {
-  const adres = 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx';
-  const ana = await get(adres);
+  const ana = await get(IS_ADRES);
   await ctx.debug('iskur.html', ana.text);
-  const alanlar = aspnetAlanlari(ana.text);
+  let alanlar = aspnetAlanlari(ana.text);
   alanlar.__EVENTTARGET = 'ctl04$ctlAcikIsPageCommand$CommandItem_Search';
   alanlar.__EVENTARGUMENT = '';
   alanlar['ctl04$IsyeriTuruRadios'] = 'kamuRadio';
-  const sonuc = await get(adres, {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded', referer: adres },
-    body: new URLSearchParams(alanlar).toString(),
-  });
-  await ctx.debug('iskur-kamu.html', sonuc.text);
-  return parseIskur(sonuc.text, sonuc.url);
+  const tum = new Map();
+  let toplam = null;
+  for (let sayfa = 1; sayfa <= 30; sayfa++) {
+    const sonuc = await get(IS_ADRES, {
+      method: 'POST', timeout: 25000,
+      headers: { 'content-type': 'application/x-www-form-urlencoded', referer: IS_ADRES },
+      body: new URLSearchParams(alanlar).toString(),
+    });
+    if (sayfa === 1) await ctx.debug('iskur-kamu.html', sonuc.text);
+    const satirlar = parseIskur(sonuc.text);
+    satirlar.forEach((r) => tum.set(r.anahtar, r));
+    const bilgi = sonuc.text.match(/\/\s*(\d+)\s*<a[^>]*btnChangeCurrentPage[\s\S]*?Toplam Kay[ıi]t:\s*(\d+)/i);
+    const sayfaSayisi = bilgi ? parseInt(bilgi[1], 10) : 1;
+    if (bilgi) toplam = parseInt(bilgi[2], 10);
+    if (sayfa >= sayfaSayisi || !satirlar.length) break;
+    alanlar = aspnetAlanlari(sonuc.text);
+    alanlar.__EVENTTARGET = 'ctl04$ctlDataPagerDetay$btnNext';
+    alanlar.__EVENTARGUMENT = '';
+    alanlar['ctl04$IsyeriTuruRadios'] = 'kamuRadio';
+  }
+  if (toplam !== null && tum.size < toplam) ctx.rapor.not = 'Sitedeki ' + toplam + ' kayıttan ' + tum.size + ' tanesi okunabildi.';
+  return [...tum.values()];
 }
 
 /* ---------- Kayıt ---------- */
