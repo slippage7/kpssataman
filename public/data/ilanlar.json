@@ -1,6 +1,6 @@
 {
-  "guncelleme": "2026-12-04T15:01:48.828Z",
-  "sonBasarili": "2026-12-04T15:01:48.828Z",
+  "guncelleme": "2026-12-04T19:32:02.871Z",
+  "sonBasarili": "2026-12-04T19:32:02.871Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
@@ -9,7 +9,7 @@
       "durum": "error",
       "mesaj": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
       "tur": "canli",
-      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonDeneme": "2026-12-04T19:32:02.871Z",
       "sonBasarili": null,
       "ilanSayisi": 0,
       "hataTuru": "kisit"
@@ -21,7 +21,7 @@
       "durum": "error",
       "mesaj": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
       "tur": "canli",
-      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonDeneme": "2026-12-04T19:32:02.871Z",
       "sonBasarili": null,
       "ilanSayisi": 0,
       "hataTuru": "zaman-asimi"
@@ -33,8 +33,8 @@
       "durum": "warn",
       "mesaj": "Sayfa okundu, listelenecek ilan bulunamadı.",
       "tur": "canli",
-      "sonDeneme": "2026-12-04T15:01:48.828Z",
-      "sonBasarili": "2026-12-04T15:01:48.828Z",
+      "sonDeneme": "2026-12-04T19:32:02.871Z",
+      "sonBasarili": "2026-12-04T19:32:02.871Z",
       "ilanSayisi": 0
     },
     {
@@ -44,8 +44,8 @@
       "durum": "ok",
       "mesaj": "Arşiv tarandı. Son 90 günde yeni KPSS yerleştirme duyurusu yok.",
       "tur": "canli",
-      "sonDeneme": "2026-12-04T15:01:48.828Z",
-      "sonBasarili": "2026-12-04T15:01:48.828Z",
+      "sonDeneme": "2026-12-04T19:32:02.871Z",
+      "sonBasarili": "2026-12-04T19:32:02.871Z",
       "ilanSayisi": 0
     },
     {
@@ -55,7 +55,7 @@
       "durum": "error",
       "mesaj": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
       "tur": "canli",
-      "sonDeneme": "2026-12-04T15:01:48.828Z",
+      "sonDeneme": "2026-12-04T19:32:02.871Z",
       "sonBasarili": null,
       "ilanSayisi": 0,
       "hataTuru": "zaman-asimi"
