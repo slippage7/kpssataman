@@ -11,6 +11,7 @@ export class KaynakHatasi extends Error {
   constructor(mesaj, tur = 'hata') { super(mesaj); this.tur = tur; }
 }
 
+const ILK_HARF = (x) => { const t = String(x || '').toLocaleLowerCase('tr'); return t.replace(/(^|[\s/(-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('tr')); };
 const KISIT = /Geographic Restriction|Access Restricted|Access from your region|erişiminiz engellenmiştir/i;
 
 export async function get(url, opts = {}) {
@@ -87,21 +88,59 @@ function kariyerKapisiApiKaydi(i) {
   };
 }
 
+// Kariyer Kapısı'nın resmî RSS yayını. Yayında son başvuru tarihi yoktur; bulunmayan alan null kalır.
+const KK_KATEGORI = [[/sözleşmeli/i, 'sozlesmeli'], [/işçi/i, 'isci'], [/memur|kadro/i, 'memur'], [/üniversite|akademik|öğretim/i, 'universite']];
+export function parseKariyerKapisiRss(xml) {
+  const out = [];
+  const etiket = (blok, ad) => {
+    const m = blok.match(new RegExp('<' + ad + '[^>]*>([\\s\\S]*?)</' + ad + '>', 'i'));
+    return m ? decodeHtml(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).trim() : null;
+  };
+  for (const m of String(xml).matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
+    const blok = m[1];
+    const url = etiket(blok, 'link');
+    const baslik = etiket(blok, 'title');
+    if (!url || !baslik) continue;
+    const tur = etiket(blok, 'category') || '';
+    const pub = etiket(blok, 'pubDate');
+    const t = pub ? new Date(pub) : null;
+    const yayin = t && !isNaN(t) ? t.toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }) : null;
+    const ayrac = baslik.indexOf(' - ');
+    const kurum = ayrac > 2 ? ILK_HARF(baslik.slice(0, ayrac)) : null;
+    const metin = baslik + ' ' + tur;
+    out.push({
+      anahtar: url, url, baslik,
+      kurum,
+      birim: tur || null,
+      ogrenim: levelsOf(metin), puanTuru: pointTypeOf(metin), tabanPuan: cutoffOf(metin), kontenjan: kontenjanOf(metin),
+      yayinTarihi: yayin,
+      kategori: (KK_KATEGORI.find(([r]) => r.test(metin)) || [0, kategoriOf(metin, 'memur')])[1],
+    });
+  }
+  return out;
+}
+
 async function kariyerKapisiCanli(ctx) {
   const kk = 'https://kariyerkapisi.gov.tr';
-  const ana = await get(kk + '/isealim');
-  await ctx.debug('kariyerkapisi.html', ana.text);
-  const res = await get('https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', accept: 'application/json', origin: kk, referer: kk + '/isealim' },
-    body: JSON.stringify({ krM_ID: 0, searchText: '', il: '0', ilanTuru: '0' }),
-  });
-  await ctx.debug('kk-api.json', res.text);
-  let liste;
-  try { liste = JSON.parse(res.text); } catch { throw new KaynakHatasi('Kariyer Kapısı ilan servisi beklenmeyen biçimde yanıt verdi.'); }
-  if (!Array.isArray(liste)) throw new KaynakHatasi('Kariyer Kapısı ilan servisi liste döndürmedi.');
-  ctx.rapor.alanlar = liste[0] ? Object.keys(liste[0]) : null;
-  return liste.filter((i) => i && i.ilanBaslik).map(kariyerKapisiApiKaydi);
+  let rssHata = null;
+  try {
+    const r = await get(kk + '/RSS', { timeout: 12000 });
+    await ctx.debug('kk-rss.xml', r.text);
+    return parseKariyerKapisiRss(r.text);
+  } catch (e) { rssHata = e; }
+  // RSS açılmadıysa sitenin ilan servisi denenir.
+  try {
+    const res = await get('https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic', {
+      method: 'POST', timeout: 12000,
+      headers: { 'content-type': 'application/json', accept: 'application/json', origin: kk, referer: kk + '/isealim' },
+      body: JSON.stringify({ krM_ID: 0, searchText: '', il: '0', ilanTuru: '0' }),
+    });
+    await ctx.debug('kk-api.json', res.text);
+    const liste = JSON.parse(res.text);
+    if (!Array.isArray(liste)) throw new KaynakHatasi('Kariyer Kapısı ilan servisi liste döndürmedi.');
+    ctx.rapor.alanlar = liste[0] ? Object.keys(liste[0]) : null;
+    return liste.filter((i) => i && i.ilanBaslik).map(kariyerKapisiApiKaydi);
+  } catch { throw rssHata; }
 }
 
 /* ---------- SBB Kamu İlanları (sayfa yapısı henüz doğrulanmadı) ---------- */
@@ -185,7 +224,6 @@ export function aspnetAlanlari(html) {
   return f;
 }
 
-const ILK_HARF = (x) => { const t = String(x || '').toLocaleLowerCase('tr'); return t.replace(/(^|[\s/(-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('tr')); };
 const IS_ADRES = 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx';
 
 // İŞKUR sonuç tablosundaki her satırı okur. Tabloda olmayan alan (öğrenim, KPSS şartı) null kalır.
@@ -255,7 +293,7 @@ async function iskurCanli(ctx) {
 
 export const KAYNAKLAR = [
   { id: 'kamuilan', ad: 'SBB Kamu İlanları', url: 'https://kamuilan.sbb.gov.tr/', canli: kamuIlanCanli, kayitli: (h) => parseGenelBaglantilar(h, 'https://kamuilan.sbb.gov.tr/', 'memur') },
-  { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', url: 'https://kariyerkapisi.gov.tr/isealim', canli: kariyerKapisiCanli, kayitli: (h) => parseKariyerKapisiDom(h) },
+  { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', url: 'https://kariyerkapisi.gov.tr/isealim', canli: kariyerKapisiCanli, kayitli: (h) => (/<item>/i.test(h) ? parseKariyerKapisiRss(h) : parseKariyerKapisiDom(h)) },
   { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', canli: iskurCanli, kayitli: (h) => parseIskur(h) },
   { id: 'osym', ad: 'ÖSYM', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', canli: osymCanli, kayitli: (h) => parseOsym(h) },
   { id: 'resmigazete', ad: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/ilanlar', canli: resmiGazeteCanli, kayitli: (h) => parseResmiGazete(h) },

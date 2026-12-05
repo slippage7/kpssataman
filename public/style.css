@@ -178,7 +178,7 @@ a.go:hover{filter:brightness(1.08)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ===== Hareket ve vurgu ===== */
-.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 10% 0%,#17409a 0%,var(--navy-2) 55%,#081a3d 100%)}
+.hero{position:relative;overflow:clip;isolation:isolate;background:radial-gradient(120% 90% at 10% 0%,#17409a 0%,var(--navy-2) 55%,#081a3d 100%)}
 .hero-inner{position:relative;z-index:1}
 .hero-fx{position:absolute;inset:0;z-index:0;pointer-events:none}
 .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}

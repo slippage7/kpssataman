@@ -39,7 +39,8 @@
   }
   const gunTR = (iso) => iso ? new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }) : null;
   const kalan = (i) => M.daysLeft(i);
-  const aktifMi = (i) => i.sonBasvuru && i.sonBasvuru >= M.today();
+  // Son başvuru tarihi kaynakta yayımlanmayan ilanlar, kaynakta listelendiği sürece aktif sayılır; tarih açıkça "doğrulayın" notuyla gösterilir.
+  const aktifMi = (i) => !i.sonBasvuru || i.sonBasvuru >= M.today();
   const resmiUrl = (i) => i.basvuruUrl || i.url;
   const kaynakDisi = (i) => i.kaynak === 'osym' || i.kaynak === 'iskur' || i.kategori === 'merkezi';
   const sonBasvuruSirasi = (a, b) => (a.sonBasvuru || '9999') < (b.sonBasvuru || '9999') ? -1 : (a.sonBasvuru || '9999') > (b.sonBasvuru || '9999') ? 1 : 0;
@@ -93,7 +94,7 @@
     if (bas) olgu('Başvuru başlangıcı', bas);
     else if (yay) olgu('Yayım tarihi', yay);
     if (son) olgu('Son başvuru', son + (d === null ? '' : d < 0 ? ' (süresi doldu)' : d === 0 ? ' (son gün bugün)' : ' (' + d + ' gün kaldı)'), d !== null && d >= 0 && d <= 3 ? 'urgent' : null);
-    else if (gerekli) olgu('Son başvuru', null);
+    else if (gerekli) { const w = el('div'); w.appendChild(el('dt', null, 'Son başvuru')); w.appendChild(el('dd', 'na', 'Resmi ilandan doğrulayın')); olgular.appendChild(w); }
     c.appendChild(olgular);
 
     const b = el('div', 'badges');
@@ -222,7 +223,7 @@
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
     const bolumler = [
       ['uygun', 'Koşullar karşılanıyor', 'Bu ilanlarda öğrenim, puan türü, puan, bölüm ve nitelik şartlarının tamamı okunabildi ve sizinle uyuşuyor.'],
-      ['kontrol', 'Koşulları kontrol edin', 'Çelişen bir şart yok. Ancak bazı şartlar ilan listesinden okunamadı veya bilgi girmediniz. Resmi ilan metnini inceleyin.'],
+      ['kontrol', 'Koşulları kontrol edin', 'Çelişen bir şart yok. Ancak bazı şartlar kaynakta makine tarafından okunabilir biçimde yayımlanmıyor (örneğin Kariyer Kapısı ilan şartları görsel olarak verilir) veya bilgi girmediniz. Resmi ilan metnini inceleyin.'],
     ];
     if (state.hepsi) bolumler.push(['uygunDegil', 'Koşulları karşılamıyor', 'En az bir şart sizinle uyuşmuyor. Ayrıntıyı kartta görebilirsiniz.']);
     bolumler.forEach((g) => {
@@ -268,7 +269,7 @@
 
   function renderTarihsizNotu(box) {
     const n = state.ilanlar.filter((i) => !kaynakDisi(i) && !i.sonBasvuru).length;
-    if (n) box.appendChild(el('p', 'hint', n + ' kayıt son başvuru tarihi okunamadığı için aktif listeye alınmadı.'));
+    if (n) box.appendChild(el('p', 'hint', n + ' ilanın son başvuru tarihi kaynakta yayımlanmıyor. Başvurmadan önce resmi ilandan doğrulayın.'));
   }
 
   function renderListe(id, tahmin, bosMetin, secenek) {
@@ -415,21 +416,45 @@
     const h = (location.hash || '').replace('#', '');
     if (TABS.includes(h)) showTab(h);
 
-    fetch('data/ilanlar.json', { cache: 'no-cache' })
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((d) => {
-        state.ilanlar = Array.isArray(d.ilanlar) ? d.ilanlar : [];
-        state.kaynaklar = Array.isArray(d.kaynaklar) ? d.kaynaklar : [];
-        state.meta = d; state.yuklendi = true;
-        const k = fmtZaman(d.guncelleme), b = fmtZaman(d.sonBasarili);
-        $('updated').textContent = k ? 'Son kontrol: ' + k + (b ? ' · Son başarılı okuma: ' + b : ' · Henüz başarılı okuma yok') : '';
-        illeriDoldur(); durumBandi(d); renderHepsi();
-      })
-      .catch(() => {
-        state.yuklendi = true;
-        $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmi internet sitelerini ziyaret edebilirsiniz.';
-        renderHepsi();
-      });
+    Promise.all([
+      fetchJson('api/ilanlar', 25000).catch(() => null),
+      fetchJson('data/ilanlar.json').catch(() => null),
+    ]).then(([canli, kayit]) => {
+      const d = birlestirVeri(canli, kayit);
+      if (!d) throw new Error('veri yok');
+      state.ilanlar = d.ilanlar;
+      state.kaynaklar = d.kaynaklar;
+      state.meta = d; state.yuklendi = true;
+      const k = fmtZaman(d.guncelleme), b = fmtZaman(d.sonBasarili);
+      $('updated').textContent = k ? 'Son kontrol: ' + k + (b ? ' · Son başarılı okuma: ' + b : ' · Henüz başarılı okuma yok') : '';
+      illeriDoldur(); durumBandi(d); renderHepsi();
+    }).catch(() => {
+      state.yuklendi = true;
+      $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmi internet sitelerini ziyaret edebilirsiniz.';
+      renderHepsi();
+    });
+  }
+
+  function fetchJson(url, ms) {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 15000);
+    return fetch(url, { cache: 'no-cache', signal: c.signal }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).finally(() => clearTimeout(t));
+  }
+
+  // Canlı servis esas alınır. Canlı okunamayan bir kaynak için GitHub'dan gelen kayıtlı veri (varsa) kullanılır.
+  function birlestirVeri(canli, kayit) {
+    const gecerli = (d) => d && Array.isArray(d.ilanlar) && Array.isArray(d.kaynaklar);
+    if (!gecerli(canli)) return gecerli(kayit) ? kayit : null;
+    if (!gecerli(kayit)) return canli;
+    const kayitIlk = new Map(kayit.ilanlar.map((i) => [i.id, i.ilkGorulme]));
+    const ilanlar = canli.ilanlar.map((i) => ({ ...i, ilkGorulme: kayitIlk.get(i.id) || i.ilkGorulme }));
+    const kaynaklar = canli.kaynaklar.map((k) => {
+      if (k.durum !== 'error') return k;
+      const eski = kayit.kaynaklar.find((x) => x.id === k.id);
+      if (!eski || eski.durum === 'error' || !kayit.ilanlar.some((i) => i.kaynak === k.id)) return k;
+      kayit.ilanlar.filter((i) => i.kaynak === k.id).forEach((i) => ilanlar.push(i));
+      return eski;
+    });
+    return { guncelleme: canli.guncelleme, sonBasarili: canli.sonBasarili || kayit.sonBasarili, kaynaklar, ilanlar };
   }
   init();
 })();

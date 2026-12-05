@@ -153,3 +153,14 @@ test('Aynı kaynaktaki benzer kayıtlar birleştirilmez', async () => {
   assert.equal(r.ilanlar.length, 2);
   assert.equal(r.istatistik.mukerrer, 0);
 });
+
+test('Kariyer Kapısı RSS okunur', async () => {
+  const { parseKariyerKapisiRss } = await import('../scripts/lib/sources.mjs');
+  const xml = `<rss><channel><item><guid>https://kariyerkapisi.gov.tr/IlanDetay?i=x1</guid><link>https://kariyerkapisi.gov.tr/IlanDetay?i=x1</link><category>Sözleşmeli Personel İlanları</category><title>TEST KURUMU - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-4)</title><pubDate>Fri, 20 Nov 2026 09:00:00 +0300</pubDate></item></channel></rss>`;
+  const r = parseKariyerKapisiRss(xml);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].yayinTarihi, '2026-11-20');
+  assert.equal(r[0].kategori, 'sozlesmeli');
+  assert.equal(r[0].kurum, 'Test Kurumu');
+  assert.equal(r[0].sonBasvuru, undefined);
+});

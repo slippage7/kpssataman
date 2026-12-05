@@ -16,5 +16,10 @@
   ],
   "regions": [
     "fra1"
-  ]
+  ],
+  "functions": {
+    "api/*.mjs": {
+      "maxDuration": 30
+    }
+  }
 }
