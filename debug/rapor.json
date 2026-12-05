@@ -1,26 +1,13 @@
 [
   {
-    "kaynak": "kamuilan",
-    "hata": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
-    "hataTuru": "kisit",
-    "okunan": 0
-  },
-  {
-    "kaynak": "kariyerkapisi",
+    "kaynak": "resmigazete",
     "hata": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
     "hataTuru": "zaman-asimi",
-    "okunan": 0
-  },
-  {
-    "kaynak": "iskur",
-    "okunan": 0
-  },
-  {
-    "kaynak": "osym",
-    "okunan": 0
-  },
-  {
-    "kaynak": "resmigazete",
+    "kayitliSayfa": {
+      "dosya": "yerel/resmigazete.html",
+      "kayitTarihi": "2026-12-05T06:17:52.222Z",
+      "bulunan": 0
+    },
     "okunan": 0
   }
 ]

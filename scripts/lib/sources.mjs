@@ -196,8 +196,9 @@ export function parseIskur(html) {
     const m = parca.match(new RegExp('id="[^"]*_' + ek + '"[^>]*>([\\s\\S]*?)</span>', 'i'));
     return m ? decodeHtml(stripTags(m[1])).replace(/\s+/g, ' ').trim() : null;
   };
-  for (const parca of String(html).split(/<tr[^>]*>\s*<td align="left" style="width:600px;">/i).slice(1)) {
-    const no = (parca.match(/PopupJobDetails\('(\d+)'/) || [])[1];
+  for (const m of String(html).matchAll(/<td align="left" style="width:600px;">([\s\S]*?)<\/tr>/gi)) {
+    const parca = m[1];
+    const no = (parca.match(/PopupJobDetails\((?:&#39;|')(\d+)/) || [])[1];
     const pozisyon = decodeHtml(stripTags((parca.match(/PopupJobDetails[^>]*>([\s\S]*?)<\/a>/i) || [])[1] || '')).replace(/\s+/g, ' ').trim();
     const kurum = alan(parca, 'ctlIsverenDL');
     const son = trDate(alan(parca, 'ctlSonBasvuruTarihi') || '');

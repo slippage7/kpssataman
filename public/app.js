@@ -148,6 +148,13 @@
   /* ---------- Listeler ---------- */
   function aktifIlanlar() { return state.ilanlar.filter((i) => !kaynakDisi(i) && aktifMi(i)); }
 
+  function setLoading(on) {
+    const bar = $('loading-bar');
+    if (bar) bar.hidden = !on;
+    document.body.classList.toggle('is-loading', on);
+    document.querySelectorAll('.stat').forEach((s) => s.classList.toggle('loading', on && !state.yuklendi));
+  }
+
   function renderIstatistik() {
     const kutu = $('stats'); kutu.textContent = '';
     const aktif = aktifIlanlar();
@@ -163,6 +170,7 @@
     ];
     ogeler.forEach((o) => {
       const s = el('div', 'stat');
+      if (!state.yuklendi) s.classList.add('loading');
       s.appendChild(el('span', 'stat-label', o[0]));
       s.appendChild(el('strong', 'stat-value', state.yuklendi ? o[1] : '–'));
       s.appendChild(el('small', null, o[2]));
@@ -314,11 +322,20 @@
     $('results-point').textContent = state.pt;
   }
 
+  function closeMobileMenu() {
+    const nav = $('tabs');
+    const toggle = $('menu-toggle');
+    if (nav) nav.classList.remove('open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  }
+
   function showTab(name) {
+    if (!TABS.includes(name)) return;
     document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'));
     TABS.forEach((t) => { $('tab-' + t).hidden = t !== name; });
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
     if (name === 'arsiv' && state.arsiv === null) arsivYukle();
+    closeMobileMenu();
     window.scrollTo({ top: 0 });
   }
 
@@ -349,9 +366,31 @@
     iller.forEach((il) => { const o = el('option', null, il); o.value = il; sel.appendChild(o); });
   }
 
+  function initMobileNav() {
+    const nav = $('tabs');
+    const toggle = $('menu-toggle');
+    if (!nav || !toggle) return;
+    toggle.addEventListener('click', () => {
+      const open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) closeMobileMenu();
+    });
+  }
+
+  function resetFilters() {
+    ['q', 'f-pmin', 'f-pmax'].forEach((id) => { $(id).value = ''; });
+    ['f-level', 'f-pt', 'f-kat', 'f-il', 'f-src'].forEach((id) => { $(id).value = ''; });
+    ['f-yeni', 'f-yakin'].forEach((id) => { $(id).checked = false; });
+    renderTum();
+  }
+
   function init() {
     load();
     initTheme();
+    initMobileNav();
     $('score').value = state.score; $('bolum').value = state.bolum; $('kodlar').value = state.kodlar;
     paintTypes();
     SOURCES.forEach((s) => { const o = el('option', null, s.ad); o.value = s.id; $('f-src').appendChild(o); });
@@ -364,8 +403,16 @@
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax'].forEach((id) => $(id).addEventListener('input', renderTum));
     $('q-arsiv').addEventListener('input', renderArsiv);
+    $('filter-reset').addEventListener('click', resetFilters);
     document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+    document.querySelectorAll('.footer-links a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        if (TABS.includes(id)) { e.preventDefault(); showTab(id); }
+      });
+    });
 
+    setLoading(true);
     renderHepsi();
     const h = (location.hash || '').replace('#', '');
     if (TABS.includes(h)) showTab(h);
@@ -378,12 +425,12 @@
         state.meta = d; state.yuklendi = true;
         const k = fmtZaman(d.guncelleme), b = fmtZaman(d.sonBasarili);
         $('updated').textContent = k ? 'Son kontrol: ' + k + (b ? ' · Son başarılı okuma: ' + b : ' · Henüz başarılı okuma yok') : '';
-        illeriDoldur(); durumBandi(d); renderHepsi();
+        illeriDoldur(); durumBandi(d); renderHepsi(); setLoading(false);
       })
       .catch(() => {
         state.yuklendi = true;
         $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmi internet sitelerini ziyaret edebilirsiniz.';
-        renderHepsi();
+        renderHepsi(); setLoading(false);
       });
   }
   init();
