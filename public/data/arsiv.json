@@ -1,4 +1,35 @@
 {
-  "guncelleme": "2026-12-05T09:59:04.038Z",
-  "arsiv": []
+  "guncelleme": "2026-12-05T13:57:09.677Z",
+  "arsiv": [
+    {
+      "id": "103521cc1c49",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=0dee67ed-656b-4fa2-9ffd-deb7672253b8",
+      "basvuruUrl": null,
+      "baslik": "BARTIN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-4)",
+      "kurum": "Bartın Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-20",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z",
+      "arsivNedeni": "kaynaktan kaldırıldı",
+      "arsivTarihi": "2026-12-05T13:57:09.677Z"
+    }
+  ]
 }
