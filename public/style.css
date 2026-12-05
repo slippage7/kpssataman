@@ -31,7 +31,8 @@ a{color:var(--accent)}
 .top{background:var(--navy-2);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08)}
 .top-inner{display:flex;align-items:center;gap:20px;min-height:64px;padding-block:8px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex:none}
-.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#fff;color:var(--navy);font-weight:700;font-size:20px}
+.brand-mark{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:0;background:transparent;color:#fff;overflow:visible}
+.brand-symbol{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(34,127,255,.28))}
 .brand-lockup{display:flex;flex-direction:column;line-height:1.15}
 .brand-name{font-weight:700;font-size:17px;letter-spacing:.01em}
 .brand-caption{font-size:12px;color:#aebcd9}
@@ -152,7 +153,7 @@ a.go:hover{filter:brightness(1.08)}
 .footer{background:var(--surface);border-top:1px solid var(--line);padding-block:28px}
 .footer-inner{display:grid;gap:10px;color:var(--ink-2);font-size:13.5px}
 .footer-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
-.brand-mark.small{width:28px;height:28px;font-size:15px;background:var(--navy);color:#fff}
+.brand-mark.small{width:30px;height:30px;background:transparent;color:#fff}
 #updated{color:var(--ink-3)}
 
 /* Mobil */
