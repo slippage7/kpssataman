@@ -158,10 +158,9 @@ export function parseResmiGazete(html, base = 'https://www.resmigazete.gov.tr/')
   }));
 }
 
-async function resmiGazeteCanli(ctx) {
-  const r = await get('https://www.resmigazete.gov.tr/ilanlar', { timeout: 25000 });
-  await ctx.debug('resmigazete.html', r.text);
-  return parseResmiGazete(r.text, r.url);
+async function resmiGazeteCanli() {
+  // Resmî Gazete ilanları kurumların serbest metinleridir; güvenilir biçimde ayrıştırılamadığı için ilan çıkarılmaz.
+  throw new KaynakHatasi('Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.', 'desteklenmiyor');
 }
 
 /* ---------- İŞKUR (kamu işyerleri filtresi) ---------- */
