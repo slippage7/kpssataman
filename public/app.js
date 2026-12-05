@@ -356,10 +356,8 @@
     const t = $('theme-toggle');
     if (t) {
       t.setAttribute('aria-pressed', koyu ? 'true' : 'false');
+      t.setAttribute('aria-checked', koyu ? 'true' : 'false');
       t.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
-      const icon = t.querySelector('.theme-icon'), label = t.querySelector('.theme-label');
-      if (icon) icon.textContent = koyu ? '☀' : '☾';
-      if (label) label.textContent = koyu ? 'Açık tema' : 'Koyu tema';
     }
     const mt = document.querySelector('meta[name="theme-color"]');
     if (mt) mt.setAttribute('content', koyu ? '#0B1220' : '#1E3A8A');

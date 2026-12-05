@@ -41,8 +41,6 @@ a{color:var(--accent)}
 #tabs button{background:none;border:0;color:#cdd8ee;padding:10px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-size:14.5px;font-weight:500}
 #tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
 #tabs button[aria-pressed="true"]{background:#fff;color:var(--navy);font-weight:600}
-.theme-toggle{flex:none;display:flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:13.5px}
-.theme-toggle:hover{background:rgba(255,255,255,.1)}
 
 /* Giriş alanı */
 .hero{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#fff;padding-block:44px 52px}
@@ -171,7 +169,6 @@ a.go:hover{filter:brightness(1.08)}
   .hero{padding-block:28px 32px}
   .finder{padding:18px}
   .filters{grid-template-columns:1fr}
-  .theme-label{display:none}
   .card{padding:16px}
   .facts{grid-template-columns:repeat(2,1fr)}
   .source-grid{grid-template-columns:1fr}
@@ -255,3 +252,18 @@ a.go:hover::before{transform:translateX(120%)}
 .ilan-metni summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent)}
 .ilan-metni .metin{margin-top:10px;white-space:pre-wrap;font-size:14.5px;line-height:1.6;color:var(--ink-2);max-height:360px;overflow:auto;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px}
 .detay-durum:empty{display:none}
+
+/* Tema anahtarı */
+.theme-toggle{flex:none;background:none;border:0;padding:4px;cursor:pointer;border-radius:999px;color:#fff}
+.tt-track{position:relative;display:flex;align-items:center;justify-content:space-between;width:64px;height:32px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 3px rgba(0,0,0,.25);transition:background .35s,border-color .35s}
+.theme-toggle:hover .tt-track{background:rgba(255,255,255,.22)}
+.tt-ico{position:relative;z-index:2;transition:color .3s,transform .4s}
+.tt-sun{color:#8a5a00}
+.tt-moon{color:#b9c7e6}
+.tt-thumb{position:absolute;z-index:1;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#ffe08a,#f5b335);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .35s}
+:root[data-theme="dark"] .tt-track{background:rgba(20,34,66,.9);border-color:rgba(143,184,255,.4)}
+:root[data-theme="dark"] .tt-thumb{transform:translateX(32px);background:linear-gradient(145deg,#dfe8ff,#8fb2ff)}
+:root[data-theme="dark"] .tt-sun{color:#8190aa}
+:root[data-theme="dark"] .tt-moon{color:#0e1c3a}
+.theme-toggle:active .tt-thumb{width:28px}
+:root[data-theme="dark"] .theme-toggle:active .tt-thumb{transform:translateX(28px)}
