@@ -104,16 +104,17 @@
     </div>
   </section>
 
-<section id="tab-tum" class="tab" hidden>
+  <section id="tab-tum" class="tab inner" hidden>
     <div class="section-heading"><p class="section-kicker">Güncel ilanlar</p><h1>Tüm İlanlar</h1><p>Süresi dolmamış ilanları kurum, kadro, il ve puan ölçütüne göre süzün.</p></div>
-    <div class="panel filter-panel">
+    <form class="panel filter-panel" id="filter-form" role="search" aria-label="İlan filtreleri">
       <div class="filters">
-        <div class="field wide"><label for="q">İlanlarda ara</label><input id="q" type="search" placeholder="Kurum, kadro veya il"></div>
+        <div class="field wide"><label for="q">İlanlarda ara</label><input id="q" type="search" placeholder="Kurum, kadro, il veya anahtar kelime"></div>
         <div class="field"><label for="f-level">Öğrenim düzeyi</label><select id="f-level"><option value="">Tüm düzeyler</option><option value="lisans">Lisans</option><option value="onlisans">Önlisans</option><option value="orta">Ortaöğretim</option></select></div>
         <div class="field"><label for="f-pt">KPSS puan türü</label><select id="f-pt"><option value="">Tüm puan türleri</option><option value="P3">P3</option><option value="P93">P93</option><option value="P94">P94</option></select></div>
         <div class="field"><label for="f-kat">Kategori</label><select id="f-kat"><option value="">Tüm kategoriler</option></select></div>
         <div class="field"><label for="f-il">Şehir</label><select id="f-il"><option value="">Tüm şehirler</option></select></div>
         <div class="field"><label for="f-src">İlan kaynağı</label><select id="f-src"><option value="">Tüm kaynaklar</option></select></div>
+        <div class="field"><label for="f-sirala">Sıralama</label><select id="f-sirala"><option value="son">Son başvuru tarihine göre</option><option value="yeni">En yeni yayımlanan</option><option value="kurum">Kurum adına göre (A-Z)</option></select></div>
         <div class="field"><label for="f-pmin">En düşük taban puan</label><input id="f-pmin" type="text" inputmode="decimal" placeholder="Örnek: 60"></div>
         <div class="field"><label for="f-pmax">En yüksek taban puan</label><input id="f-pmax" type="text" inputmode="decimal" placeholder="Örnek: 85"></div>
       </div>
@@ -121,7 +122,12 @@
         <label class="check" for="f-yeni"><input type="checkbox" id="f-yeni"> Yalnızca yeni ilanlar (son 3 gün)</label>
         <label class="check" for="f-yakin"><input type="checkbox" id="f-yakin"> Süresi 7 gün içinde bitenler</label>
       </div>
-    </div>
+      <div class="filter-actions">
+        <button type="submit" class="find-btn find-btn-inline">İlanları Ara <span aria-hidden="true">→</span></button>
+        <button type="reset" class="ghost-btn" id="f-temizle">Filtreleri temizle</button>
+      </div>
+    </form>
+    <p class="hint tum-ozet" id="tum-ozet" role="status" aria-live="polite"></p>
     <div class="list" id="list-tum"></div>
   </section>
 

@@ -267,29 +267,57 @@
 
   function renderTum() {
     const box = $('list-tum'); box.textContent = '';
+    const ozet = $('tum-ozet'); if (ozet) ozet.textContent = '';
     const q = M.norm($('q').value);
     const lv = $('f-level').value, sr = $('f-src').value, pt = $('f-pt').value, kt = $('f-kat').value, il = $('f-il').value;
-    const yeniMi = $('f-yeni').checked, yakinMi = $('f-yakin').checked;
+    const yeniMi = $('f-yeni').checked, yakinMi = $('f-yakin').checked, sira = $('f-sirala').value;
     const pmin = num($('f-pmin').value), pmax = num($('f-pmax').value);
     const bugun = M.today();
     const havuz = aktifIlanlar();
     if (!havuz.length) { bos(box, VERI_YOK()); renderTarihsizNotu(box); return; }
-    const rows = havuz.filter((i) => {
-      if (lv && !(i.ogrenim || []).includes(lv)) return false;
+
+    // Kesin ölçütler (kaynak, kategori, il, tarih, arama) herkese uygulanır.
+    // Öğrenim, puan türü ve taban puan ölçütlerinde bilgisi okunamayan ilanlar elenmez, ayrı grupta gösterilir.
+    const ogrenimi = (i) => (i.ogrenim && i.ogrenim.length) ? i.ogrenim : (i.ogrenimMetin || []);
+    const puanTuru = (i) => i.puanTuru ? [i.puanTuru] : (i.ptMetin || []);
+    const taban = (i) => typeof i.tabanPuan === 'number' ? i.tabanPuan : null;
+    const kesin = havuz.filter((i) => {
       if (sr && i.kaynak !== sr && !(i.kaynaklar || []).includes(sr)) return false;
-      if (pt && i.puanTuru !== pt) return false;
       if (kt && i.kategori !== kt) return false;
       if (il && i.il !== il) return false;
       if (yeniMi && !(i.ilkGorulme && (new Date(bugun) - new Date(gunTR(i.ilkGorulme))) / 86400000 <= 3)) return false;
       if (yakinMi) { const d = kalan(i); if (d === null || d > 7) return false; }
-      if (pmin !== null && !(typeof i.tabanPuan === 'number' && i.tabanPuan >= pmin)) return false;
-      if (pmax !== null && !(typeof i.tabanPuan === 'number' && i.tabanPuan <= pmax)) return false;
       if (q && M.norm([i.baslik, i.kurum, i.birim, i.il, i.kadro].join(' ')).indexOf(q) === -1) return false;
       return true;
-    }).sort(sonBasvuruSirasi);
-    if (!rows.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Filtreleri gevşetmeyi deneyin.')); renderTarihsizNotu(box); return; }
-    box.appendChild(el('p', 'hint', rows.length + ' aktif ilan listeleniyor. Son başvuru tarihi yakın olanlar önce gelir.'));
-    rows.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
+    });
+    const esles = [], belirsiz = [];
+    kesin.forEach((i) => {
+      let belirsizMi = false, ok = true;
+      const o = ogrenimi(i), p = puanTuru(i), t = taban(i);
+      if (lv) { if (!o.length) belirsizMi = true; else if (!o.includes(lv)) ok = false; }
+      if (pt) { if (!p.length) belirsizMi = true; else if (!p.includes(pt)) ok = false; }
+      if (pmin !== null) { if (t === null) belirsizMi = true; else if (t < pmin) ok = false; }
+      if (pmax !== null) { if (t === null) belirsizMi = true; else if (t > pmax) ok = false; }
+      if (!ok) return;
+      (belirsizMi ? belirsiz : esles).push(i);
+    });
+    const sirala = (a, b) => {
+      if (sira === 'yeni') return (b.yayinTarihi || '') < (a.yayinTarihi || '') ? -1 : (b.yayinTarihi || '') > (a.yayinTarihi || '') ? 1 : 0;
+      if (sira === 'kurum') return String(a.kurum || a.baslik).localeCompare(String(b.kurum || b.baslik), 'tr');
+      return sonBasvuruSirasi(a, b);
+    };
+    esles.sort(sirala); belirsiz.sort(sirala);
+    const filtreVar = !!(lv || pt || pmin !== null || pmax !== null);
+    if (ozet) ozet.textContent = kesin.length + ' ilan bulundu' + (filtreVar ? ': ' + esles.length + ' ilanda ölçütler doğrulandı, ' + belirsiz.length + ' ilanda öğrenim veya puan bilgisi okunamadı.' : '.');
+
+    if (!esles.length && !belirsiz.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Filtreleri gevşetmeyi deneyin.')); renderTarihsizNotu(box); return; }
+    const grupBasligi = (baslik, aciklama) => { const h = el('div', 'group-title'); h.appendChild(el('h3', null, baslik)); h.appendChild(el('p', null, aciklama)); box.appendChild(h); };
+    if (filtreVar && esles.length) grupBasligi('Ölçütleri doğrulanan ilanlar (' + esles.length + ')', 'Seçtiğiniz öğrenim, puan türü veya puan aralığı ilan bilgisiyle uyuşuyor.');
+    esles.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
+    if (belirsiz.length) {
+      grupBasligi('Şartı okunamayan ilanlar (' + belirsiz.length + ')', 'Bu ilanlarda öğrenim, puan türü veya taban puan bilgisi okunamadı. Elenmediler. Resmi ilandan şartları kontrol edin.');
+      belirsiz.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
+    }
     renderTarihsizNotu(box);
   }
 
@@ -432,7 +460,9 @@
       const r = $('results'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
-    ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax'].forEach((id) => $(id).addEventListener('input', renderTum));
+    ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax', 'f-sirala'].forEach((id) => $(id).addEventListener('input', renderTum));
+    $('filter-form').addEventListener('submit', (e) => { e.preventDefault(); renderTum(); const o = $('tum-ozet'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('filter-form').addEventListener('reset', () => setTimeout(renderTum, 0));
     $('q-arsiv').addEventListener('input', renderArsiv);
     document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 

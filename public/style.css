@@ -291,3 +291,12 @@ a.go:hover::before{transform:translateX(120%)}
 .chip.info{background:var(--accent-soft);border-color:transparent}.chip.info strong{color:var(--accent)}
 .finder-result:not(:empty):not(.chips){padding:11px 14px}
 @media (max-width:520px){.finder-result.chips{gap:6px}.chip strong{font-size:21px}}
+
+/* Filtre eylemleri */
+.filter-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.find-btn-inline{width:auto;min-width:200px;padding:0 24px}
+.ghost-btn{background:none;border:1px solid var(--line-strong);color:var(--ink-2);border-radius:10px;min-height:50px;padding:0 20px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.ghost-btn:hover{background:var(--surface-2);color:var(--ink)}
+.tum-ozet{margin:-4px 0 14px;font-weight:500}
+.tum-ozet:empty{display:none}
+@media (max-width:520px){.find-btn-inline,.ghost-btn{width:100%}}
