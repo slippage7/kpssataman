@@ -334,7 +334,8 @@
     if (t) {
       t.setAttribute('aria-pressed', koyu ? 'true' : 'false');
       t.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
-      const label = t.querySelector('.theme-label');
+      const icon = t.querySelector('.theme-icon'), label = t.querySelector('.theme-label');
+      if (icon) icon.textContent = koyu ? '☀' : '☾';
       if (label) label.textContent = koyu ? 'Açık tema' : 'Koyu tema';
     }
     const mt = document.querySelector('meta[name="theme-color"]');
