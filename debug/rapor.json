@@ -13,7 +13,7 @@
   },
   {
     "kaynak": "iskur",
-    "okunan": 0
+    "okunan": 22
   },
   {
     "kaynak": "osym",
@@ -21,6 +21,8 @@
   },
   {
     "kaynak": "resmigazete",
+    "hata": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
+    "hataTuru": "zaman-asimi",
     "okunan": 0
   }
 ]
