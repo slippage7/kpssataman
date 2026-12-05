@@ -164,3 +164,14 @@ test('Kariyer Kapısı RSS okunur', async () => {
   assert.equal(r[0].kurum, 'Test Kurumu');
   assert.equal(r[0].sonBasvuru, undefined);
 });
+
+test('Tarayıcı ayrıştırıcısı metindeki şartları okur', async () => {
+  const { createRequire } = await import('node:module');
+  const P = createRequire(import.meta.url)('../public/assets/parse.js');
+  const m = 'Lisans ve önlisans mezunları; KPSS P3 puan türünden en az 70,5 puan; ikinci unvan için en az 65 puan almış olmak.';
+  assert.deepEqual(P.seviyeler(m).sort(), ['lisans', 'onlisans']);
+  assert.deepEqual(P.puanTurleri(m), ['P3']);
+  assert.equal(P.enDusukTaban(m), 65);
+  assert.equal(P.gun('2026-12-25T23:59:00'), '2026-12-25');
+  assert.equal(P.bbMetin('[b]Başlık[/b][br]Satır[*]Madde'), 'Başlık\nSatır\n• Madde');
+});

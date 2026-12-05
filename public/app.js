@@ -81,21 +81,35 @@
     const gerekli = !secenek.tarihsizGizle;
     const olgular = el('dl', 'facts');
     const olgu = (k, v, cls) => {
+      if (!v) return;
       const w = el('div', cls || null);
-      w.appendChild(el('dt', null, k));
-      const dd = el('dd', v ? null : 'na', v || 'Belirtilmemiş');
-      w.appendChild(dd); olgular.appendChild(w);
+      w.appendChild(el('dt', null, k)); w.appendChild(el('dd', null, v)); olgular.appendChild(w);
     };
-    if (i.il) olgu('İl', i.il);
-    if (gerekli || i.kadro) olgu('Kadro', i.kadro || null);
-    if (gerekli || Number.isInteger(i.kontenjan)) olgu('Kontenjan', Number.isInteger(i.kontenjan) ? String(i.kontenjan) : null);
-    if (gerekli || (i.ogrenim && i.ogrenim.length)) olgu('Öğrenim', i.ogrenim && i.ogrenim.length ? i.ogrenim.map((l) => LEVELS[l] || l).join(' / ') : null);
-    if (gerekli || i.puanTuru || typeof i.tabanPuan === 'number') olgu('Puan', [i.puanTuru, typeof i.tabanPuan === 'number' ? 'taban ' + fmtPuan(i.tabanPuan) : null].filter(Boolean).join(' · ') || null);
-    if (bas) olgu('Başvuru başlangıcı', bas);
-    else if (yay) olgu('Yayım tarihi', yay);
+    olgu('İl', i.il);
+    olgu('Kadro', i.kadro);
+    olgu('Kontenjan', Number.isInteger(i.kontenjan) ? String(i.kontenjan) : null);
+    const ogr = (i.ogrenim && i.ogrenim.length) ? i.ogrenim : i.ogrenimMetin;
+    olgu('Öğrenim', ogr && ogr.length ? ogr.map((l) => LEVELS[l] || l).join(' / ') + (i.ogrenim && i.ogrenim.length ? '' : ' (ilan metninde geçen)') : null);
+    const pt = i.puanTuru || (i.ptMetin && i.ptMetin.length ? i.ptMetin.join(' / ') : null);
+    olgu('Puan', [pt, typeof i.tabanPuan === 'number' ? 'taban ' + fmtPuan(i.tabanPuan) : null].filter(Boolean).join(' · ') || null);
+    olgu('Başvuru başlangıcı', bas);
+    if (!bas) olgu('Yayım tarihi', yay);
     if (son) olgu('Son başvuru', son + (d === null ? '' : d < 0 ? ' (süresi doldu)' : d === 0 ? ' (son gün bugün)' : ' (' + d + ' gün kaldı)'), d !== null && d >= 0 && d <= 3 ? 'urgent' : null);
-    else if (gerekli) { const w = el('div'); w.appendChild(el('dt', null, 'Son başvuru')); w.appendChild(el('dd', 'na', 'Resmi ilandan doğrulayın')); olgular.appendChild(w); }
-    c.appendChild(olgular);
+    else if (gerekli) olgu('Son başvuru', 'Resmi ilandan doğrulayın');
+    if (olgular.childNodes.length) c.appendChild(olgular);
+
+    if (gerekli && !i.sartlar) {
+      const eksikNot = i._detay === 'yukleniyor' ? 'Başvuru şartları ilan sayfasından okunuyor…'
+        : i.kaynak === 'iskur' ? 'Öğrenim ve diğer şartlar İŞKUR ilan sayfasında yer alır. Resmi sayfadan ilan numarasıyla arayın.'
+        : 'Başvuru şartları (öğrenim, puan, kontenjan, tarih) bu tarayıcıdan okunamadı. “Resmi ilanı gör” ile ilan sayfasında inceleyin.';
+      c.appendChild(el('p', 'note-missing', eksikNot));
+    }
+    if (i.sartlar) {
+      const det = el('details', 'ilan-metni');
+      det.appendChild(el('summary', null, 'İlan metni ve başvuru şartları'));
+      det.appendChild(el('div', 'metin', i.sartlar));
+      c.appendChild(det);
+    }
 
     const b = el('div', 'badges');
     (i.kaynaklar && i.kaynaklar.length ? i.kaynaklar : [i.kaynak]).forEach((k) => b.appendChild(el('span', 'badge', kaynakAdi(k))));
@@ -194,6 +208,15 @@
     });
   }
 
+  // İlan metninden okunan şart yalnızca olumlu kanıt olarak kullanılır: kullanıcının düzeyi/puan türü metinde geçiyorsa eşleşir,
+  // geçmiyorsa çelişki sayılmaz, "kontrol edin" kalır (metinden öğrenim çıkarmak kesin değildir).
+  function metinKanitli(i, p) {
+    const k = Object.assign({}, i);
+    if (!(k.ogrenim && k.ogrenim.length) && k.ogrenimMetin && k.ogrenimMetin.indexOf(p.level) > -1) k.ogrenim = [p.level];
+    if (!k.puanTuru && k.ptMetin && k.ptMetin.indexOf(p.pt) > -1) k.puanTuru = p.pt;
+    return k;
+  }
+
   function ozetYaz(o) {
     const n = $('finder-result'); if (!n) return;
     const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i)).length;
@@ -216,7 +239,7 @@
     if (p.score === null) { ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
     const havuz = aktifIlanlar();
     if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, VERI_YOK()); return; }
-    const sonuclar = M.evaluateAll(havuz, p);
+    const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
     sonuclar.forEach((r) => grup[r.sonuc.durum].push(r));
     ozetYaz({ uygun: grup.uygun.length, kontrol: grup.kontrol.length, degil: grup.uygunDegil.length });
@@ -428,11 +451,95 @@
       const k = fmtZaman(d.guncelleme), b = fmtZaman(d.sonBasarili);
       $('updated').textContent = k ? 'Son kontrol: ' + k + (b ? ' · Son başarılı okuma: ' + b : ' · Henüz başarılı okuma yok') : '';
       illeriDoldur(); durumBandi(d); renderHepsi();
+      detaylariYukle();
     }).catch(() => {
       state.yuklendi = true;
       $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmi internet sitelerini ziyaret edebilirsiniz.';
       renderHepsi();
     });
+  }
+
+  /* ---------- Kariyer Kapısı ilan ayrıntıları (ziyaretçinin kendi tarayıcısından) ---------- */
+  // Kariyer Kapısı ilan şartlarını yurt dışı sunuculara vermiyor. Ziyaretçi Türkiye'deyse tarayıcı resmi servisten okur.
+  const KK_API = 'https://api.kariyerkapisi.gov.tr/api';
+  const P = window.KPSSParse;
+  let detayYenileme = null;
+
+  function kkPost(yol, govde) {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 12000);
+    return fetch(KK_API + yol, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(govde), signal: c.signal })
+      .then((r) => { if (r.status === 204) return null; if (!r.ok) throw new Error(r.status); return r.json(); })
+      .finally(() => clearTimeout(t));
+  }
+  function kkGuid(i) { try { return new URL(i.url).searchParams.get('i'); } catch (e) { return null; } }
+  function onbellekOku(g) { try { return JSON.parse(sessionStorage.getItem('kkd1-' + g) || 'null'); } catch (e) { return null; } }
+  function onbellekYaz(g, v) { try { sessionStorage.setItem('kkd1-' + g, JSON.stringify(v)); } catch (e) {} }
+
+  function detayUygula(i, d) {
+    if (!d) return;
+    const metin = P.bbMetin(d.ilanMetni);
+    const alt = Array.isArray(d.alt) ? d.alt : [];
+    const altMetin = alt.map((a) => P.bbMetin(a.ilanMetni)).join('\n');
+    const tum = [metin, altMetin].filter(Boolean).join('\n\n');
+    const bit = P.gun(d.bitTarih), bas = P.gun(d.basTarih);
+    if (bit) i.sonBasvuru = bit;
+    if (bas) i.baslangicTarihi = bas;
+    const iller = [], kont = [];
+    alt.forEach((a) => (a.kontenjanList || []).forEach((k) => { if (k.il && iller.indexOf(k.il) < 0) iller.push(k.il); if (Number.isInteger(k.kontenjan)) kont.push(k.kontenjan); }));
+    if (kont.length) i.kontenjan = kont.reduce((x, y) => x + y, 0);
+    if (iller.length === 1) i.il = ILK(iller[0]); else if (iller.length > 1) i.il = iller.length + ' il';
+    const unvanlar = [...new Set(alt.map((a) => a.unvan).filter(Boolean))];
+    if (unvanlar.length) i.kadro = unvanlar.slice(0, 3).join(', ') + (unvanlar.length > 3 ? ' ve ' + (unvanlar.length - 3) + ' unvan daha' : '');
+    const sev = P.seviyeler(tum); if (sev.length) i.ogrenimMetin = sev;
+    const pt = P.puanTurleri(tum); if (pt.length) i.ptMetin = pt;
+    const taban = P.enDusukTaban(tum); if (taban !== null) i.tabanPuan = taban;
+    if (tum) i.sartlar = tum.length > 12000 ? tum.slice(0, 12000) + '…' : tum;
+    i._detay = 'tamam';
+  }
+  const ILK = (x) => String(x || '').toLocaleLowerCase('tr').replace(/(^|[\s/(-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('tr'));
+
+  async function detayCek(i) {
+    const g = kkGuid(i); if (!g) throw new Error('guid');
+    let d = onbellekOku(g);
+    if (!d) {
+      const [ana, alt] = await Promise.all([kkPost('/ilan/GetIlanPreviewPublic', { ilanGuid: g }), kkPost('/altilan/GetAltIlanInfoByIlanIdPublic', { ilanGuid: g }).catch(() => [])]);
+      if (!ana) { d = { yok: true }; } else { d = { ilanMetni: ana.ilanMetni, basTarih: ana.basTarih, bitTarih: ana.bitTarih, alt: Array.isArray(alt) ? alt.map((a) => ({ unvan: a.unvan, ilanMetni: a.ilanMetni, kontenjanList: a.kontenjanList })) : [] }; }
+      onbellekYaz(g, d);
+    }
+    if (d.yok) { i._detay = 'yok'; return; }
+    detayUygula(i, d);
+  }
+
+  function detayYenile() {
+    clearTimeout(detayYenileme);
+    detayYenileme = setTimeout(() => { renderHepsi(); }, 400);
+  }
+
+  async function detaylariYukle() {
+    const liste = state.ilanlar.filter((i) => i.kaynak === 'kariyerkapisi' && kkGuid(i));
+    const durum = $('detay-durum');
+    if (!liste.length) return;
+    liste.forEach((i) => { i._detay = 'yukleniyor'; });
+    renderHepsi();
+    let biten = 0, basarili = 0, hata = 0, durdur = false;
+    const yaz = () => { if (durum) durum.textContent = durdur ? '' : 'Başvuru şartları ilan sayfalarından okunuyor: ' + biten + '/' + liste.length; };
+    yaz();
+    const kuyruk = liste.slice();
+    async function isci() {
+      while (kuyruk.length && !durdur) {
+        const i = kuyruk.shift();
+        try { await detayCek(i); basarili++; } catch (e) { hata++; i._detay = 'hata'; }
+        biten++; yaz();
+        // İlk denemelerin hepsi başarısızsa (ör. tarayıcı servise erişemiyor) boşuna denemeyi bırak.
+        if (!basarili && hata >= 3) { durdur = true; }
+        if (biten % 6 === 0) detayYenile();
+      }
+    }
+    await Promise.all([isci(), isci(), isci()]);
+    liste.forEach((i) => { if (i._detay === 'yukleniyor') i._detay = 'hata'; });
+    if (durum) durum.textContent = basarili ? '' : 'Kariyer Kapısı ilan şartları bu tarayıcıdan okunamadı. Şartları her ilanın resmi sayfasında görebilirsiniz.';
+    if (durum && basarili && hata) durum.textContent = hata + ' ilanın şartları okunamadı. Onlar için resmi ilan sayfasına bakın.';
+    detayYenile();
   }
 
   function fetchJson(url, ms) {
