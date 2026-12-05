@@ -176,11 +176,11 @@
     const calisan = state.kaynaklar.filter((k) => k.durum === 'ok').length;
     const toplamKaynak = state.kaynaklar.length || SOURCES.length;
     const ogeler = [
-      ['Aktif ilan', aktif.length, 'Memur ve sözleşmeli kadrolar'],
-      ['İŞKUR ilanı', iskur.length, 'Kamu işçi alımları'],
-      ['Bugün eklenen', yeni, 'İlk kez görülen ilan'],
-      ['Süresi yaklaşan', yaklasan, '7 gün içinde bitiyor'],
-      ['Okunan kaynak', calisan, toplamKaynak + ' kaynaktan'],
+      ['Aktif İlan', aktif.length, 'Memur ve sözleşmeli kadrolar'],
+      ['İŞKUR İlanı', iskur.length, 'Kamu işçi alımları'],
+      ['Bugün Eklenen', yeni, 'İlk kez görülen ilan'],
+      ['Süresi Yaklaşan', yaklasan, '7 gün içinde bitiyor'],
+      ['Okunan Kaynak', calisan, toplamKaynak + ' kaynaktan'],
     ];
     ogeler.forEach((o, n) => {
       const s = el('div', 'stat'); s.style.setProperty('--i', n);
