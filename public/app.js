@@ -18,7 +18,7 @@
   const kaynakAdi = (id) => { const s = SOURCES.find((x) => x.id === id); return s ? s.ad : id === 'manuel' ? 'Elle eklendi' : id || 'Kaynak'; };
 
   const state = {
-    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', hepsi: false,
+    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', hepsi: false,
     ilanlar: [], arsiv: null, kaynaklar: [], meta: {}, yuklendi: false,
   };
   const $ = (id) => document.getElementById(id);
@@ -46,12 +46,12 @@
   const sonBasvuruSirasi = (a, b) => (a.sonBasvuru || '9999') < (b.sonBasvuru || '9999') ? -1 : (a.sonBasvuru || '9999') > (b.sonBasvuru || '9999') ? 1 : 0;
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ level: state.level, pt: state.pt, score: state.score, bolum: state.bolum, kodlar: state.kodlar })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ level: state.level, pt: state.pt, score: state.score, bolum: state.bolum, kodlar: state.kodlar, il: state.il })); } catch (e) {}
   }
   function load() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (d) ['level', 'pt', 'score', 'bolum', 'kodlar'].forEach((k) => { if (typeof d[k] === 'string') state[k] = d[k]; });
+      if (d) ['level', 'pt', 'score', 'bolum', 'kodlar', 'il'].forEach((k) => { if (typeof d[k] === 'string') state[k] = d[k]; });
     } catch (e) {}
   }
   function profil() {
@@ -217,9 +217,17 @@
     return k;
   }
 
+  // Seçilen ile göre: 'evet' (ilanın ili eşleşiyor), 'hayir' (başka il), 'belirsiz' (ilanda il bilgisi yok veya birden çok il).
+  function ilDurumu(i) {
+    if (!state.il) return 'evet';
+    const liste = i.iller && i.iller.length ? i.iller : (i.il && !/\bil$/.test(i.il) ? [i.il] : null);
+    if (!liste) return 'belirsiz';
+    return liste.some((x) => M.norm(x) === M.norm(state.il)) ? 'evet' : 'hayir';
+  }
+
   function ozetYaz(o) {
     const n = $('finder-result'); if (!n) return;
-    const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i)).length;
+    const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i) && ilDurumu(i) !== 'hayir').length;
     n.className = 'finder-result'; n.textContent = '';
     if (!o) return;
     if (o.hata) { n.classList.add('bad'); n.textContent = 'Geçerli bir puan girin. Örnek: 78,250'; return; }
@@ -231,7 +239,7 @@
     };
     hucre(o.uygun, 'Koşullar karşılanıyor', 'ok');
     hucre(o.kontrol, 'Kontrol edilmeli', 'warn');
-    hucre(iskur, 'İŞKUR işçi ilanı', 'info');
+    hucre(iskur, state.il ? 'İŞKUR ilanı (' + state.il + ')' : 'İŞKUR işçi ilanı', 'info');
     n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
@@ -240,12 +248,15 @@
     const p = profil();
     ozetYaz(null);
     if (p.score === null) { ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
-    const havuz = aktifIlanlar();
-    if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, VERI_YOK()); return; }
+    const tumHavuz = aktifIlanlar();
+    const havuz = tumHavuz.filter((i) => ilDurumu(i) !== 'hayir');
+    const ilDisi = tumHavuz.length - havuz.length;
+    if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor. ' + ilDisi + ' ilan başka illerde. İl seçimini “Tüm iller” yaparak bakabilirsiniz.' : VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
     sonuclar.forEach((r) => grup[r.sonuc.durum].push(r));
     ozetYaz({ uygun: grup.uygun.length, kontrol: grup.kontrol.length, degil: grup.uygunDegil.length });
+    if (state.il) box.appendChild(el('p', 'hint', state.il + ' ili seçili. ' + (ilDisi ? ilDisi + ' ilan başka illerde olduğu için gizlendi. ' : '') + 'İl bilgisi okunamayan veya birden çok ili kapsayan ilanlar listede kalır.'));
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
     const bolumler = [
       ['uygun', 'Koşullar karşılanıyor', 'Bu ilanlarda öğrenim, puan türü, puan, bölüm ve nitelik şartlarının tamamı okunabildi ve sizinle uyuşuyor.'],
@@ -445,7 +456,7 @@
   function init() {
     load();
     initTheme();
-    $('score').value = state.score; $('bolum').value = state.bolum; $('kodlar').value = state.kodlar;
+    $('score').value = state.score; $('bolum').value = state.bolum; $('kodlar').value = state.kodlar; $('il').value = state.il;
     paintTypes();
     SOURCES.forEach((s) => { const o = el('option', null, s.ad); o.value = s.id; $('f-src').appendChild(o); });
     Object.keys(KATEGORI).forEach((k) => { const o = el('option', null, KATEGORI[k]); o.value = k; $('f-kat').appendChild(o); });
@@ -459,6 +470,7 @@
       renderUygun();
       const r = $('results'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    $('il').addEventListener('change', function () { state.il = this.value; save(); renderUygun(); });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax', 'f-sirala'].forEach((id) => $(id).addEventListener('input', renderTum));
     $('filter-form').addEventListener('submit', (e) => { e.preventDefault(); renderTum(); const o = $('tum-ozet'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -518,6 +530,7 @@
     const iller = [], kont = [];
     alt.forEach((a) => (a.kontenjanList || []).forEach((k) => { if (k.il && iller.indexOf(k.il) < 0) iller.push(k.il); if (Number.isInteger(k.kontenjan)) kont.push(k.kontenjan); }));
     if (kont.length) i.kontenjan = kont.reduce((x, y) => x + y, 0);
+    if (iller.length) i.iller = iller.map(ILK);
     if (iller.length === 1) i.il = ILK(iller[0]); else if (iller.length > 1) i.il = iller.length + ' il';
     const unvanlar = [...new Set(alt.map((a) => a.unvan).filter(Boolean))];
     if (unvanlar.length) i.kadro = unvanlar.slice(0, 3).join(', ') + (unvanlar.length > 3 ? ' ve ' + (unvanlar.length - 3) + ' unvan daha' : '');

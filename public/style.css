@@ -300,3 +300,4 @@ a.go:hover::before{transform:translateX(120%)}
 .tum-ozet{margin:-4px 0 14px;font-weight:500}
 .tum-ozet:empty{display:none}
 @media (max-width:520px){.find-btn-inline,.ghost-btn{width:100%}}
+.opt{font-weight:400;color:var(--ink-3);margin-left:6px}
