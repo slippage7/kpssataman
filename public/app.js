@@ -18,7 +18,7 @@
   const kaynakAdi = (id) => { const s = SOURCES.find((x) => x.id === id); return s ? s.ad : id === 'manuel' ? 'Elle eklendi' : id || 'Kaynak'; };
 
   const state = {
-    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', hepsi: false,
+    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', ilBelirsiz: false, hepsi: false,
     ilanlar: [], arsiv: null, kaynaklar: [], meta: {}, yuklendi: false,
   };
   const $ = (id) => document.getElementById(id);
@@ -85,7 +85,8 @@
       const w = el('div', cls || null);
       w.appendChild(el('dt', null, k)); w.appendChild(el('dd', null, v)); olgular.appendChild(w);
     };
-    olgu('İl', i.il);
+    const ib = ilBilgisi(i);
+    olgu('İl', i.il || (ib && ib.tahmin ? ib.iller[0] + ' (kurum adından)' : null));
     olgu('Kadro', i.kadro);
     olgu('Kontenjan', Number.isInteger(i.kontenjan) ? String(i.kontenjan) : null);
     const ogr = (i.ogrenim && i.ogrenim.length) ? i.ogrenim : i.ogrenimMetin;
@@ -217,17 +218,38 @@
     return k;
   }
 
-  // Seçilen ile göre: 'evet' (ilanın ili eşleşiyor), 'hayir' (başka il), 'belirsiz' (ilanda il bilgisi yok veya birden çok il).
-  function ilDurumu(i) {
-    if (!state.il) return 'evet';
-    const liste = i.iller && i.iller.length ? i.iller : (i.il && !/\bil$/.test(i.il) ? [i.il] : null);
-    if (!liste) return 'belirsiz';
-    return liste.some((x) => M.norm(x) === M.norm(state.il)) ? 'evet' : 'hayir';
+  // İlanın ili: kaynaktan gelen il, yoksa kurum/başlıkta tam olarak bir il adı geçiyorsa o il (ör. "Mersin Üniversitesi").
+  let ilListesi = null;
+  function ilAdlari() {
+    if (!ilListesi) ilListesi = [...$('il').options].map((o) => o.value).filter(Boolean).map((x) => ({ ad: x, n: M.norm(x) }));
+    return ilListesi;
   }
+  function ilBilgisi(i) {
+    if (i._il !== undefined) return i._il;
+    let r = null;
+    const liste = i.iller && i.iller.length ? i.iller : (i.il && !/\bil$/.test(i.il) ? [i.il] : null);
+    if (liste) r = { iller: liste, tahmin: false };
+    else {
+      const metin = ' ' + M.norm([i.kurum, i.baslik].join(' ')) + ' ';
+      const bulunan = ilAdlari().filter((x) => metin.indexOf(' ' + x.n + ' ') > -1 || metin.indexOf(' ' + x.n + 'ın ') > -1 || metin.indexOf(' ' + x.n + 'in ') > -1);
+      if (bulunan.length === 1) r = { iller: [bulunan[0].ad], tahmin: true };
+    }
+    i._il = r;
+    return r;
+  }
+  // 'evet' (ilanın ili eşleşiyor), 'hayir' (başka il), 'belirsiz' (il bilgisi yok veya birden çok il).
+  function ilDurumu(i, il) {
+    il = il === undefined ? state.il : il;
+    if (!il) return 'evet';
+    const b = ilBilgisi(i);
+    if (!b) return 'belirsiz';
+    return b.iller.some((x) => M.norm(x) === M.norm(il)) ? 'evet' : 'hayir';
+  }
+  const ilGorunur = (i) => { const d = ilDurumu(i); return d === 'evet' || (d === 'belirsiz' && state.ilBelirsiz); };
 
   function ozetYaz(o) {
     const n = $('finder-result'); if (!n) return;
-    const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i) && ilDurumu(i) !== 'hayir').length;
+    const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i) && ilGorunur(i)).length;
     n.className = 'finder-result'; n.textContent = '';
     if (!o) return;
     if (o.hata) { n.classList.add('bad'); n.textContent = 'Geçerli bir puan girin. Örnek: 78,250'; return; }
@@ -249,14 +271,17 @@
     ozetYaz(null);
     if (p.score === null) { ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
     const tumHavuz = aktifIlanlar();
-    const havuz = tumHavuz.filter((i) => ilDurumu(i) !== 'hayir');
+    const havuz = tumHavuz.filter(ilGorunur);
     const ilDisi = tumHavuz.length - havuz.length;
-    if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor. ' + ilDisi + ' ilan başka illerde. İl seçimini “Tüm iller” yaparak bakabilirsiniz.' : VERI_YOK()); return; }
+    if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor.' + (tumHavuz.some((i) => ilDurumu(i) === 'belirsiz') ? ' İli belirtilmemiş ilanlar için “İli belirtilmemiş ilanları da göster” kutusunu işaretleyebilirsiniz.' : '') : VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
     sonuclar.forEach((r) => grup[r.sonuc.durum].push(r));
     ozetYaz({ uygun: grup.uygun.length, kontrol: grup.kontrol.length, degil: grup.uygunDegil.length });
-    if (state.il) box.appendChild(el('p', 'hint', state.il + ' ili seçili. ' + (ilDisi ? ilDisi + ' ilan başka illerde olduğu için gizlendi. ' : '') + 'İl bilgisi okunamayan veya birden çok ili kapsayan ilanlar listede kalır.'));
+    if (state.il) {
+      const belirsizSayi = tumHavuz.filter((i) => ilDurumu(i) === 'belirsiz').length;
+      box.appendChild(el('p', 'hint', state.il + ' ili için listeleniyor. ' + (ilDisi - (state.ilBelirsiz ? 0 : belirsizSayi)) + ' ilan başka illerde.' + (belirsizSayi ? (state.ilBelirsiz ? ' İli belirtilmemiş ' + belirsizSayi + ' ilan da dahil edildi, kurumun ili farklı olabilir.' : ' İli belirtilmemiş ' + belirsizSayi + ' ilan gizlendi.') : '')));
+    }
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
     const bolumler = [
       ['uygun', 'Koşullar karşılanıyor', 'Bu ilanlarda öğrenim, puan türü, puan, bölüm ve nitelik şartlarının tamamı okunabildi ve sizinle uyuşuyor.'],
@@ -295,7 +320,7 @@
     const kesin = havuz.filter((i) => {
       if (sr && i.kaynak !== sr && !(i.kaynaklar || []).includes(sr)) return false;
       if (kt && i.kategori !== kt) return false;
-      if (il && i.il !== il) return false;
+      if (il && ilDurumu(i, il) !== 'evet') return false;
       if (yeniMi && !(i.ilkGorulme && (new Date(bugun) - new Date(gunTR(i.ilkGorulme))) / 86400000 <= 3)) return false;
       if (yakinMi) { const d = kalan(i); if (d === null || d > 7) return false; }
       if (q && M.norm([i.baslik, i.kurum, i.birim, i.il, i.kadro].join(' ')).indexOf(q) === -1) return false;
@@ -471,6 +496,7 @@
       const r = $('results'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('il').addEventListener('change', function () { state.il = this.value; save(); renderUygun(); });
+    $('il-belirsiz').addEventListener('change', function () { state.ilBelirsiz = this.checked; renderUygun(); });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax', 'f-sirala'].forEach((id) => $(id).addEventListener('input', renderTum));
     $('filter-form').addEventListener('submit', (e) => { e.preventDefault(); renderTum(); const o = $('tum-ozet'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -538,6 +564,7 @@
     const pt = P.puanTurleri(tum); if (pt.length) i.ptMetin = pt;
     const taban = P.enDusukTaban(tum); if (taban !== null) i.tabanPuan = taban;
     if (tum) i.sartlar = tum.length > 12000 ? tum.slice(0, 12000) + '…' : tum;
+    i._il = undefined;
     i._detay = 'tamam';
   }
   const ILK = (x) => String(x || '').toLocaleLowerCase('tr').replace(/(^|[\s/(-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('tr'));

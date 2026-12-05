@@ -301,3 +301,4 @@ a.go:hover::before{transform:translateX(120%)}
 .tum-ozet:empty{display:none}
 @media (max-width:520px){.find-btn-inline,.ghost-btn{width:100%}}
 .opt{font-weight:400;color:var(--ink-3);margin-left:6px}
+.il-check{margin-top:10px;font-size:13.5px}
