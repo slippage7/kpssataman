@@ -193,15 +193,32 @@
     });
   }
 
+  function ozetYaz(o) {
+    const n = $('finder-result'); if (!n) return;
+    const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i)).length;
+    n.className = 'finder-result';
+    if (!o) { n.textContent = ''; return; }
+    if (o.hata) { n.classList.add('bad'); n.textContent = 'Geçerli bir puan girin. Örnek: 78,250'; return; }
+    if (!state.yuklendi) { n.textContent = 'İlanlar yükleniyor…'; return; }
+    const parca = [];
+    if (o.uygun + o.kontrol + o.degil === 0) parca.push('Memur ve sözleşmeli kadrolarda şu an listelenecek aktif ilan yok.');
+    else parca.push(o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda bazı koşullar kontrol edilmeli.');
+    if (iskur) parca.push('İŞKUR’da ' + iskur + ' açık kamu işçi ilanı var.');
+    n.classList.add(o.uygun ? 'ok' : 'info');
+    n.textContent = parca.join(' ');
+  }
+
   function renderUygun() {
     const box = $('list-uygun'); box.textContent = '';
     const p = profil();
-    if (p.score === null) { box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
+    ozetYaz(null);
+    if (p.score === null) { ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
     const havuz = aktifIlanlar();
-    if (!havuz.length) { bos(box, VERI_YOK()); return; }
+    if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz, p);
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
     sonuclar.forEach((r) => grup[r.sonuc.durum].push(r));
+    ozetYaz({ uygun: grup.uygun.length, kontrol: grup.kontrol.length, degil: grup.uygunDegil.length });
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
     const bolumler = [
       ['uygun', 'Koşullar karşılanıyor', 'Bu ilanlarda öğrenim, puan türü, puan, bölüm ve nitelik şartlarının tamamı okunabildi ve sizinle uyuşuyor.'],
@@ -384,6 +401,11 @@
       state.level = b.dataset.level; state.pt = b.dataset.pt; paintTypes(); save(); renderUygun();
     }));
     [['score', 'score'], ['bolum', 'bolum'], ['kodlar', 'kodlar']].forEach((p) => $(p[0]).addEventListener('input', function () { state[p[1]] = this.value; save(); renderUygun(); }));
+    $('finder').addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderUygun();
+      const r = $('results'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax'].forEach((id) => $(id).addEventListener('input', renderTum));
     $('q-arsiv').addEventListener('input', renderArsiv);

@@ -59,7 +59,7 @@
             <li>Puanınız yalnızca bu tarayıcıda saklanır.</li>
           </ul>
         </div>
-        <form class="finder" id="finder" onsubmit="return false" aria-label="Uygunluk sorgusu">
+        <form class="finder" id="finder" aria-label="Uygunluk sorgusu">
           <div class="finder-group">
             <span class="control-label" id="level-label">Öğrenim düzeyi</span>
             <div class="types" id="types" role="group" aria-labelledby="level-label">
@@ -80,6 +80,8 @@
             </div>
             <p class="adv-note">Bölüm ve kod girmezseniz bu şartlar “kontrol edin” olarak kalır.</p>
           </details>
+          <button type="submit" class="find-btn">İlanları Göster <span aria-hidden="true">→</span></button>
+          <p class="finder-result" id="finder-result" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -87,7 +89,7 @@
     <div class="inner">
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="stats" id="stats" aria-label="Güncel durum"></div>
-      <div class="results-heading">
+      <div class="results-heading" id="results">
         <div><h2>Size Uygun İlanlar</h2><p>Öğrenim düzeyi ve KPSS puanınıza göre eşleşen aktif ilanlar. <span class="results-tag">Puan türü: <b id="results-point">P3</b></span></p></div>
         <label class="check" for="f-hepsi"><input type="checkbox" id="f-hepsi"> Koşulları karşılamayanları da göster</label>
       </div>
