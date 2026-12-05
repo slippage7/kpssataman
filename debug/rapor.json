@@ -21,8 +21,8 @@
   },
   {
     "kaynak": "resmigazete",
-    "hata": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
-    "hataTuru": "zaman-asimi",
+    "hata": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
+    "hataTuru": "desteklenmiyor",
     "okunan": 0
   }
 ]
