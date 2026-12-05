@@ -57,15 +57,16 @@
           <p class="eyebrow">KPSS İlan Takibi</p>
           <h1>Puanınıza uygun <span class="grad">kamu ilanlarını</span> bulun.</h1>
           <p class="hero-lead">Öğrenim düzeyinizi ve KPSS puanınızı girin. Resmi kaynaklardan derlenen aktif ilanlar, başvuru koşullarınızla karşılaştırılır.</p>
-          <ul class="hero-points">
-            <li>Her ilanda resmi ilan sayfasına doğrudan bağlantı vardır.</li>
-            <li>Okunamayan bir şart varsa ilan “uygun” sayılmaz, “kontrol edin” olarak işaretlenir.</li>
-            <li>Puanınız yalnızca bu tarayıcıda saklanır.</li>
+          <ul class="trust">
+            <li><span class="trust-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><strong>Resmi kaynaklar</strong><small>Her ilanda resmi sayfaya doğrudan bağlantı</small></span></li>
+            <li><span class="trust-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></span><span><strong>Şeffaf eşleşme</strong><small>Okunamayan şart “kontrol edin” olarak işaretlenir</small></span></li>
+            <li><span class="trust-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span><strong>Gizlilik</strong><small>Puanınız yalnızca bu tarayıcıda saklanır</small></span></li>
           </ul>
         </div>
         <form class="finder" id="finder" aria-label="Uygunluk sorgusu">
+          <div class="finder-head"><h2>Uygunluk sorgusu</h2><p>Bilgilerinizi girin, ilanlar anında eşleşsin.</p></div>
           <div class="finder-group">
-            <span class="control-label" id="level-label">Öğrenim düzeyi</span>
+            <span class="control-label" id="level-label"><i class="step">1</i> Öğrenim düzeyi</span>
             <div class="types" id="types" role="group" aria-labelledby="level-label">
               <button type="button" data-level="lisans" data-pt="P3" aria-pressed="true">Lisans <small>P3</small></button>
               <button type="button" data-level="onlisans" data-pt="P93" aria-pressed="false">Önlisans <small>P93</small></button>
@@ -73,8 +74,8 @@
             </div>
           </div>
           <div class="field">
-            <label for="score" id="score-label">KPSS puanınız (P3)</label>
-            <input id="score" type="text" inputmode="decimal" autocomplete="off" placeholder="Örnek: 78,250">
+            <label for="score" id="score-label"><i class="step">2</i> <span id="score-label-text">KPSS puanınız (P3)</span></label>
+            <div class="score-wrap"><input id="score" type="text" inputmode="decimal" autocomplete="off" placeholder="Örnek: 78,250"><span class="score-pt" id="score-pt" aria-hidden="true">P3</span></div>
           </div>
           <details class="adv">
             <summary>Bölüm ve nitelik kodu ekle <small>(isteğe bağlı)</small></summary>
@@ -85,8 +86,9 @@
             <p class="adv-note">Bölüm ve kod girmezseniz bu şartlar “kontrol edin” olarak kalır.</p>
           </details>
           <button type="submit" class="find-btn">İlanları Göster <span aria-hidden="true">→</span></button>
-          <p class="finder-result" id="finder-result" role="status" aria-live="polite"></p>
+          <div class="finder-result" id="finder-result" role="status" aria-live="polite"></div>
         </form>
+
       </div>
     </div>
 

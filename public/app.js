@@ -220,16 +220,19 @@
   function ozetYaz(o) {
     const n = $('finder-result'); if (!n) return;
     const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i)).length;
-    n.className = 'finder-result';
-    if (!o) { n.textContent = ''; return; }
+    n.className = 'finder-result'; n.textContent = '';
+    if (!o) return;
     if (o.hata) { n.classList.add('bad'); n.textContent = 'Geçerli bir puan girin. Örnek: 78,250'; return; }
-    if (!state.yuklendi) { n.textContent = 'İlanlar yükleniyor…'; return; }
-    const parca = [];
-    if (o.uygun + o.kontrol + o.degil === 0) parca.push('Memur ve sözleşmeli kadrolarda şu an listelenecek aktif ilan yok.');
-    else parca.push(o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda bazı koşullar kontrol edilmeli.');
-    if (iskur) parca.push('İŞKUR’da ' + iskur + ' açık kamu işçi ilanı var.');
-    n.classList.add(o.uygun ? 'ok' : 'info');
-    n.textContent = parca.join(' ');
+    if (!state.yuklendi) { n.classList.add('info'); n.textContent = 'İlanlar yükleniyor…'; return; }
+    n.classList.add('chips');
+    const hucre = (sayi, etiket, sinif) => {
+      const c = el('div', 'chip ' + sinif);
+      c.appendChild(el('strong', null, String(sayi))); c.appendChild(el('span', null, etiket)); n.appendChild(c);
+    };
+    hucre(o.uygun, 'Koşullar karşılanıyor', 'ok');
+    hucre(o.kontrol, 'Kontrol edilmeli', 'warn');
+    hucre(iskur, 'İŞKUR işçi ilanı', 'info');
+    n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
   function renderUygun() {
@@ -372,7 +375,7 @@
 
   function paintTypes() {
     document.querySelectorAll('#types button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === state.level ? 'true' : 'false'));
-    $('score-label').textContent = 'KPSS puanınız (' + state.pt + ')';
+    $('score-label-text').textContent = 'KPSS puanınız (' + state.pt + ')'; $('score-pt').textContent = state.pt;
     $('results-point').textContent = state.pt;
   }
 
