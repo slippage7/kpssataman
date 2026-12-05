@@ -8,8 +8,17 @@
   var LEVELS = { orta: 'Ortaöğretim', onlisans: 'Ön lisans', lisans: 'Lisans' };
   var DEFAULT_PT = { orta: 'P94', onlisans: 'P93', lisans: 'P3' };
 
+  /* Türkçe İ/I/ı/i güvenli normalizasyon; arama ve bölüm eşleşmesi için. */
   function norm(s) {
-    return String(s == null ? '' : s).toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    return String(s == null ? '' : s)
+      .replace(/İ/g, 'i')
+      .replace(/I/g, 'ı')
+      .toLocaleLowerCase('tr')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9çğıöşü\s]/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
   function tokens(s) { return norm(s).split(' ').filter(function (w) { return w.length > 2; }); }
 
@@ -50,11 +59,6 @@
     return isNaN(n) ? null : n;
   }
 
-  /*
-   * profil: { level: 'orta'|'onlisans'|'lisans', pt: 'P3', score: 78.5, bolum: '', kodlar: ['3010'] }
-   * Dönüş: { durum: 'uygun'|'kontrol'|'uygunDegil', eksik: sayı, nedenler: [{t:'ok'|'eksik'|'ret', k, m}] }
-   * Bir şart ilanda yoksa "uygun" denmez; 'kontrol' olarak işaretlenir ve neyin eksik olduğu yazılır.
-   */
   function evaluate(ilan, p) {
     var out = [];
     var ret = false, eksik = 0;
@@ -71,9 +75,8 @@
       else add('ret', 'ogrenim', 'İlan ' + ilan.ogrenim.map(function (l) { return LEVELS[l] || l; }).join(' / ') + ' mezunları için. Sen ' + LEVELS[p.level] + ' seçtin.');
     } else add('eksik', 'ogrenim', 'Aranan öğrenim düzeyi ilanda okunamadı.');
 
-    var ptOk = false;
     if (ilan.puanTuru && p.pt) {
-      if (String(ilan.puanTuru).toUpperCase() === String(p.pt).toUpperCase()) { ptOk = true; add('ok', 'pt', 'Puan türü uyuyor (' + ilan.puanTuru + ').'); }
+      if (String(ilan.puanTuru).toUpperCase() === String(p.pt).toUpperCase()) add('ok', 'pt', 'Puan türü uyuyor (' + ilan.puanTuru + ').');
       else add('ret', 'pt', 'İlan ' + ilan.puanTuru + ' puan türü arıyor. Sende ' + p.pt + ' var.');
     } else if (!ilan.puanTuru) add('eksik', 'pt', 'Aranan puan türü ilanda okunamadı.');
     else add('eksik', 'pt', 'Puan türü seçilmedi.');

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="KPSS Ataman">
-  <rect width="32" height="32" rx="8" fill="#0d2554"/>
-  <path fill="#fff" d="M8 9h16v2.5H14.5V23H11V11.5H8V9z"/>
-  <path fill="#5b9bff" d="M20 17.5h4V23h-4v-5.5z"/>
+  <rect width="32" height="32" rx="9" fill="#0a1f44"/>
+  <path fill="#fff" d="M8 8h4.2v6.1L18.2 8H23l-6.8 7.1L23 24h-5l-5.8-6.8V24H8V8z"/>
+  <circle cx="24.5" cy="9.5" r="2.2" fill="#3d8bfd"/>
 </svg>
