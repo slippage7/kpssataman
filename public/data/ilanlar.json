@@ -1,6 +1,6 @@
 {
-  "guncelleme": "2026-12-05T09:37:07.818Z",
-  "sonBasarili": "2026-12-05T09:37:07.818Z",
+  "guncelleme": "2026-12-05T09:39:00.728Z",
+  "sonBasarili": "2026-12-05T09:39:00.728Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
@@ -9,7 +9,7 @@
       "durum": "error",
       "mesaj": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:37:07.818Z",
+      "sonDeneme": "2026-12-05T09:39:00.728Z",
       "sonBasarili": null,
       "ilanSayisi": 0,
       "hataTuru": "kisit"
@@ -21,7 +21,7 @@
       "durum": "error",
       "mesaj": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:37:07.818Z",
+      "sonDeneme": "2026-12-05T09:39:00.728Z",
       "sonBasarili": null,
       "ilanSayisi": 0,
       "hataTuru": "zaman-asimi"
@@ -33,8 +33,8 @@
       "durum": "ok",
       "mesaj": "22 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:37:07.818Z",
-      "sonBasarili": "2026-12-05T09:37:07.818Z",
+      "sonDeneme": "2026-12-05T09:39:00.728Z",
+      "sonBasarili": "2026-12-05T09:39:00.728Z",
       "ilanSayisi": 22
     },
     {
@@ -44,8 +44,8 @@
       "durum": "ok",
       "mesaj": "Arşiv tarandı. Son 90 günde yeni KPSS yerleştirme duyurusu yok.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:37:07.818Z",
-      "sonBasarili": "2026-12-05T09:37:07.818Z",
+      "sonDeneme": "2026-12-05T09:39:00.728Z",
+      "sonBasarili": "2026-12-05T09:39:00.728Z",
       "ilanSayisi": 0
     },
     {
@@ -55,7 +55,7 @@
       "durum": "error",
       "mesaj": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:37:07.818Z",
+      "sonDeneme": "2026-12-05T09:39:00.728Z",
       "sonBasarili": "2026-12-04T21:57:30.128Z",
       "ilanSayisi": 0,
       "hataTuru": "desteklenmiyor"
@@ -63,8 +63,8 @@
   ],
   "istatistik": {
     "yeni": 6,
-    "mukerrer": 6,
-    "aktif": 16,
+    "mukerrer": 0,
+    "aktif": 22,
     "arsiv": 0,
     "reddedilen": {}
   },
@@ -95,7 +95,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "388122130bb8",
@@ -123,7 +123,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "d0b44ba848a6",
@@ -151,7 +151,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "ba6ea438b384",
@@ -179,7 +179,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "6e3cd6f39141",
@@ -207,7 +207,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "5617deb55ae4",
@@ -235,7 +235,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "f7296ce1052d",
@@ -263,7 +263,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "0943922d68ce",
@@ -291,7 +291,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "a6f9d2ec9004",
@@ -319,7 +319,175 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
+    },
+    {
+      "id": "68188a9f82d1",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – Beden İşçisi (Genel)",
+      "kurum": "Et Ve Süt Kurumu Genel Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009920414 · Daimi · Tam Zamanlı",
+      "kadro": "Beden İşçisi (Genel)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Van",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-07",
+      "ilkGorulme": "2026-12-05T09:39:00.728Z",
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
+    },
+    {
+      "id": "4f188706355a",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – Beden İşçisi (Genel)",
+      "kurum": "Et Ve Süt Kurumu Genel Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009920636 · Daimi · Tam Zamanlı",
+      "kadro": "Beden İşçisi (Genel)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Van",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-07",
+      "ilkGorulme": "2026-12-05T09:39:00.728Z",
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
+    },
+    {
+      "id": "98daaefb8486",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – Şoför-Yük Taşıma",
+      "kurum": "Et Ve Süt Kurumu Genel Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009920662 · Daimi · Tam Zamanlı",
+      "kadro": "Şoför-Yük Taşıma",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "İstanbul",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-07",
+      "ilkGorulme": "2026-12-05T09:39:00.728Z",
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
+    },
+    {
+      "id": "f2a76caab752",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – Beden İşçisi (Genel)",
+      "kurum": "Et Ve Süt Kurumu Genel Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009920715 · Daimi · Tam Zamanlı",
+      "kadro": "Beden İşçisi (Genel)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Diyarbakır",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-07",
+      "ilkGorulme": "2026-12-05T09:39:00.728Z",
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
+    },
+    {
+      "id": "2814555ff989",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – Soğutmacı ve Havalandırmacı (İklimlendirme)",
+      "kurum": "Et Ve Süt Kurumu Genel Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009920785 · Daimi · Tam Zamanlı",
+      "kadro": "Soğutmacı ve Havalandırmacı (İklimlendirme)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Erzurum",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-07",
+      "ilkGorulme": "2026-12-05T09:39:00.728Z",
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
+    },
+    {
+      "id": "ad8a87bcf6aa",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – Soğutmacı ve Havalandırmacı (İklimlendirme)",
+      "kurum": "Et Ve Süt Kurumu Genel Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009920833 · Daimi · Tam Zamanlı",
+      "kadro": "Soğutmacı ve Havalandırmacı (İklimlendirme)",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "İstanbul",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-07",
+      "ilkGorulme": "2026-12-05T09:39:00.728Z",
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "414398ac7c0a",
@@ -347,7 +515,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "1a1efd3bc152",
@@ -375,7 +543,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "df50831a87bc",
@@ -403,7 +571,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "78ba24a34cf2",
@@ -431,7 +599,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "008fa6024bf3",
@@ -459,7 +627,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "7b68ca90aa0b",
@@ -487,7 +655,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     },
     {
       "id": "c00f24f804d0",
@@ -515,7 +683,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:37:07.818Z"
+      "sonKontrol": "2026-12-05T09:39:00.728Z"
     }
   ]
 }
