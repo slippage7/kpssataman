@@ -59,6 +59,8 @@ export function birlestir({ eski, yeni, basarili, simdi = new Date(), eskiGunSin
   }
   for (const liste of grup.values()) {
     if (liste.length < 2) continue;
+    // Aynı kaynağın birden çok kaydı ayrı ilandır (örn. farklı ilçe/ilan no). Yalnızca kaynak başına tek kayıt varsa birleştir.
+    if (new Set(liste.map((x) => x.kaynak)).size !== liste.length) continue;
     liste.sort((a, b) => oncelik(a.kaynak) - oncelik(b.kaynak));
     const [ana, ...digerleri] = liste;
     for (const d of digerleri) {

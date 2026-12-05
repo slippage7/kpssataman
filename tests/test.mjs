@@ -145,3 +145,11 @@ test('İŞKUR sonuç satırı okunur', async () => {
   assert.equal(r[0].kadro, 'Test Pozisyonu');
   assert.equal(r[0].ogrenim, undefined);
 });
+
+test('Aynı kaynaktaki benzer kayıtlar birleştirilmez', async () => {
+  const { birlestir } = await import('../scripts/lib/store.mjs');
+  const mk = (id) => ({ id, kaynak: 'iskur', kurum: 'Test Kurumu', baslik: 'Test Kurumu – Aşçı', sonBasvuru: '2099-01-01' });
+  const r = birlestir({ eski: { ilanlar: [], arsiv: [] }, yeni: [mk('a'), mk('b')], basarili: new Set(['iskur']) });
+  assert.equal(r.ilanlar.length, 2);
+  assert.equal(r.istatistik.mukerrer, 0);
+});
