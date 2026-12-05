@@ -1,6 +1,6 @@
 {
-  "guncelleme": "2026-12-05T09:39:00.728Z",
-  "sonBasarili": "2026-12-05T09:39:00.728Z",
+  "guncelleme": "2026-12-05T09:59:04.038Z",
+  "sonBasarili": "2026-12-05T09:59:04.038Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
@@ -9,7 +9,7 @@
       "durum": "error",
       "mesaj": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:39:00.728Z",
+      "sonDeneme": "2026-12-05T09:59:04.038Z",
       "sonBasarili": null,
       "ilanSayisi": 0,
       "hataTuru": "kisit"
@@ -18,13 +18,12 @@
       "id": "kariyerkapisi",
       "ad": "Kariyer Kapısı İşe Alım",
       "url": "https://kariyerkapisi.gov.tr/isealim",
-      "durum": "error",
-      "mesaj": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
+      "durum": "ok",
+      "mesaj": "34 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:39:00.728Z",
-      "sonBasarili": null,
-      "ilanSayisi": 0,
-      "hataTuru": "zaman-asimi"
+      "sonDeneme": "2026-12-05T09:59:04.038Z",
+      "sonBasarili": "2026-12-05T09:59:04.038Z",
+      "ilanSayisi": 34
     },
     {
       "id": "iskur",
@@ -33,8 +32,8 @@
       "durum": "ok",
       "mesaj": "22 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:39:00.728Z",
-      "sonBasarili": "2026-12-05T09:39:00.728Z",
+      "sonDeneme": "2026-12-05T09:59:04.038Z",
+      "sonBasarili": "2026-12-05T09:59:04.038Z",
       "ilanSayisi": 22
     },
     {
@@ -44,8 +43,8 @@
       "durum": "ok",
       "mesaj": "Arşiv tarandı. Son 90 günde yeni KPSS yerleştirme duyurusu yok.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:39:00.728Z",
-      "sonBasarili": "2026-12-05T09:39:00.728Z",
+      "sonDeneme": "2026-12-05T09:59:04.038Z",
+      "sonBasarili": "2026-12-05T09:59:04.038Z",
       "ilanSayisi": 0
     },
     {
@@ -55,16 +54,16 @@
       "durum": "error",
       "mesaj": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
       "tur": "canli",
-      "sonDeneme": "2026-12-05T09:39:00.728Z",
+      "sonDeneme": "2026-12-05T09:59:04.038Z",
       "sonBasarili": "2026-12-04T21:57:30.128Z",
       "ilanSayisi": 0,
       "hataTuru": "desteklenmiyor"
     }
   ],
   "istatistik": {
-    "yeni": 6,
+    "yeni": 34,
     "mukerrer": 0,
-    "aktif": 22,
+    "aktif": 56,
     "arsiv": 0,
     "reddedilen": {}
   },
@@ -95,7 +94,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "388122130bb8",
@@ -123,7 +122,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "d0b44ba848a6",
@@ -151,7 +150,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "ba6ea438b384",
@@ -179,7 +178,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "6e3cd6f39141",
@@ -207,7 +206,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "5617deb55ae4",
@@ -235,7 +234,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "f7296ce1052d",
@@ -263,7 +262,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "0943922d68ce",
@@ -291,7 +290,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "a6f9d2ec9004",
@@ -319,7 +318,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "68188a9f82d1",
@@ -347,7 +346,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:39:00.728Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "4f188706355a",
@@ -375,7 +374,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:39:00.728Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "98daaefb8486",
@@ -403,7 +402,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:39:00.728Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "f2a76caab752",
@@ -431,7 +430,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:39:00.728Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "2814555ff989",
@@ -459,7 +458,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:39:00.728Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "ad8a87bcf6aa",
@@ -487,7 +486,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-05T09:39:00.728Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "414398ac7c0a",
@@ -515,7 +514,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "1a1efd3bc152",
@@ -543,7 +542,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "df50831a87bc",
@@ -571,7 +570,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "78ba24a34cf2",
@@ -599,7 +598,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "008fa6024bf3",
@@ -627,7 +626,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "7b68ca90aa0b",
@@ -655,7 +654,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     },
     {
       "id": "c00f24f804d0",
@@ -683,7 +682,959 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-05T09:35:47.561Z",
-      "sonKontrol": "2026-12-05T09:39:00.728Z"
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "103521cc1c49",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=0dee67ed-656b-4fa2-9ffd-deb7672253b8",
+      "basvuruUrl": null,
+      "baslik": "BARTIN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-4)",
+      "kurum": "Bartın Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-20",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "278681249ca1",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=35749108-46fb-4b62-bc89-3700f1525802",
+      "basvuruUrl": null,
+      "baslik": "DOĞU KARADENİZ KALKINMA AJANSI - PERSONEL ALIM İLANI-2026",
+      "kurum": "Doğu Karadeniz Kalkınma Ajansı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-23",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "ea630d59a67c",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e",
+      "basvuruUrl": null,
+      "baslik": "ADLİ TIP KURUMU BAŞKANLIĞI - 2026/2 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "kurum": "Adli Tıp Kurumu Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-30",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "8d707673be33",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a75fb51f-19e0-4d1e-95fe-1e52774310c2",
+      "basvuruUrl": null,
+      "baslik": "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+      "kurum": "Ankara Yıldırım Beyazıt Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-23",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "7434155a9c0f",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=3d77e559-3036-4ce5-8131-0d7adae39f48",
+      "basvuruUrl": null,
+      "baslik": "TÜRK AKREDİTASYON KURUMU GENEL SEKRETERLİĞİ - TÜRK AKREDİTASYON KURUMU SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ GİRİŞ SINAVI DUYURUSU",
+      "kurum": "Türk Akreditasyon Kurumu Genel Sekreterliği",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-23",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "977268f1ebf9",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=b40dd0e6-81b6-4871-ac2b-97d9fbd0bd70",
+      "basvuruUrl": null,
+      "baslik": "JANDARMA VE SAHİL GÜVENLİK AKADEMİSİ BAŞKANLIĞI - 2027 YILI J.GN.K.LIĞI UZMAN ERBAŞ TEMİNİ",
+      "kurum": "Jandarma Ve Sahil Güvenlik Akademisi Başkanlığı",
+      "birim": "Askeri Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-11-23",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "a65e7f4cd904",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd",
+      "basvuruUrl": null,
+      "baslik": "GELİR İDARESİ BAŞKANLIĞI - SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ)",
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-02",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "a0be20c9a498",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4",
+      "basvuruUrl": null,
+      "baslik": "GELİR İDARESİ BAŞKANLIĞI - SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) GİRİŞ SINAVI",
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-02",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "5f43763385e4",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a72d5bb6-a2c6-4ba9-b937-0057ef8fc0ea",
+      "basvuruUrl": null,
+      "baslik": "GELİR İDARESİ BAŞKANLIĞI - SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ",
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-02",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "fce192c826af",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42",
+      "basvuruUrl": null,
+      "baslik": "GELİR İDARESİ BAŞKANLIĞI - Sözleşmeli Avukat",
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-02",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "2ee7a01ca9d3",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
+      "basvuruUrl": null,
+      "baslik": "GELİR İDARESİ BAŞKANLIĞI - SÖZLEŞMELİ TEKNİKER GİRİŞ SINAVI",
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-02",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "7570516378de",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6119f52b-afb3-478d-aeb0-23fda9009aa5",
+      "basvuruUrl": null,
+      "baslik": "MERSİN ÜNİVERSİTESİ REKTÖRLÜĞÜ - 1 ADET SÖZLEŞMELİ BİLİŞİM PERSONEL ALIM İLANI",
+      "kurum": "Mersin Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-26",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "aa5ac6643b20",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=667b7787-181b-4063-af99-0f8f07ba1293",
+      "basvuruUrl": null,
+      "baslik": "İÇİŞLERİ BAKANLIĞI - 2026 YILI MERKEZ VE TAŞRA TEŞKİLATINDA ÇALIŞTIRILMAK ÜZERE 4/B SÖZLEŞMELİ PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV DUYURUSU",
+      "kurum": "İçişleri Bakanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-23",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "ae22538aac82",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI - DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ- SÖZLEŞMELİ PERSONEL ALIMI İLANI",
+      "kurum": "Tarım Ve Orman Bakanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-04",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "3ac2446f88b4",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=20b04c08-a1a3-4c86-93e3-f6876db3a74f",
+      "basvuruUrl": null,
+      "baslik": "SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SELÇUK ÜNİVERSİTESİ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+      "kurum": "Selçuk Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-27",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "d1010b4e2559",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=501d5938-7861-4c13-85d7-08c4109e5ed3",
+      "basvuruUrl": null,
+      "baslik": "YÜKSEKÖĞRETİM KALİTE KURULU BAŞKANLIĞI - 5 Adet Yükseköğretim Kalite Kurulu Uzman Yardımcısı Alımı",
+      "kurum": "Yükseköğretim Kalite Kurulu Başkanlığı",
+      "birim": "A Grubu Memur (Kariyer Meslek)",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-01",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "9db3d993ada5",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6e7cd2e5-b3d8-4c95-916b-6e1ff234b0b0",
+      "basvuruUrl": null,
+      "baslik": "ZAFER KALKINMA AJANSI - UZMAN PERSONEL ALIMI (Kasım 2026)",
+      "kurum": "Zafer Kalkınma Ajansı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-25",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "da77a6d5b87a",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d",
+      "basvuruUrl": null,
+      "baslik": "TÜRK-ALMAN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 30.11.2026",
+      "kurum": "Türk-Alman Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-30",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "087984c302f4",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8dbcb0dd-73ab-4367-9f0c-52780d781b6d",
+      "basvuruUrl": null,
+      "baslik": "TÜRKİYE BİLİMLER AKADEMİSİ BAŞKANLIĞI (TÜBA) - 2026 YILI TÜBA UZMANI ALIM İLANI",
+      "kurum": "Türkiye Bilimler Akademisi Başkanlığı (Tüba)",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-04",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "1a6e56e0e2f9",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=add4bb83-a310-4b00-9f8b-6771300863f5",
+      "basvuruUrl": null,
+      "baslik": "AVRUPA BİRLİĞİ BAŞKANLIĞI - SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) İLANI",
+      "kurum": "Avrupa Birliği Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-27",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "cef541bf6193",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6",
+      "basvuruUrl": null,
+      "baslik": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
+      "kurum": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-30",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "b31e1c4a6f92",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2",
+      "basvuruUrl": null,
+      "baslik": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM - 14 ADET",
+      "kurum": "Karayolları Genel Müdürlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-03",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "946d829f7c95",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f",
+      "basvuruUrl": null,
+      "baslik": "HAKİMLER VE SAVCILAR KURULU BAŞKANLIĞI - 8 PERSONEL ALIMI",
+      "kurum": "Hakimler Ve Savcılar Kurulu Başkanlığı",
+      "birim": "B Grubu Memur",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-14",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "29ad78965af4",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6a34cb10-0ac0-41e0-a094-3ec83e29a644",
+      "basvuruUrl": null,
+      "baslik": "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI DUYURUSU 2026",
+      "kurum": "Sosyal Güvenlik Kurumu Başkanlığı",
+      "birim": "A Grubu Memur (Kariyer Meslek)",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-07",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "a5a288e03b55",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a",
+      "basvuruUrl": null,
+      "baslik": "EMNİYET GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PİLOT (UÇAK) ALIM İLANI",
+      "kurum": "Emniyet Genel Müdürlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-14",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "e11b184d9239",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a3e4111c-40ee-4316-a6a6-21435e3ac024",
+      "basvuruUrl": null,
+      "baslik": "DİCLE KALKINMA AJANSI - 4 UZMAN PERSONEL ALIM İLANI",
+      "kurum": "Dicle Kalkınma Ajansı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-04",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "840c22994b84",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=f175acc7-8a3a-4916-8ecf-d26c5189ebe1",
+      "basvuruUrl": null,
+      "baslik": "SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ SÖZLEŞMELİ (4/B) PERSONEL ALIM İLANI",
+      "kurum": "Selçuk Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-04",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "6a95c1c4eba5",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=41353f9d-7dda-4b65-b2ba-de6bf8e72f54",
+      "basvuruUrl": null,
+      "baslik": "SAVUNMA SANAYİİ BAŞKANLIĞI - PROJE BAZLI SÖZLEŞMELİ PERSONEL ALIMI GİRİŞ SINAVI 2026",
+      "kurum": "Savunma Sanayii Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-20",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "20166cedd3b4",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5fb0c697-781e-4ea8-befb-3f041d6b9385",
+      "basvuruUrl": null,
+      "baslik": "REKABET KURUMU BAŞKANLIĞI - REKABET UZMAN YARDIMCILIĞI GİRİŞ SINAVI",
+      "kurum": "Rekabet Kurumu Başkanlığı",
+      "birim": "A Grubu Memur (Kariyer Meslek)",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-07",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "088ab0161607",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4",
+      "basvuruUrl": null,
+      "baslik": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (5 ARALIK 2026)",
+      "kurum": "İstanbul Üniversitesi-Cerrahpaşa Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-05",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "f5840fb54eeb",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c",
+      "basvuruUrl": null,
+      "baslik": "YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI - ALAN UZMANI ALIM İLANI 2026",
+      "kurum": "Yurtdışı Türkler Ve Akraba Topluluklar Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-02",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "035f93d96184",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=0e649e12-a1b8-4d2f-a855-540f983ac98e",
+      "basvuruUrl": null,
+      "baslik": "TÜRKİYE SU ENSTİTÜSÜ BAŞKANLIĞI - SÖZLEŞMELİ PERSONEL ALIM İLANI - BİLGİSAYAR MÜHENDİSİ (İSTANBUL)",
+      "kurum": "Türkiye Su Enstitüsü Başkanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-11-26",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "57fd07dd648f",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6e7b7a06-3751-4f66-9b99-23fc9c452aa6",
+      "basvuruUrl": null,
+      "baslik": "SAĞLIK BAKANLIĞI - TEFTİŞ KURULU BAŞKANLIĞI MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI İLANI",
+      "kurum": "Sağlık Bakanlığı",
+      "birim": "A Grubu Memur (Kariyer Meslek)",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-21",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
+    },
+    {
+      "id": "073dc8e7acad",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=9d784f37-317c-4daf-82c0-bbc483288d9f",
+      "basvuruUrl": null,
+      "baslik": "SERMAYE PİYASASI KURULU BAŞKANLIĞI - YETİŞTİRİLMEK AMACIYLA 2027 YILINDA YURT DIŞINA GÖNDERİLECEK SPK PERSONELİ DUYURUSU",
+      "kurum": "Sermaye Piyasası Kurulu Başkanlığı",
+      "birim": "Yurt Dışı Eğitim İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-01",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-05T09:59:04.038Z",
+      "sonKontrol": "2026-12-05T09:59:04.038Z"
     }
   ]
 }
