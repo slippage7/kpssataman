@@ -176,3 +176,63 @@ a.go:hover{filter:brightness(1.08)}
   .source-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Hareket ve vurgu ===== */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 10% 0%,#17409a 0%,var(--navy-2) 55%,#081a3d 100%)}
+.hero-inner{position:relative;z-index:1}
+.hero-fx{position:absolute;inset:0;z-index:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.o1{width:420px;height:420px;left:-80px;top:-120px;background:#2f6bff;animation:float1 16s ease-in-out infinite}
+.o2{width:380px;height:380px;right:-60px;top:20%;background:#12c2a5;opacity:.35;animation:float2 19s ease-in-out infinite}
+.o3{width:320px;height:320px;left:38%;bottom:-160px;background:#8b5cf6;opacity:.35;animation:float3 22s ease-in-out infinite}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent)}
+@keyframes float1{50%{transform:translate(90px,70px) scale(1.12)}}
+@keyframes float2{50%{transform:translate(-80px,60px) scale(.92)}}
+@keyframes float3{50%{transform:translate(-70px,-50px) scale(1.15)}}
+
+.hero h1 .grad{background:linear-gradient(100deg,#8fd0ff,#7ff0c8,#b9a4ff,#8fd0ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:250% 0}}
+.hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Işıltılı sorgu kartı */
+.finder{position:relative;animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.finder::before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:16px;pointer-events:none;background:conic-gradient(from var(--ang,0deg),#2f6bff,#12c2a5,#8b5cf6,#2f6bff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+.types button{transition:background .2s,color .2s,transform .15s}
+.types button:active{transform:scale(.97)}
+.types button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 rgba(255,255,255,.35)}
+#score{transition:border-color .2s,box-shadow .25s}
+#score:focus{box-shadow:0 0 0 4px var(--accent-soft)}
+
+/* Logo, menü, düğmeler */
+.brand-mark{position:relative;overflow:hidden;transition:transform .3s}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+.brand-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(120,160,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4.5s 1s infinite}
+@keyframes sweep{to{transform:translateX(120%)}}
+#tabs button{transition:background .2s,color .2s,transform .15s}
+#tabs button:hover{transform:translateY(-1px)}
+a.go{position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s}
+a.go:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(29,95,209,.35);filter:none}
+a.go::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+a.go:hover::before{transform:translateX(120%)}
+
+/* Sayaçlar ve kartlar */
+.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{animation:rise .6s calc(var(--i,0)*.07s + .2s) both;transition:background .2s}
+.stat:hover{background:var(--surface-2)}
+.stat-value{background:linear-gradient(120deg,var(--navy),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .stat-value{background:linear-gradient(120deg,#fff,#8fb8ff);-webkit-background-clip:text;background-clip:text}
+.card{animation:rise .55s calc(var(--i,0)*.06s) cubic-bezier(.2,.7,.2,1) both;transition:transform .2s,box-shadow .25s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,28,51,.14)}
+.tab:not([hidden]){animation:fade .35s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.empty{position:relative;overflow:hidden}
+.empty::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--accent) 7%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 5s 1s infinite}
+
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.o1,.o2,.o3{filter:blur(48px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

@@ -68,6 +68,7 @@
   function kart(i, sonuc, secenek) {
     secenek = secenek || {};
     const c = el('article', 'card');
+    c.style.setProperty('--i', Math.min(secenek.sira || 0, 12));
     if (sonuc) c.classList.add('card-' + DURUM[sonuc.durum].sinif);
     c.appendChild(el('h3', null, i.baslik || 'İlan'));
 
@@ -143,28 +144,50 @@
     }
     container.appendChild(empty);
   }
-  const VERI_YOK = () => 'Sistemde şu anda doğrulanmış ve aktif bir ilan kaydı yok. Bu, kurumların ilan yayımlamadığı anlamına gelmez.' + kaynakOzeti() + ' Güncel duyurular için resmi kaynakları inceleyin.';
+  const VERI_YOK = () => {
+    const n = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i)).length;
+    return 'Memur ve sözleşmeli kadrolar için doğrulanmış aktif ilan şu anda yok. Bu, kurumların ilan yayımlamadığı anlamına gelmez.' + (n ? ' İŞKUR sekmesinde ' + n + ' açık kamu işçi ilanı var.' : '') + kaynakOzeti() + ' Güncel duyurular için resmi kaynakları inceleyin.';
+  };
 
   /* ---------- Listeler ---------- */
   function aktifIlanlar() { return state.ilanlar.filter((i) => !kaynakDisi(i) && aktifMi(i)); }
 
+  const sayiAnimasyonu = {};
+  function sayiYaz(node, hedef, anahtar) {
+    const onceki = sayiAnimasyonu[anahtar] || 0;
+    sayiAnimasyonu[anahtar] = hedef;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || onceki === hedef) { node.textContent = String(hedef); return; }
+    const t0 = performance.now(), sure = 900;
+    (function adim(t) {
+      const k = Math.min(1, (t - t0) / sure), e = 1 - Math.pow(1 - k, 3);
+      node.textContent = String(Math.round(onceki + (hedef - onceki) * e));
+      if (k < 1) requestAnimationFrame(adim);
+    })(t0);
+  }
+
   function renderIstatistik() {
     const kutu = $('stats'); kutu.textContent = '';
     const aktif = aktifIlanlar();
+    const iskur = state.ilanlar.filter((i) => i.kaynak === 'iskur' && aktifMi(i));
     const bugun = M.today();
-    const yeni = aktif.filter((i) => gunTR(i.ilkGorulme) === bugun).length;
-    const yaklasan = aktif.filter((i) => { const d = kalan(i); return d !== null && d >= 0 && d <= 7; }).length;
+    const hepsi = aktif.concat(iskur);
+    const yeni = hepsi.filter((i) => gunTR(i.ilkGorulme) === bugun).length;
+    const yaklasan = hepsi.filter((i) => { const d = kalan(i); return d !== null && d >= 0 && d <= 7; }).length;
     const calisan = state.kaynaklar.filter((k) => k.durum === 'ok').length;
+    const toplamKaynak = state.kaynaklar.length || SOURCES.length;
     const ogeler = [
-      ['Aktif ilan', String(aktif.length), 'Son başvuru tarihi doğrulanmış'],
-      ['Bugün eklenen', String(yeni), 'İlk kez görülen ilan'],
-      ['Süresi yaklaşan', String(yaklasan), '7 gün içinde bitiyor'],
-      ['Çalışan kaynak', calisan + '/' + (state.kaynaklar.length || SOURCES.length), 'Son kontrolde okunabilen'],
+      ['Aktif ilan', aktif.length, 'Memur ve sözleşmeli kadrolar'],
+      ['İŞKUR ilanı', iskur.length, 'Kamu işçi alımları'],
+      ['Bugün eklenen', yeni, 'İlk kez görülen ilan'],
+      ['Süresi yaklaşan', yaklasan, '7 gün içinde bitiyor'],
+      ['Okunan kaynak', calisan, toplamKaynak + ' kaynaktan'],
     ];
-    ogeler.forEach((o) => {
-      const s = el('div', 'stat');
+    ogeler.forEach((o, n) => {
+      const s = el('div', 'stat'); s.style.setProperty('--i', n);
       s.appendChild(el('span', 'stat-label', o[0]));
-      s.appendChild(el('strong', 'stat-value', state.yuklendi ? o[1] : '–'));
+      const v = el('strong', 'stat-value', '–');
+      if (state.yuklendi) sayiYaz(v, o[1], o[0]);
+      s.appendChild(v);
       s.appendChild(el('small', null, o[2]));
       kutu.appendChild(s);
     });
@@ -191,7 +214,7 @@
       h.appendChild(el('h3', null, g[1] + ' (' + grup[g[0]].length + ')'));
       h.appendChild(el('p', null, g[2]));
       box.appendChild(h);
-      grup[g[0]].forEach((r) => box.appendChild(kart(r.ilan, r.sonuc)));
+      grup[g[0]].forEach((r, n) => box.appendChild(kart(r.ilan, r.sonuc, { sira: n })));
     });
     if (!grup.uygun.length && !grup.kontrol.length) {
       box.appendChild(el('div', 'empty', 'Bu profille eşleşen veya kontrol edilebilecek ilan bulunamadı. “Koşulları karşılamayanları da göster” seçeneğiyle nedenlerine bakabilirsiniz.'));
@@ -222,7 +245,7 @@
     }).sort(sonBasvuruSirasi);
     if (!rows.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Filtreleri gevşetmeyi deneyin.')); renderTarihsizNotu(box); return; }
     box.appendChild(el('p', 'hint', rows.length + ' aktif ilan listeleniyor. Son başvuru tarihi yakın olanlar önce gelir.'));
-    rows.forEach((i) => box.appendChild(kart(i, null)));
+    rows.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
     renderTarihsizNotu(box);
   }
 
@@ -236,7 +259,7 @@
     const rows = state.ilanlar.filter(tahmin).sort((a, b) => (b.yayinTarihi || b.ilkGorulme || '') < (a.yayinTarihi || a.ilkGorulme || '') ? -1 : 1);
     if (!rows.length) { bos(box, bosMetin + kaynakOzeti()); return; }
     box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmi duyurusundan doğrulayın.'));
-    rows.forEach((i) => box.appendChild(kart(i, null, secenek)));
+    rows.forEach((i, n) => box.appendChild(kart(i, null, Object.assign({ sira: n }, secenek))));
   }
   const renderMerkezi = () => renderListe('list-merkezi', (i) => i.kaynak === 'osym' || i.kategori === 'merkezi',
     'Son 90 gün içinde yayımlanmış bir ÖSYM merkezi yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmi duyurularını inceleyin.', { tarihsizGizle: true });
