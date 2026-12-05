@@ -29,3 +29,11 @@ Bazı kaynaklar yurt dışı IP'lerinden erişime kapalıdır. GitHub Actions yu
 npm test        # testler
 npm run cek     # ilanları çek (Node 20+)
 ```
+
+## Canlı okuma (Vercel)
+
+`api/ilanlar.mjs`, kaynakları Avrupa'daki (fra1) Vercel sunucusundan okur ve sonucu CDN'de 30 dakika önbellekte tutar. Site önce bu servisi, olmazsa GitHub'daki `public/data/ilanlar.json` dosyasını kullanır.
+
+- Kariyer Kapısı resmi RSS yayını (`/RSS`) okunur. Yayında son başvuru tarihi yoktur, bu yüzden kartlarda "Resmi ilandan doğrulayın" yazar.
+- İŞKUR kamu işyeri ilanları sayfalar gezilerek okunur.
+- SBB Kamu İlanları bölge kısıtı nedeniyle okunamaz. Resmî Gazete ilanları serbest metin olduğu için otomatik okunmaz.
