@@ -1,6 +1,6 @@
 {
-  "guncelleme": "2026-12-06T15:45:24.254Z",
-  "sonBasarili": "2026-12-06T15:45:24.254Z",
+  "guncelleme": "2026-12-06T15:46:29.106Z",
+  "sonBasarili": "2026-12-06T15:46:29.106Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
@@ -9,43 +9,46 @@
       "durum": "ok",
       "mesaj": "115 ilan okundu. Canlı erişim yok, 2026-12-06 tarihinde kaydedilen sayfadan okundu.",
       "tur": "kayitli-sayfa",
-      "sonDeneme": "2026-12-06T15:45:24.254Z",
+      "sonDeneme": "2026-12-06T15:46:29.106Z",
       "sonBasarili": "2026-12-06T18:31:48+03:00",
       "ilanSayisi": 115,
-      "hataTuru": "kisit"
+      "hataTuru": "hata"
     },
     {
       "id": "kariyerkapisi",
       "ad": "Kariyer Kapısı İşe Alım",
       "url": "https://kariyerkapisi.gov.tr/isealim",
-      "durum": "ok",
-      "mesaj": "33 ilan okundu.",
+      "durum": "error",
+      "mesaj": "Bağlantı kurulamadı (ENOTFOUND).",
       "tur": "canli",
-      "sonDeneme": "2026-12-06T15:45:24.254Z",
+      "sonDeneme": "2026-12-06T15:46:29.106Z",
       "sonBasarili": "2026-12-06T15:45:24.254Z",
-      "ilanSayisi": 33
+      "ilanSayisi": 0,
+      "hataTuru": "hata"
     },
     {
       "id": "iskur",
       "ad": "İŞKUR Açık İş İlanları",
       "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "durum": "ok",
-      "mesaj": "22 ilan okundu.",
+      "durum": "error",
+      "mesaj": "Bağlantı kurulamadı (ENOTFOUND).",
       "tur": "canli",
-      "sonDeneme": "2026-12-06T15:45:24.254Z",
+      "sonDeneme": "2026-12-06T15:46:29.106Z",
       "sonBasarili": "2026-12-06T15:45:24.254Z",
-      "ilanSayisi": 22
+      "ilanSayisi": 0,
+      "hataTuru": "hata"
     },
     {
       "id": "osym",
       "ad": "ÖSYM",
       "url": "https://www.osym.gov.tr/SinavGrubu/Menu/338",
-      "durum": "ok",
-      "mesaj": "Arşiv tarandı. Son 90 günde yeni KPSS yerleştirme duyurusu yok.",
+      "durum": "error",
+      "mesaj": "Bağlantı kurulamadı (ENOTFOUND).",
       "tur": "canli",
-      "sonDeneme": "2026-12-06T15:45:24.254Z",
+      "sonDeneme": "2026-12-06T15:46:29.106Z",
       "sonBasarili": "2026-12-06T15:45:24.254Z",
-      "ilanSayisi": 0
+      "ilanSayisi": 0,
+      "hataTuru": "hata"
     },
     {
       "id": "resmigazete",
@@ -54,7 +57,7 @@
       "durum": "error",
       "mesaj": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
       "tur": "canli",
-      "sonDeneme": "2026-12-06T15:45:24.254Z",
+      "sonDeneme": "2026-12-06T15:46:29.106Z",
       "sonBasarili": "2026-12-04T21:57:30.128Z",
       "ilanSayisi": 0,
       "hataTuru": "desteklenmiyor"
@@ -74,7 +77,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=yIMO3714aPryR5Hj7wDgNCDf3yuvedp2JrrfPI8IpmeqH%2b%2buSoLx8VPAGXVyrOThJL1ChBY2T2rVbUGbkNjit7R3wyrzaRgUUVAjJugLr%2b8pz3Cp0yVvevEsFOIRWlXk",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ADLİ TIP KURUMU BAŞKANLIĞI – 181 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "ADLİ TIP KURUMU BAŞKANLIĞI",
@@ -94,7 +97,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-06",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "dd47f05832f2",
@@ -102,7 +105,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=8Vz%2fvg%2b7XqOi3mSfeHMwLYi8nQH9RNrn5PRBqHamaxAJWWoGReYVVvW%2bF0Non1TMoybDaXDkgWsOU4XdJrMpilnvUsh8G5z2iefHnsp7dZuQKL5UoZ%2bp0zmNTl%2fJl8OP",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "DOĞU KARADENİZ KALKINMA AJANSI – 1 UZMAN ALACAK",
       "kurum": "DOĞU KARADENİZ KALKINMA AJANSI",
@@ -122,7 +125,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-06",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "a44e6a5f4b85",
@@ -550,7 +553,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=7fSr%2fgYjowJwxb6sSyeAT6p523z1aVR4QOk5cHVyhODQtF6vMn%2fk0xUGmXdrNNVIe%2f%2btvWTVf7FlK3FR9IfWOdMkvNAB4fwa5Nq9XA2SZCuwb25avpd4qqzSE9MATP9i",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – 11 SüREKLİ İŞÇİ ALACAK",
       "kurum": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
@@ -570,7 +573,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "4fd11f439ba7",
@@ -578,7 +581,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=3MwjG%2bHCA%2fjNkDoOJAI89stPMWZknxLMlu8elZWknT43BBn2E9wUmcy%2b0ta7jmqOWOTcc%2ff90GmG3GOZSKINrClPAy9hw3XfY1IZVYKyFWngD%2f6GHgxkl84QItlhb5Tf",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – 2 ENGELLİ İŞÇİ ALACAK",
       "kurum": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
@@ -598,7 +601,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "cb7743287d0a",
@@ -606,7 +609,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=%2biiDf69a7itP3B3Vh7azW0QC8kkT0dlmscO21i9xK%2b%2f7DzPNa9%2bMj1V%2bPFzbKmKviaWKPLeBZl1yYvdHJkZv8%2fbsJMrCEUJL64OiK1LzsF5EIoQuGhpUcPCp4nHNBuaN",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ – 2 ESKİ HüKüMLÜ İŞÇİ ALACAK",
       "kurum": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
@@ -626,7 +629,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e0c89e14f7a3",
@@ -634,7 +637,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=rlk1SHr4mKzevFSWJe8Sqa2haQJXRTBDB4Q7D%2bOxTG%2brWeiKXKgPwyLW4eiP9m4xLKEraBIYxHScs1FkjypRdB2GA1Nx3Qt2P5rBVdc3dflksYkdXDIoxVAVrnnfml60",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ – 1ADET DOKTOR ÖĞRETİM ÜYESİ İPTAL İLANI",
       "kurum": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
@@ -654,7 +657,7 @@
       "baslangicTarihi": "2026-11-28",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "d5d23e35b06d",
@@ -662,7 +665,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=99yE2acU368bVuhAVFRpzxoY5Z%2foZSsAhhn8jJ2joWqZfrqzzpbGHTtUxE1Lj9t24oF2zaRJRFg80N2PvaUWLqtFWKW%2fDCg5NGOJwv%2bcWavcLfTZycNX4MgvhvOnPEOA",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BOZKÖY BELEDİYE BAŞKANLIĞI – İPTAL İLANI",
       "kurum": "BOZKÖY BELEDİYE BAŞKANLIĞI",
@@ -682,7 +685,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "451459c9aa26",
@@ -690,7 +693,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=6jWnv%2bTD8OMOAIlR8MuTQPN5pfMtRDXGYRI04wB3DsI5t%2feN4JMYJs4Z4pB22IBlT5zxJFx9aouoliXtmmhZceRcbRVxp82SJ2NQipH%2fcuMTkiggi%2f68N2OKcKWax09E",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "SAKARYA ÜNİVERSİTESİ – İPTAL İLANI",
       "kurum": "SAKARYA ÜNİVERSİTESİ",
@@ -710,7 +713,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "0be82a707f64",
@@ -718,7 +721,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=oKvi3sZnj1dWzPYh%2bGFTAda7nvpOfOS%2fGVonJ8qBsig5KljYpD3HtblV6TkHk2%2bDKlwWJ4LlbyIJxxi7Am3p3BU%2b8MaVAWl0wRj%2b%2fe21b1o5JkWKPLvkQ397MGZhSV7h",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "DÜZCE ÜNİVERSİTESİ – Düzeltme İlanı Öğretim Üyesi",
       "kurum": "DÜZCE ÜNİVERSİTESİ",
@@ -738,7 +741,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e7277387cf3a",
@@ -746,7 +749,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=nFgocRlOSLlfPxRqBsjsXcOo82IUiBcVVdoVseRWPDUmp%2bmAdGkiuKh3myjM5NrAsqrFrqIUSlDSqt8YafrA7LBa3R5289ljbz%2bJblDLR0FAxpndhNCO6tPpe2mOeXny",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "DÜZCE ÜNİVERSİTESİ – Düzeltme İlanı Öğretim Görevlisi",
       "kurum": "DÜZCE ÜNİVERSİTESİ",
@@ -766,7 +769,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "763d71bf7501",
@@ -774,7 +777,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Gn4GnA2jXZ7ehWyTXUtqRpeUjNDOBWg2LB5TfX%2bn%2f%2fwZwOPm5Kn9eq3ccdfO%2foi2Dm1EcFo69prphlDuBjRVs63J9fctjozpzij3c4bC5K31yQnM11xTz88TXTOWCAth",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "JANDARMA GENEL KOMUTANLIĞI – 9000 UZMAN ERBAŞ TEMİN EDİLECEKTİR.",
       "kurum": "JANDARMA GENEL KOMUTANLIĞI",
@@ -794,7 +797,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "54094642ebdb",
@@ -802,7 +805,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=NijM1pij5WZRom2QUk1vtwSwvsd1aIaQsoVq7b86FBlqISidyxsdVWJpfo2vPF%2f2Zb9BaSbcr08OeMZFx5wwEmRIzlb%2fu3IvLRIiaAzs14hp0MFYrepU74z9%2bQhSw8Xt",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "TÜRK AKREDİTASYON KURUMU – 3 SÖZLEŞMELİ KORUMA VE GÜVENLİK PERSONELİ ALACAK",
       "kurum": "TÜRK AKREDİTASYON KURUMU",
@@ -822,7 +825,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "8c27f5a2847e",
@@ -830,7 +833,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=VshKz0ER%2bHb4NhHQ8ntsl%2bYZ3LQqep4%2bftvBVpdLbq6pYwYQ1QjmYIiS7ltFgiLXP9ew1I6P%2b3MenukKhmN6GW1FvgiA0WWsxtbM%2f9HmrjJ9lccCOpcgD4NHHrNSmR%2ff",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ – 21 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ",
@@ -850,7 +853,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "fa3ded8e9e43",
@@ -858,7 +861,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=EzIw2tXOWiHJi%2fNUlELUkFHnXvdcAiyfx9DuZAhRRhhCvkdfFIoiVMB%2f5Dg2zsBij%2fGnxvokxeXvDnQQKd0oeybWptm2ksAGy6tu0hCnL7Z%2fDqFdHQ57sl0iCd8uHxD1",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "DÜZCE ÜNİVERSİTESİ – 4 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "DÜZCE ÜNİVERSİTESİ",
@@ -878,7 +881,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "106eaa19f1d8",
@@ -886,7 +889,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=m6zF3oS3YFEGzbr3H2G9PwocXaLKPSwFRGXOJg%2bnI2Ci6VzRZooJOCx47jmHfC7y%2bWZh1U%2fD9NPA0zg0AI8YblFXVZVhcoXS2fU0CGJLl0aQWlLWUq3aLh5ZSFyzprrw",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "DÜZCE ÜNİVERSİTESİ – 5 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "DÜZCE ÜNİVERSİTESİ",
@@ -906,7 +909,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e92261cdc603",
@@ -914,7 +917,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=rt1ZlgHiuYPhp0v%2fSoufj0bvwZK6%2boUFFsIH9f%2fvyq0jTOjbLgbmREb4L%2bY5Q0fx497cX2PAWRbpp3YxMeYCXVFhFqJ8hqz6PelLjgQ6PinCH6fwNGc33Zj8WDRJ6ySH",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ – 1 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
       "kurum": "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ",
@@ -934,7 +937,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "dd661342c04e",
@@ -942,7 +945,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=thKQSV539FTRhb%2bBJrdl8NhTuk7OLxo8ZKcJ%2fFXE5Ew1b2lBpFMovnJVpYwQpKoAKb4FIeTR%2fpAbw5zQmTjXbFATfTdiBSXdMGJA4biH0KAklx%2bGPqLb9vFb0jjh1gIw",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "TARSUS ÜNİVERSİTESİ – 3 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "TARSUS ÜNİVERSİTESİ",
@@ -962,7 +965,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "3bebe15c4dee",
@@ -970,7 +973,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=h3i1OEizNNC5DFGBT0nb4sZP1E6nEGbf3dr5%2ff0Ua2w8s1Vu%2bIa4xZDaLQMSRvoFXUJEXVJyoYTl5PvM3iAeZaskYZye3aOM3OqIm03Ksyi2IqzfTR7VO7KWA7G7UIz%2b",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İSTANBUL MEDENİYET ÜNİVERSİTESİ – 27 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "İSTANBUL MEDENİYET ÜNİVERSİTESİ",
@@ -990,7 +993,7 @@
       "baslangicTarihi": "2026-11-21",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "83e4499141b9",
@@ -998,7 +1001,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=a08dfvB2Wou2chZi7CdfyRU1LZYbd698WbXA1APRN%2fdoaGLCWAXP6kcsIRqDo3q7A5xbX5ejwbIeEMcBrms7rpctULdC6fp%2fE0Jgx7hB%2fWMDwOx9DTH0Pu8HV41oHkcx",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İÇİŞLERİ BAKANLIĞI – 60 KAYMAKAM ADAYI ALACAK",
       "kurum": "İÇİŞLERİ BAKANLIĞI",
@@ -1018,7 +1021,7 @@
       "baslangicTarihi": "2026-12-01",
       "sonBasvuru": "2026-12-07",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "414398ac7c0a",
@@ -1222,7 +1225,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=iRdPo5RQt7mb4tYJrqZCu%2bwL34bjk3o6oGECjvCBHUpbtjkq3iHKGEkNdMzrCryhbfzWQO62VFZ0zrooCnhEPvxMQEX8SCQ7kWL0csB9TxSDrvI8a57LvAHYQLPLJ73G",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MARMARA ÜNİVERSİTESİ – 4 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "MARMARA ÜNİVERSİTESİ",
@@ -1242,7 +1245,7 @@
       "baslangicTarihi": "2026-11-24",
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "44e478493323",
@@ -1250,7 +1253,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=2yUW%2bh5n5nRDp57631TEY%2fp7KZbTbW8XGOALZ30Vc1dtSd75zosGLqUJZiG9THCzcUfv20slFXSmiCXOJhRvEt693O3T4%2bxra1AX6WJRZM21BI%2bNxJs5IC5f6PxtOPo1",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MARMARA ÜNİVERSİTESİ – 7 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "MARMARA ÜNİVERSİTESİ",
@@ -1270,7 +1273,7 @@
       "baslangicTarihi": "2026-11-24",
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "fc07cb78db2c",
@@ -1278,7 +1281,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=QRPk%2f2D8kR4A%2b2vyse436Q41l9jgwHN1Ki1XOLfLWDwlPszHGseNiSsFiJF7Zs%2fA0V81ABFg2ZvFeD1bTLA905KIAD6dsx%2bxoBwJNHSVPuXI9bLe2KcnWlYWZGJVaeg%2f",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ – 23 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ",
@@ -1298,7 +1301,7 @@
       "baslangicTarihi": "2026-11-24",
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "87c74e2dd258",
@@ -1306,7 +1309,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=dUULr91PSypnNdFLq5vLfor4puK79AUFKU3M1LCuMx6tWQTsIfip8M13mXGXK8dzm2zfJoH%2bHU%2fxKcCyJ9RK5vcJbmAgIs7EooNKCmowXdZdOrWsV%2bA0SJOBC5eYEQHm",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ – ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ 2 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ",
@@ -1326,7 +1329,7 @@
       "baslangicTarihi": "2026-11-24",
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "ffc9e79cce89",
@@ -1334,7 +1337,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=fDn2g%2bBxQA7slWIGVRPxaB0OFEJA9OEs6p2V2YPcIX6MYRRk%2fHiypDGSjpUzbIT%2fdsprVcOzn0zcYNejp6r937SFLsycY2eIu9hevvcvo6O4yf8PFJe1sO9n59YfRowa",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ – 3 ADET ÖĞRETİM ÜYESİ ALIMI",
       "kurum": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ",
@@ -1354,7 +1357,7 @@
       "baslangicTarihi": "2026-09-25",
       "sonBasvuru": "2026-12-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "9cfc03dcc11a",
@@ -1362,7 +1365,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=hQfs%2bofDszFOenxP15eaHtLIjWekT4mqAH7veE11t5zN3mVzFglwf9ZjQR6I12D3wIY6hVhbtQ2rVraZQqYzDE%2bAklwFNBg1i9jHJxKOACa383CtdHXRg2ymK54AIJwq",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GELİR İDARESİ BAŞKANLIĞI – 22 SÖZLEŞMELİ AVUKAT ALACAK",
       "kurum": "GELİR İDARESİ BAŞKANLIĞI",
@@ -1382,7 +1385,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-09",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "58e72edabf0e",
@@ -1390,7 +1393,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=CrKmPgJQl4pH3snXgV3nPN%2bOBv%2fGwuyIhvbnCZdEQHz0Jy6Qz5meWV9U0ofN%2b%2f9UjMxZU0UY%2fbUTUuhMSPhjCQxmf13QjfEZykOCxWk8UUY1p9of3BCc%2b3wUWVQwveo2",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GELİR İDARESİ BAŞKANLIĞI – 45 SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ) ALACAK",
       "kurum": "GELİR İDARESİ BAŞKANLIĞI",
@@ -1410,7 +1413,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-09",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "02243fc9e811",
@@ -1418,7 +1421,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=UcfjyW5YjQM5dpRlcpiykfn6MYp5uC0GcaqtM153yRzuyCb6C0QXcWYWY1MoeL%2b1GcKXhAuw9qOV0iOBhLJCnVgUcpP%2f4T3G0CJBunDScHykY0hsbce%2bs31GGGPpu9iz",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GELİR İDARESİ BAŞKANLIĞI – 27 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK",
       "kurum": "GELİR İDARESİ BAŞKANLIĞI",
@@ -1438,7 +1441,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-09",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "706bca05df94",
@@ -1446,7 +1449,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=q39qWnKehpq8kzxTyJULlUP4ImOJ2Ms3dJkzHEpEAQl29a9XnA3zh5NWE9xEAi%2fhGgtdPsPbuNZtTKC4AuvszPI%2fe%2fh%2bPwJ%2flX0sanNYXnP7HwU7iRzkORHnAx7KCmxK",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GELİR İDARESİ BAŞKANLIĞI – 21 SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ ALACAK",
       "kurum": "GELİR İDARESİ BAŞKANLIĞI",
@@ -1466,7 +1469,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-09",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "8260250ec07d",
@@ -1474,7 +1477,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=5xaUN%2bc3ma16ewuzajvGNxJ4fwQbG8yPoNNYKb5hy1DrZKs5r6igOG8SHWh5%2fQZDjCtIDBWo6cWacEzxUy4RCWy07po03Slgn1FKhz3u6PWHvjSLadKfv796LqVEvjWk",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GELİR İDARESİ BAŞKANLIĞI – 23 SÖZLEŞMELİ TEKNİKER ALACAK",
       "kurum": "GELİR İDARESİ BAŞKANLIĞI",
@@ -1494,7 +1497,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-09",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e3015cca4ef8",
@@ -1502,7 +1505,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=bnjAU4%2fOmsV8W9TqfzW%2fJ%2ftJAQqXqSoBUcnmxaPWAl27u0975Y9aA9oemgBx80z%2f8pWzqTGkd%2b8Bqeq9eBdPAZ0wUw4D473%2fqilsfz%2bYlQ06laO1DZqlNjEo0ZDSv4a%2b",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MANİSA CELAL BAYAR ÜNİVERSİTESİ – 22 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "MANİSA CELAL BAYAR ÜNİVERSİTESİ",
@@ -1522,7 +1525,7 @@
       "baslangicTarihi": "2026-11-25",
       "sonBasvuru": "2026-12-09",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e550d8639718",
@@ -1530,7 +1533,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=k4Hioyg0veH4prYPi%2bi9qAznJU1AVH5MctcU5RRxp6bcPRmdlaMS2B1v2IVuS45ibZys8XeX9tGhDRWFaaPaMlmmP%2f4uH0HZL6vX2T61qT8bNv9SQwQzG1Yyv9mLmr5G",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ELAZIĞ İL ÖZEL İDARESİ – 3 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "ELAZIĞ İL ÖZEL İDARESİ",
@@ -1550,7 +1553,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-09",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "b5b86d66a91e",
@@ -1558,7 +1561,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=v7wE7HKNY2IMDTUMSE6tikBS%2btWkItDWV34tmdcbZut9vN0yI2BiH%2b9MGQacHTvw1DvOCg6A%2fbBks63pUVv2yHK0M1nL3BVaKe1FmqzTEopHmSY1wx2p5bS3YVHdkooY",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MERSİN ÜNİVERSİTESİ – 1 ADET SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
       "kurum": "MERSİN ÜNİVERSİTESİ",
@@ -1578,7 +1581,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-10",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "9f474dfd63da",
@@ -1586,7 +1589,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=oKyCjZhwp9jltmeMihoAMgKSAP0%2fYYpg%2fAvjRneuSCQOAjE2oFK2kkShBl%2bbPZWX%2fsG8xPJjCAaRUSNXeXssJKKCm9PEmIve6i%2fM66qDhuTCCH4wNNc1QiLEujZjuMxD",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ – 55 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ",
@@ -1606,7 +1609,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-10",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "fd73a1d9818a",
@@ -1614,7 +1617,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=eNVmqJSnIZ%2fcof8gnUavjCqB%2f0df1vaAfnFx99XdCmiV58Mzl3c%2beEr0%2fWZq1PD5Q2PVUVDoAL%2feleiXgBT%2f6doXHarJP%2fv7IlKt8lg8vT8fJPuQrw2FO6TD0LvDbn5H",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BOĞAZİÇİ ÜNİVERSİTESİ – 4 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "BOĞAZİÇİ ÜNİVERSİTESİ",
@@ -1634,7 +1637,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-10",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "d83e3e3fb093",
@@ -1642,7 +1645,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=q2BjFRnTbGEQ1efsaUSYsxAYAKyZXuHguS4urRZ4aJOamn5GzWbT9bZtzOsMCGBIWTR3au0uDd7N2TwULQuFvWDEVplPBZ%2bPjtLZJZoLfdcTznujHPZaR%2f6pNc9gCU6B",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ – 3 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
@@ -1662,7 +1665,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-10",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "d8f386045df4",
@@ -1670,7 +1673,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=9vT%2f4AhXZLZSjMwFCxQ5f0ww31QpYvrv0Ad%2bwrfVgdx1kfGRUhywVo3z8vdhqSybTqN22hFGLfdj%2bAwjrgcX7VXwpxk3DwBx2on5IQQlwy7oZSOpRfnz1k9UbXQu%2fESE",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ – 19 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
@@ -1690,7 +1693,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-10",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "856ae94e5460",
@@ -1698,7 +1701,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=RoEbnurxyoiKezX35sz5Oisq9QjojeB9Z05ymVSGaOZXgljSKIJgiOwUi%2bY2970cqE2EAtQ4bmFp30jOb2Rgrr8YOJDl1L6BBRw0V69BuTETmz4WECbZydkqyiHV0hit",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "EYYÜBİYE BELEDİYE BAŞKANLIĞI – 9 MEMUR ALACAK",
       "kurum": "EYYÜBİYE BELEDİYE BAŞKANLIĞI",
@@ -1718,7 +1721,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-10",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "097254439df4",
@@ -1726,7 +1729,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=1GG1NG8jOaj%2bPOsNamPUxom3lGoes9MhUfFFMKtVyg%2bDD4tVogvpY1TK03hztJ6jq7XANL1mtyP2CzvwglJ3LOwslI8Er72ZaDpaS4E%2bJdGjZPmLDpxF%2bE1nJ%2frUyVyW",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI – DÜZELTME İLANI",
       "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
@@ -1746,7 +1749,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "653287f81e0a",
@@ -1754,7 +1757,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=SoWyPd3XZvQv7TNLkzbbTlqXO0%2fYB3dBCtLEgpw6buEagu2JW0ZLEv%2blHLDM1HzKbWVmYiXVAJ3X6RQs4pOauzfGLMOCfMqlIM6Nulo3aLBMnS%2bOYofZWALdLEtv2Ixa",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – 7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
       "kurum": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ",
@@ -1774,7 +1777,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "1ca53f407aaa",
@@ -1782,7 +1785,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=6TTDBMuV8yVV5dWzLArb%2bEjw2D3VPGWs%2bgMYrkeQooz1snS4O77yFwlbtu%2b5es5NdGZ2goLrL99CkIgKPd1JYHZCUb1REkqyNYTS1t4tiktm60O2l1xz4O%2bUkpK1pXbX",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ – 1 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
@@ -1802,7 +1805,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "0564fa6140b3",
@@ -1810,7 +1813,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=3Al0xJNKst3UJYOKid%2bqFoAYXHGOVUT9xVhhcRunK959JRmJT0aOvIPycnBbRjrSbOcyN27pdmKtD%2fi4TgIUIfLKi0gkS7SvFe6%2f2zaubAeRo1sZw6Hj4PSiBoGHje7p",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ – 9 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
@@ -1830,7 +1833,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "b30eae100e22",
@@ -1838,7 +1841,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=axRJFF7%2fTmzTq0Hfp9BBRQJgksVU6UFQ2Pdd1diU1pG%2bxVyobnS7Ta0DzUiJfVRiW%2b3Hx1XuNY88yilvHqeB%2bfpXan9CFC7Te7U%2bKZGjcFtooagN1%2bI%2f%2fkRRNxr9yJAh",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "YOZGAT BOZOK ÜNİVERSİTESİ – 7 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "YOZGAT BOZOK ÜNİVERSİTESİ",
@@ -1858,7 +1861,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "d99c971a56dd",
@@ -1866,7 +1869,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Xal%2f20QSQ4Lb2pZopG6udPd4LWuEGV0DXIs2nwheSDBNBt5%2fXWIFx0cmUpoiT5j%2fFTjXJDvi%2fmUl1eqWL1oJoc7CGmPQpv63iUi%2biJPld4Sbja1LVqzJUaODDZFibA04",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İÇİŞLERİ BAKANLIĞI – 1170 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "İÇİŞLERİ BAKANLIĞI",
@@ -1886,7 +1889,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "ffc5adc25de3",
@@ -1894,7 +1897,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=yVm94OvnXFOk1b5DPH6vDWAvwO8A4rYVYQSwQsJME0DTvKUssF69KHdihlLBpB7hzu1dEb0Bnsmt%2faLGYZQkDhWfKmSzV5Ey3Pbraty2pm3G2pfaPdrcJQ0%2bDK9CtS8C",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ELEŞKİRT BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
       "kurum": "ELEŞKİRT BELEDİYE BAŞKANLIĞI",
@@ -1914,7 +1917,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "6ad792f3eb48",
@@ -1922,7 +1925,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=wCmqvzGFWV8XbJPGQ5GjN92gTfhR04XaHZ01uWggKZ9y1Tjbqu2aHlnAGme82h4LLEyrQhVqn9I%2fP9Hu12qUKNtzZRQgA0X4meWhkfZD6KsnLETthoD0eWWTcKqZiPti",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI – 36 ZABITA MEMURU ALACAK",
       "kurum": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI",
@@ -1942,7 +1945,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "cf79207d9b2b",
@@ -1950,7 +1953,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=dccm5y1vZZrMcm7vsSRalJAvntCI520rHpAgVV0UJgcXH3p2mifeF%2fMqQdT3dlTRGqHF6PQa7qh3bC7qg%2bpLSU18zC%2b0IdEwwixGhrb9lWRwrefmx4oytvUTKmcLldBg",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI – 4 MEMUR ALACAK",
       "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
@@ -1970,7 +1973,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "760be73b1fc1",
@@ -1978,7 +1981,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=a%2f7qiX7q7vmrPUhxo8g%2f2h3rPKH1mXLf8pwAP310yMLENwWItuvTYkpdtMbIZrk8ofOUxze72nHmY0QqM71Ql4mlNpQHywcP6S%2bTOk5%2fa50T6oehodzSzQ70eAqLUahp",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "AKHİSAR BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
       "kurum": "AKHİSAR BELEDİYE BAŞKANLIĞI",
@@ -1998,7 +2001,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "129d282c3d5c",
@@ -2006,7 +2009,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=fMTKgkq%2bZy0cdP5A6%2bzKYkxYa8Dwz7GvNGo5s94twRnfONmPGg1LmxXIv5cZ1UcXc3YN9cAnOGI1p5BkoT9zFu8Mp91olMs0eLuxA7qoOSVPDwFplXHVcGBhhf9a1xUr",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ – 406 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ",
@@ -2026,7 +2029,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "5846309b8b26",
@@ -2034,7 +2037,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=8wN6BJguEWznJVDgXqRF%2f2WaBSscy72w3qTU3HCNAKJ7W95L1zlCIpHIdfS2QY8MuEy7WZRVCuTySlW%2fA3rNOf6VtE9diwj2Q%2fu7YpHvG%2f5E%2fjxCeN%2bBuKXwrCx%2f9uAX",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İSTANBUL TEKNİK ÜNİVERSİTESİ – 45 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "İSTANBUL TEKNİK ÜNİVERSİTESİ",
@@ -2054,7 +2057,7 @@
       "baslangicTarihi": "2026-11-29",
       "sonBasvuru": "2026-12-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "a2f288357b98",
@@ -2062,7 +2065,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=MCMj1UCH0fsRCZUp7UeO15N8%2baz3hf5AqAHMKHvw%2bGkA3SPZYRQywJ9%2bbA52nsBGfO%2fTXC8fkwE7WhL5a8Ir7GRcQqf%2bwlMYe15IzMKB3UEHzda163onNKDZUEEFLB8m",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "TÜRKİYE BİLİMLER AKADEMİSİ (TÜBA) – 5 SüREKLİ İŞÇİ ALACAK",
       "kurum": "TÜRKİYE BİLİMLER AKADEMİSİ (TÜBA)",
@@ -2082,7 +2085,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "1a1801a1c6fe",
@@ -2090,7 +2093,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=zd9VUfRZY5RDg1Nf49j4hT%2fMuh88AY142Vfkp%2bBeSYTNOJ%2bkuc0WHEd5fHUgbQueEswwFg4s3AvlsKGpB9nDAJjeiOwTFQdwfmWv66jAnssFtcCstO547GcN27DCzdYl",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "SAĞLIK BİLİMLERİ ÜNİVERSİTESİ – ÖĞRETİM ÜYESİ ALIMI İLANI",
       "kurum": "SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
@@ -2110,7 +2113,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "9b3722b33375",
@@ -2118,7 +2121,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=kQNpBWSXt6%2b%2bXVhl9I1g63z4ukRdI2Cia9FWKBUIDGIk7Mw8ySSUO8%2fvJZXCMBbvJ8uYofb8OT6vf6v39neJzRJYgGkoinTw%2ffA4jUzLieL5jNmLJJET%2bA6tXtO%2fcmMp",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KONYA TEKNİK ÜNİVERSİTESİ – 1 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "KONYA TEKNİK ÜNİVERSİTESİ",
@@ -2138,7 +2141,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "a3e6e39ff69d",
@@ -2146,7 +2149,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=g8ZG190A1nAU9J3N2nnsexwR2nRxclvinN0%2fxYNKzfLbJELCcaQiRaXr3cjofnqN%2b2kMEnTmEHNPz6F2KVAQyzTrzHOF8WxKyIp47xalAO3ZcUA99Vf2jM%2fFdDCXamGg",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ – 28 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
@@ -2166,7 +2169,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "3a11bdb703cc",
@@ -2174,7 +2177,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Py7MH5TBwSOwzA4V6kpqyk0aWcyEwsmru9hx9EIxkLoQzXyh87huaXh8l2eHji0dOLukAIOJOxXJblUiZMThA68dcZz4yZZMHyEJTem752N5nnfHq0Z9%2fYk4ZB4IOyg4",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İSTİKLAL BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ – 1 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "İSTİKLAL BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
@@ -2194,7 +2197,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "3b3bf3f0cc89",
@@ -2202,7 +2205,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=fpiZ7qfs2T9Lz96tB0pwCaZqGqyXpQeHrOwOiqi2H6pPeU9yyVEBYsh%2bsltLFShFgmBC8tUviYRPZMHrnK1I1lg5FnGf2k7J4MQqdLsX0QHYzTacErD4a1c0l%2bpWakl4",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ANKARA MÜZİK VE GÜZEL SANATLAR ÜNİVERSİTESİ – 5 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "ANKARA MÜZİK VE GÜZEL SANATLAR ÜNİVERSİTESİ",
@@ -2222,7 +2225,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "6ba8e81aa98c",
@@ -2230,7 +2233,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=J99VNciGD94VwHlkDThpRpnRhYJViGMwk5tcV319eS7y27qz%2bD88mDYfYukH%2fS8ah4%2fuC74S0Y0SwdezxpcI7AJ0OK4UFiP704rnxNnWCIvR2qG%2bFmMDn%2fsvQXbRlkMW",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ – 1 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
@@ -2250,7 +2253,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "77511a8fee69",
@@ -2258,7 +2261,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=mdMP9DpbERXkVX320LWZ6SC3yZ8gp8EMXpoJvQtC1XFJzQceChcjcBaaDyb7083tQjhgAh%2fbuY07QIgEzk14SG3R9JXb4lsWAXXT8pAtWyBPX083YJmnBLY3dD7Xj8sS",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ORDU ÜNİVERSİTESİ – 33 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "ORDU ÜNİVERSİTESİ",
@@ -2278,7 +2281,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "dba2aeb9018b",
@@ -2286,7 +2289,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=JzQtJN%2bHlcwb39T1togiweGiEMeudSpQDUPLdq7s9Kk5K4deKnLzO5YWClQdzMTHJakC04LaWMvdgewBksnXzyku6gR8UUAB5JsPJOnbgdY%2b3niHoYAuungjPX7P07nf",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ORDU ÜNİVERSİTESİ – 2 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "ORDU ÜNİVERSİTESİ",
@@ -2306,7 +2309,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e93cbb2166cc",
@@ -2314,7 +2317,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=3Z4s1lgPpUZEKibkn%2f4qut1KGQLLxhBg%2bCDOSwN2WRthg3vjsSAWamcbh0H%2fPva6VurBkVBAZe%2bSqFoSr%2bU7YIqXFcjqs5sGjR%2fCMYxhWwr7qbqcmS1uBnysiXDbjfMj",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ – 25 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ",
@@ -2334,7 +2337,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "753f7df14b17",
@@ -2342,7 +2345,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=TK2hSOg3OuRyIWzIz7JdvUqHTmLrx7MSniQOTwyePbSpH0%2fpPe279ousBfNxNN7r6YGlX4a%2f8OcV0BGAD94yOif016XoBGwvVnw6%2bE9iTY4nMaFAMlK%2fYLRJHxnwXVyF",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BARTIN ÜNİVERSİTESİ – 4 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "BARTIN ÜNİVERSİTESİ",
@@ -2362,7 +2365,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "c6c0b6fc66a8",
@@ -2370,7 +2373,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=avVxt37c9ZDIl5Gt%2fycw%2f8xnLv1WdyL21URi3%2fxoWOUkqLI4FOK8aHu6zrwDLubQZIYBnmK0KGomT7RpvQTrUgVQ4unAA3AhQDnL4uZKYI%2fdkLmeE0Xzkv4qkxE3MV8h",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ – 2 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ",
@@ -2390,7 +2393,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "600878959956",
@@ -2398,7 +2401,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=J6GfE1qGPJ8ILRr7Oy9cn5dTCbbHMOgZlwCUveie9rFBUUh3HdFFQb4oip8VTOTqfeKJiGFgJOS866oNQQEUNUXpgGUeMp%2bkg14WBrKPfY%2bqucohPDaeuvukSo2N9QKJ",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "AVRUPA BİRLİĞİ BAŞKANLIĞI – 5 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK",
       "kurum": "AVRUPA BİRLİĞİ BAŞKANLIĞI",
@@ -2418,7 +2421,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "939cd22c24be",
@@ -2426,7 +2429,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=A8iQUs52zhIBIFyuuY7bBLilbCuzFMYTp4kN4RadQbRw%2fzgPrRWFz9N2rtfgJ4KS50Cs%2bgzVjFvlMHqCRTRk38zIbKpxxzM03SUDyHrYSkexGYgKDhCWBbf8RS2B019J",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "UŞAK ÜNİVERSİTESİ – 9 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "UŞAK ÜNİVERSİTESİ",
@@ -2446,7 +2449,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "7d26f425ec96",
@@ -2454,7 +2457,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=d29P%2bOWTvaXyIhTFhUACzY1GAo3LYpoqxSOcf4sn8Js3vjjRUYUdiQFcnwqSteBIVhIbM9Lg0AMmX%2bRT1ubBdSIyGMAcb7CWevfqh2sB%2f%2bj13hCgdjLZBelysz7bMw4z",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "UŞAK ÜNİVERSİTESİ – 37 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "UŞAK ÜNİVERSİTESİ",
@@ -2474,7 +2477,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "1b1dbbb8a489",
@@ -2482,7 +2485,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=DPUSjMvJnRzCY9Kd4U%2fYIliFtBIMFhgh%2f6S0H3V8cPnzHygFFvlxxKOMGGUxrTvK0gut8WY%2f%2fZEOd6VzBbjj2sJ4eut1fHBCGV6uOxGT3WQ7v2Kpf8GfLqyedUo0UzlV",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "SELÇUK ÜNİVERSİTESİ – 2 ALACAK",
       "kurum": "SELÇUK ÜNİVERSİTESİ",
@@ -2502,7 +2505,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "5e6c7455b08c",
@@ -2510,7 +2513,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=JgDwmOQoiVErk6mAsIrFqNw52iWtJ5F5oM55Bdw9MAoHd2mZOEcK%2bKQ24RWR6ZZ%2fvdbNGsj4fGS5777heVOFGENoSEzB1iSFwjoYBryyyvFEVVRV2Bwh4ddfOI5Sp%2bGO",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "TÜRK-ALMAN ÜNİVERSİTESİ – 5 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
       "kurum": "TÜRK-ALMAN ÜNİVERSİTESİ",
@@ -2530,7 +2533,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "fc5dcc618e27",
@@ -2538,7 +2541,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=1CfSuMpoOuf5BuTjBp4fnGzqPcAuCaCFU%2bJL0vpLXt0ORJrt2qptWGGpVzO4cNCzoYbCJWb79UUp4obsNTYbFgkJ%2bG8mvxJoxjoewAkybPHwl4OaEOOeme4kLP7Qp%2fej",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "YÜKSEKÖĞRETİM KALİTE KURULU – 5 UZMAN YARDIMCISI ALACAK",
       "kurum": "YÜKSEKÖĞRETİM KALİTE KURULU",
@@ -2558,7 +2561,7 @@
       "baslangicTarihi": "2026-12-01",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "24e5024fe854",
@@ -2566,7 +2569,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=3OTl%2bdwkL10dk4gewqx6AQxEdhKzs%2boam09LjujV5NeCiu9GtCXDknegCejUVNEXfpZZl6bRN4tkrkS01p8aMB2kIfE%2bCkgBo4XG8VWhltDkKTqNCUj6NQsT3w4VVGBN",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ZAFER KALKINMA AJANSI – 2 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "ZAFER KALKINMA AJANSI",
@@ -2586,7 +2589,7 @@
       "baslangicTarihi": "2026-11-25",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "a5bfcd9f9573",
@@ -2594,7 +2597,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=T6msuKvvlRlbYMh6Dl1lr9bn7DmkhYGHVFOQYY5VLAggSPjQFb%2fYVFTlw02mBkV1TlLwk9qGdLaw2T4E14Cb8Ub14iVl3NoV%2fIdJAp6lFrHHxwtQV9W53j%2bgIt1Pgjct",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ – 7 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ",
@@ -2614,7 +2617,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-15",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "53f7a555fc21",
@@ -2622,7 +2625,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=CVgL91mXwiLomgLrw2FIWzNb09ajy2FwmoKnlXVLYnWmW3kXQsmUrq7WG3R8%2b9x2Tiy%2flj4fzglHuYFwB2CX2RGbXVQJodzJj3IMC7tOE8VuougGVWHZPOmdXnEZ1ubQ",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ÇUKUROVA ÜNİVERSİTESİ – 45 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "ÇUKUROVA ÜNİVERSİTESİ",
@@ -2642,7 +2645,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-16",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "65fdb56a068d",
@@ -2650,7 +2653,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=%2fRKwTsW46MUolDPluKBOpcfQA956Z7SMKa7jNDeg9o2fTF3CG3Y6fzvMw%2fZzoFR5bVW7DzAoM%2bWTzVXkZ0Z5UzODaHFKEoWdoSun6r1lZ3wqXcsXhZoIQObMu4yOx4kN",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "YALOVA ÜNİVERSİTESİ – 10 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "YALOVA ÜNİVERSİTESİ",
@@ -2670,7 +2673,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-16",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "de305cc69620",
@@ -2678,7 +2681,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=mAjHWKcKhR44zRTGVjf0qTGVCefUz7BJG6Y8nfhfBzJimBSTG6xVv2Q4udKqtBa9OLdTAdGrVmIz94y%2fCFN4ZbK4hYakNw5WoTNsk12u1YjJ9FUlHClM2XiEOu%2fr7fJB",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MERSİN ÜNİVERSİTESİ – DÜZELTME İLANI",
       "kurum": "MERSİN ÜNİVERSİTESİ",
@@ -2698,7 +2701,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "50396c40a356",
@@ -2706,7 +2709,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=8HlGGn20d41DdLHCRhhVOFZ9%2bC3Ycn1pFFTGw4HMVg5h%2fyrvm3%2bkCNMovsUO6Vs0jwXFOYWtHr91Kg4u0k%2fusHLKD26S2Pi4R6xuGttALl3Xs%2fX%2bCZA3h4b5uU2oJYWy",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İSTANBUL MEDENİYET ÜNİVERSİTESİ – 6 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "İSTANBUL MEDENİYET ÜNİVERSİTESİ",
@@ -2726,7 +2729,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "83a6fce3a10f",
@@ -2734,7 +2737,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Ku2jwk5YZB6ZQmQihvrUpO8vZKd2qwU0yN1ZBR4rNQCA12iBrlocNaIHDa5EbrAdYxt5cBYNzZnT%2fk3pseNmCNXaAxn86WfAaJvOcho7d2wKmcEdX1ez4RKVT8cyxM4P",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "UŞAK ÜNİVERSİTESİ – DÜZELTME İLANI",
       "kurum": "UŞAK ÜNİVERSİTESİ",
@@ -2754,7 +2757,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "d5ecc3523972",
@@ -2762,7 +2765,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=IY%2fcZPbkxJWDE%2fVayQXIgekKkJi7Q7EHZrtfUQ2p1lGV3aRw6S%2bwkplaQt%2bgw4m6kR1DGDdBPqZh60sDJeaqDVMT3ugOMbqCtijtMI2syCDY4KvSKnyAU4qcf3mBp3%2fL",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BARTIN ÜNİVERSİTESİ – İPTAL İLANI",
       "kurum": "BARTIN ÜNİVERSİTESİ",
@@ -2782,7 +2785,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e361c011f4e1",
@@ -2790,7 +2793,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=T69niNmRb2NeIFCglZ2XEDJ1U8pX7eQoIK7pPnZsMAhyQ8AvsKOPxJZxb03IrW36hnOIwBCJ8SWpI8%2b64i4dt7NWd2qo1VKGAecv47UocEpkgZEk3rk2oGLW%2fLnuFIF3",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MERSİN ÜNİVERSİTESİ – 79 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "MERSİN ÜNİVERSİTESİ",
@@ -2810,7 +2813,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "54dd32156794",
@@ -2818,7 +2821,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=khMowHJpn2exHcStv%2fpMUBPCr%2fnNImyT4IfeMkhvpL%2b1Wa1%2fXju5Mh3tNE4mB2SbHwCcuOhW74drCLb8a06enJVIRczmTtK0unqIFDWObrv4kz%2f4xH8tCi4em%2bW51FHQ",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MERSİN ÜNİVERSİTESİ – 24 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "MERSİN ÜNİVERSİTESİ",
@@ -2838,7 +2841,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "f91b394c1173",
@@ -2846,7 +2849,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=hRhxNB88fmt3Y4t642DVnVsTsmndPVJhhCJEQpnq0yaoFhDSjeoR%2bK8%2bs7l3V8wpOSXfYqZt5M%2biWhlD0UCjWiB1GwNNkyyznXWHH%2bf3Ty1thxI15XkgQ%2bi9yjxg5AlB",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ – 3 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ",
@@ -2866,7 +2869,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "58ce0798aa75",
@@ -2874,7 +2877,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=1coIahhdWuNz0Chm1d3fL1ti65ZlACS6O9K2U4DYMkmpcG3iNA6HP3pHRdxlJfS32SMUBmMgvl1AhH32TMlMZXFIMesIWpE%2fjfV2RNsj60hJervvfDu4jzWTjk%2bQhm1t",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ – 7 ÖĞRETİM ELEMANI ALACAK",
       "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
@@ -2894,7 +2897,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e60327e7e936",
@@ -2902,7 +2905,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=HsAiYgC5T8FGdr%2fW%2fBz0vsx4kVsQjCBSfe4jUe45SUaWJ%2fjLDi07pTNawRtF9Yh%2b9LN0zDQSodHbvDRJObZUXF2J2sCJ%2bAlrLCmFVu%2f0AL7MH%2bXgVOwOvqq1RMID8AMx",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ – 16 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ",
@@ -2922,7 +2925,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "2b90fa6d7bf5",
@@ -2930,7 +2933,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Y1JLszzdsC4Rlax4oFnujBiZphkeMxRUSUMvhPhzpiI2%2bEX%2fwAhsSXxGVb5KEH6ND23aWebcTfIDrkSow%2fMPT6beR2Y3SUexaTkXbFGeZOYnkOi9P%2fx6BR9%2b5APuoqjD",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ – 14 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
@@ -2950,7 +2953,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "50321f49fca3",
@@ -2958,7 +2961,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=OchTZMHpj%2biNutwWGsBB%2bTLOL0%2bhsedaygFrunYYuuNREPH%2fUtHg2yX6c3QYN%2fVMTjNhR8JZh6uzwVBR8GK8Za7w%2fz%2b6U0rZooWVDXHj7hdHuKAhXOaQDIu7Yw9Cb3%2fq",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ – NECMETTİN ERBAKAN ÜNİVERSİTESİ 7 ADET ÖĞRETİM ELEMANI ALACAK",
       "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
@@ -2978,7 +2981,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "ca5ed19d2888",
@@ -2986,7 +2989,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=XRG51cBq%2fgS18eG8IqiJduW1%2bma8C2jhIngxifHlBOp5H8Y0HuvR49BMMS6BcEwPnEV4Kf%2bnTSUyisajIqUIHMYoeu0FWW8tsAZCVIhzKLDe663SC2yH5d3hdVM97Or2",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ – 1 ADET ARAŞTIRMA GÖREVLİSİ İLAN İPTALİ",
       "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
@@ -3006,7 +3009,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "2286b18bf3a4",
@@ -3014,7 +3017,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=7wmG%2bxnJEFv5DVjub7%2fJv1mlr2CyOtK5uKCU5iB38BXwtwwkW%2fuwFEgg%2fwWxGYo92rSkdAhhwJTlpZwJXyh4btCRUdxpcr29ukeDnJPIxtcZkmTRPflIYqU4HLezxzuG",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "EMNİYET GENEL MÜDÜRLÜĞÜ – 1 SÖZLEŞMELİ PİLOT ALACAK",
       "kurum": "EMNİYET GENEL MÜDÜRLÜĞÜ",
@@ -3034,7 +3037,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "6000b1e8554c",
@@ -3042,7 +3045,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=HKJSjg%2fM7L5yxk6ljNvkTpdoHyqF9zLG1xEnG4AOylAQW5EvU3JmQv6%2fOXnizRTeI0ALK9T0tCAf8Pt%2biRULDVyRWBMqbXr9nQ%2faXEqRiBJNYTVucGYIMYpFDtgv4vYu",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BATMAN ÜNİVERSİTESİ – 9 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "BATMAN ÜNİVERSİTESİ",
@@ -3062,7 +3065,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "4ad60f3cbaac",
@@ -3070,7 +3073,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Ei1CX%2fLqaBlP%2b8DUCEB0YusFY2jsx7psSbjzAsCLb2u7077R7LtONuI%2bNzrMtFKFEVLcJIXo9%2fFdVl0wLScp5zo1xq%2foI2hFQd5U%2fyWLCDJ2Zu3p%2bLpV1fM%2f6iGnet3i",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GİRESUN ÜNİVERSİTESİ – 16 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "GİRESUN ÜNİVERSİTESİ",
@@ -3090,7 +3093,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "43951425dc4e",
@@ -3098,7 +3101,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=gWCIfU2%2bGC4zPDq19VTnQSc83YC4veHBq2GiPBPFOhp%2fdyC6AZsI8KNsbKsO1pD9pDpBEzQPVt2lfj4Sa5Fofgzb8OCbIN8svEhNAiFy6R4oQ1y5Q9r4q5XYg9ZjlUw%2f",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KARADENİZ TEKNİK ÜNİVERSİTESİ – 54 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "KARADENİZ TEKNİK ÜNİVERSİTESİ",
@@ -3118,7 +3121,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "5bcd7fb562ae",
@@ -3126,7 +3129,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=nASHc3pAuw2lFwBEuxRwRXpJDJIWH%2b8KfMxCVpB0RqOw6z6J87ZKWMjthqsxZapINKVfuB8rgHY0Z%2fg78tprqT%2fV4IFX5FMstBSv2%2fQw8fzfa4tuRfOb4s2l7k%2frjr1F",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ – 3 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ",
@@ -3146,7 +3149,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "f0552dd0f5bd",
@@ -3154,7 +3157,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=5qs2cK4MZjB1kQBXmB2qatbC0ZVBLYZWzNDvSvy3qfkpW62qscFKey2EtgJC4UYmEu1wJw%2ffwIlo3ZYO3wQ4%2bJ3Ogi%2bzcKRf39wMFg3r55lzO%2f8YLCPU0BejMEeF0Gcn",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "HAKİMLER VE SAVCILAR KURULU – 8 MEMUR ALACAK",
       "kurum": "HAKİMLER VE SAVCILAR KURULU",
@@ -3174,7 +3177,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "c8cd0521028a",
@@ -3182,7 +3185,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=VgGpySo%2fWkvz7nT6dzbazffrEAFUPhIXBVibE4UefVFwzgTFjpuswLlF071AHRw1Xobkl6UnjwgCo2ymPCcbxIcZE3X1AsYrKR4hdaXhIaJmU86djJaZXZso6uPq7zgW",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI – 50 MÜFETTİŞ YARDIMCISI ALACAK",
       "kurum": "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI",
@@ -3202,7 +3205,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "09b95c853c0a",
@@ -3210,7 +3213,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=qiPVbYYvQ7RonJpwW%2fFaP6%2bARGrKiZQ3KwEbFlN19Kh2u9Ovg8%2fT1jtWnrDdLBVQyxk9KWu1q%2fHXZdlSqRMHIGHZyoAY0rtOxVTlCpl6xhPfsokJLU8AH65VSKSB4wU4",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "DİCLE KALKINMA AJANSI – 4 SÖZLEŞMELİ UZMAN PERSONEL ALACAK",
       "kurum": "DİCLE KALKINMA AJANSI",
@@ -3230,7 +3233,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "832b04dfc02e",
@@ -3238,7 +3241,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=HfBI37PGv9uiUeb7wWrKIdj1j9bX4vbf879ZZLAIREtOD%2bqKW4Qa6pSMweZSKPN1nNBY6PmnmR%2fZLPQASScNdfrmwOBfBc5Ez87sC0FTBKZHwfpN9YJT5U%2faRT6Igc8D",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "TANOBA BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
       "kurum": "TANOBA BELEDİYE BAŞKANLIĞI",
@@ -3258,7 +3261,7 @@
       "baslangicTarihi": "2026-12-16",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "4d8310c605a8",
@@ -3266,7 +3269,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=YofiCq%2fCAIAx6tytG8gZmqfAus37zlbzB%2bahEmtGuNraB%2bgLrXPkXKBKfiN23EQSd4kVIbd7HX2aAMm4izp0LoYb7Bn2Vi8O0FrSu62DdHLzze4FfV7h1skTHOD43DdX",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KARATAY BELEDİYE BAŞKANLIĞI – 9 MEMUR ALACAK",
       "kurum": "KARATAY BELEDİYE BAŞKANLIĞI",
@@ -3286,7 +3289,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "c270f4ad800e",
@@ -3294,7 +3297,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=V%2fQgswy9ppwI1GwMB8cMfCCRH6lsYHHMjeeyehrbH9nTzihTtikRH%2ftyziQgYp6d7Ahe4nQ8MgjJJAtV9xgoY%2bU1hITOUiQg1wcye4wg0jPSIOrd2wKrSn6Lv0bJPB%2f9",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ADANA ALPARSLAN TÜRKEŞ BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ – 16 ÖĞRETİM ÜYESİ ALACAK",
       "kurum": "ADANA ALPARSLAN TÜRKEŞ BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
@@ -3314,7 +3317,7 @@
       "baslangicTarihi": "2026-12-06",
       "sonBasvuru": "2026-12-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "47503e12f46c",
@@ -3322,7 +3325,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=5Wt4x1vCwLAP8qJFmhggBOvGhR27ykvQt0t7zbZaa%2bxnv0GR%2fQCt86AUqEY3l7gz04ygMyiJD8IoaLP47TJssROtYFuB%2f6tN3oRAFea3MyRtizZzDx7xF3WAGmqOMSaa",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "SELÇUK ÜNİVERSİTESİ – 18 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "SELÇUK ÜNİVERSİTESİ",
@@ -3342,7 +3345,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "05d4e875597a",
@@ -3350,7 +3353,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Iiew%2bpvq%2bwWM1%2fXt2%2b4p%2fIZgjCWf%2bcvfpwbOsyNwVcIOt0cYQAw6BWBYaD9A3MeL7P82gHop%2b4Vp7TVyrqkWl2%2b%2f7ibmC4fhNtAwEj4M4E%2bqB8QdOIVnhvXQhB6t2lbo",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "REKABET KURUMU BAŞKANLIĞI – 55 REKABET UZMAN YARDIMCISI ALACAK",
       "kurum": "REKABET KURUMU BAŞKANLIĞI",
@@ -3370,7 +3373,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "864c7b8b9fed",
@@ -3378,7 +3381,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=r0x5WZegoLpobqhxmSSb1AGlKz7ctl9igZ422CbQJNzobQcvQT12uo8PkGBbwetjO3UgERCzWN14jVDxDSODTWj9neO9YPLPcnqG12UEHK1ebIUI1DcV0rLSgAwfL8gI",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "SAVUNMA SANAYİİ BAŞKANLIĞI – 26 PROJE BAZLI SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "SAVUNMA SANAYİİ BAŞKANLIĞI",
@@ -3398,7 +3401,7 @@
       "baslangicTarihi": "2026-11-20",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "eed28f3c6fb0",
@@ -3406,7 +3409,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=43xrkB4X%2bhF7MtonR%2by4HF4XNMvFqqtskgSL9SKjgpQxeD54qLS9LsY1a1awVDgiG9AZbtTtLh4CneuFRTbl8RDgdNk42LJX0nIyvDvlL3eTwbsRdcgaRm5Dc9Ug5g08",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA – 59 ADET SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA",
@@ -3426,7 +3429,7 @@
       "baslangicTarihi": "2026-12-05",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "63cd1f512e3c",
@@ -3434,7 +3437,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=nnS5n0ijPi3UjfYa5ZPDnWi9uHCN7kDFalL5MTwcrrihDE2VCLIhIDAXvp%2fq1hSeMTGAHOIkEdFKV5%2fSKeeEjYChAV2vVtU0oLdB7Ca4PQPB6pylefy7ardTbVqa4Al6",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI – 20 UZMAN YARDIMCISI ALACAK",
       "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI",
@@ -3454,7 +3457,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "c92ddc238653",
@@ -3462,7 +3465,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=L43jat01G4A%2f%2bEv%2bgkpePpq%2b7a%2fpJi77nHFKGurjPUV9qMQc6xiuOYDZcMCGyCLANs3K6O2QEMNPLgQd1Yjl68eu1DYQh8YgpdhLwTGbdq9Xf4XfuYr0yYt6A%2fHWmNG5",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BOZKÖY BELEDİYE BAŞKANLIĞI – 1 İTFAİYE ERİ ALACAK",
       "kurum": "BOZKÖY BELEDİYE BAŞKANLIĞI",
@@ -3482,7 +3485,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "7939b9d08d22",
@@ -3490,7 +3493,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=KYDHT%2fQdEaNuSJt%2bZ1Z%2bESh6kx86Xgx0raXj%2fR9OhNU%2b1X9aEBMXeOGvPUDhXmaY3FDAZXXM2JpeNijF6HqOyl%2bzbShMRApgiOlycM7wiW%2f0Xsm%2bmbprfE0%2fTzVZh7ec",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ULA BELEDİYE BAŞKANLIĞI – 4 ZABITA MEMURU ALACAK",
       "kurum": "ULA BELEDİYE BAŞKANLIĞI",
@@ -3510,7 +3513,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "d1b498f76998",
@@ -3518,7 +3521,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=jHr9%2bZ9yeVBUovII9EwQI9dFdn%2bgPIOaslcAzpl8V3TF7ne7pKOYcKxQZnA63J8gTL1z%2fObCy833L9%2bXz6VmRQr0DA7JGJiPovh2QwtT2KlyXH6%2bPNZZ1QN0%2bWAGaA4Y",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI – 11 SÖZLEŞMELİ ALAN UZMANI ALACAK",
       "kurum": "YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI",
@@ -3538,7 +3541,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "b754d64bbd86",
@@ -3546,7 +3549,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=nC5Gt%2b6tvW1WOQIggzPniheuPys2EJCMZnJZGKvuPgvjlyGkAGT7wU8kted7kRyzwkRlPS9xVmSMN%2bmC9fzvW%2b%2fddf%2b5ZDZr37qABsLh9oAnu8LNFNpwhbMm6%2b0fFH81",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "TÜRKİYE SU ENSTİTÜSÜ – 1 ALACAK",
       "kurum": "TÜRKİYE SU ENSTİTÜSÜ",
@@ -3566,7 +3569,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "d620e458810e",
@@ -3574,7 +3577,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=nT%2fAwDgIAWMi4Go5qLuTH2QaS0VnWQ%2b78Y%2fU80cr12NtYHJBoCO%2bVI3d4fp0edgAml1Rfdih6UbJFzccQp1I4hS7U%2b8dF%2bRf3RiUUzX1TMCBKN8z91TqddvCEed8jVXn",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MUDURNU BELEDİYE BAŞKANLIĞI – 1 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "MUDURNU BELEDİYE BAŞKANLIĞI",
@@ -3594,7 +3597,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "c4e8a1bf043d",
@@ -3602,7 +3605,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=ye2qS4bQVBkeOtg9gZsUQm2juRGkRv1qATENCl4Z5li1vMtPZ9z1NiVQxkUTQ2w%2bck%2frL3JKrQBk%2fajWobfG4NaNsjL5x%2f6%2bS1L7uqh6HbFU3KWF3wSEA5HQ2j3mAZbu",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "AKSEKİ BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
       "kurum": "AKSEKİ BELEDİYE BAŞKANLIĞI",
@@ -3622,7 +3625,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "4eaaf022559f",
@@ -3630,7 +3633,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=l1xxVXPSzsshv0O7KzxKsYsj7hOmkcCsOyvQf51GjxwBRg21NJ9OPmzCesYQpl%2bqp%2brh4LYl5GONV%2b9FitcPdYGQNiykhN%2ftxYGakV7w4twKBaCCBeRYMBoVXWGxf5oK",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ – 5 MÜFETTİŞ YARDIMCISI ALACAK",
       "kurum": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ",
@@ -3650,7 +3653,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-28",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "e8aa43129fa0",
@@ -3658,7 +3661,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=cv%2fduM5x5zZm0DiuG18kKnN%2fUR6QPZDQpUyXhb3%2bamIR7lfzRUJCkz6YLTxzmHrb%2fbQoGb5vThY55e6tZ3LnGfQKaBoLRVYvbcw2jR%2fHrm4wzFI6WUCLeBcAya297dq7",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "SAĞLIK BAKANLIĞI – 35 MÜFETTİŞ YARDIMCISI ALACAK",
       "kurum": "SAĞLIK BAKANLIĞI",
@@ -3678,7 +3681,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "9e381095c57b",
@@ -3686,7 +3689,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=ukSEngHQ8dNVj2nSNvQcsiD2zLkktgZxuEGxvgF0Y1jqxH2u1%2fqI47xlhyABCllSKWDn4AC%2bZWCG9zU1y3EcZTRHXitl5aa0SDVvDrwWyGRB5lDQZ%2bN76fY7lUltOCEs",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI – 4 MEMUR ALACAK",
       "kurum": "GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI",
@@ -3706,7 +3709,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2027-01-05",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "8863e93667f8",
@@ -3714,7 +3717,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=Cno7UaIRGbcxSU9fWbVYCn4%2fPWDBYKBqQI1sEJwNtkna78OeAYn3PZ%2bXWWC8KaKvakIP5i5saZx%2fy%2f9hvXNF%2fx4kjZoGDUoBlXP7FZ4wwG24%2b%2fXMtDKhXCDcI2D38J5E",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GEREDE BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
       "kurum": "GEREDE BELEDİYE BAŞKANLIĞI",
@@ -3734,7 +3737,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "f307c075067e",
@@ -3742,7 +3745,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=76AxyAU9m256YZhK3tY6nfnDqLpa668DWarojSnLRbkTTfO5D6WOGyVPedC5XYHZ8NoTStb5kUDnOg18zFoebou6vj%2f1q9cocmSoJpcaXByM7GOd1pd408mzYLn8APEn",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI – 90 MEMUR ALACAK",
       "kurum": "BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
@@ -3762,7 +3765,7 @@
       "baslangicTarihi": "2027-01-04",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "761646217d40",
@@ -3770,7 +3773,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=PgrUlQ6awRPABRwSkY0uHKOREk%2fV5jSBZsN6447WclF%2fSD3SIEC0s%2f%2fM7Csq0Xo%2fFzeMuPBMVwQhTaCjq1klc1AffGKEa2CujWgivER0LOcUZdCvJ%2feqNkkocHOnfYDf",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "BAŞYAYLA BELEDİYE BAŞKANLIĞI – 1 SÖZLEŞMELİ PERSONEL ALACAK",
       "kurum": "BAŞYAYLA BELEDİYE BAŞKANLIĞI",
@@ -3790,7 +3793,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "86933e7a880c",
@@ -3798,7 +3801,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=5BbUYKygNWLKUgbEchdkegw6BVcnJRCd74XNDvmXJ4UN9T8PBx5bnnwqk%2bWmISkxsVYyKJbjy6VH6p29uz9IAjgjWxPDqXyQnMpcMFRX6hmO3ieRUiWbuiY9m9kqwGv9",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ANKARA KALKINMA AJANSI – 2 SüREKLİ İŞÇİ ALACAK",
       "kurum": "ANKARA KALKINMA AJANSI",
@@ -3818,7 +3821,7 @@
       "baslangicTarihi": "2026-12-25",
       "sonBasvuru": "2027-01-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "0f0d431e8a8f",
@@ -3826,7 +3829,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=VL9Yt9xylf2O4DhR7JIieX9OMw2lwfT%2bN4I4rwlyNQPDePC3JuJnUYVU9kC%2bQO5h1KmKDV7vD1Nqwzjmfu0lsPXiXfsldfK5wXbJ6gCZXQ9cPAvvEnFGYc5OnGa8C42%2b",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI – 30 ZABITA MEMURU ALACAK",
       "kurum": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI",
@@ -3846,7 +3849,7 @@
       "baslangicTarihi": "2027-01-11",
       "sonBasvuru": "2027-01-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "7674df3b0df1",
@@ -3854,7 +3857,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=rCtLCTCHwhz3ekATOKsFZK2vrXZmTmINcsrb2MdSptvfc1VNFBOem5xhVt4moSHmm1jNxjnj0vc%2bPUBqYRutVAiGlMpMb3fZTabn9wPTJhwPVTzjcadFDoO0mYW3SSxz",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "MUCUR BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
       "kurum": "MUCUR BELEDİYE BAŞKANLIĞI",
@@ -3874,7 +3877,7 @@
       "baslangicTarihi": "2027-01-18",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "17b7cd21aa22",
@@ -3882,7 +3885,7 @@
       "kaynaklar": [
         "kamuilan"
       ],
-      "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=EoqmBQbMoYCPnJvrHwfRZPYvjKaccuQAJFjMfWApoKs%2bvbbjR0SVk97JFqRWsnJEDomtcyok%2fq7%2f2Anum%2bunsgG8oyOfMx7WtVLGyyGWhUkLXHnGkzN6HGGGhwXTh5ep",
+      "url": "https://kamuilan.sbb.gov.tr/",
       "basvuruUrl": null,
       "baslik": "GELİR İDARESİ BAŞKANLIĞI – 40 DEVLET GELİR UZMAN YARDIMCISI ALACAK",
       "kurum": "GELİR İDARESİ BAŞKANLIĞI",
@@ -3902,7 +3905,7 @@
       "baslangicTarihi": "2027-01-13",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-06T15:45:24.254Z"
+      "sonKontrol": "2026-12-06T15:46:29.106Z"
     },
     {
       "id": "278681249ca1",
