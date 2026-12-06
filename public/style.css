@@ -371,3 +371,46 @@ a.go:hover::before{transform:translateX(120%)}
 .finder .adv summary::before{background:var(--accent-soft);color:var(--accent);border-color:transparent;border-radius:6px}
 .finder .find-btn{min-height:54px;border-radius:12px;font-size:16.5px;letter-spacing:.01em;box-shadow:0 12px 24px rgba(34,100,230,.3)}
 @media (max-width:520px){.finder{padding:20px}.finder .types{gap:8px}.finder .types button b{font-size:13.5px}}
+
+/* Performans: bulanıklık filtresi yerine radyal gradyan, dönen halka ve kayan metin animasyonları durduruldu */
+.hero-fx .orb{filter:none;opacity:1}
+.hero-fx .o1{background:radial-gradient(circle,rgba(47,107,255,.55) 0%,rgba(47,107,255,0) 68%)}
+.hero-fx .o2{background:radial-gradient(circle,rgba(18,194,165,.36) 0%,rgba(18,194,165,0) 68%)}
+.hero-fx .o3{background:radial-gradient(circle,rgba(139,92,246,.38) 0%,rgba(139,92,246,0) 68%)}
+.page-bg i{filter:none;opacity:1}
+.page-bg i:nth-child(1){background:radial-gradient(circle,rgba(150,185,255,.55),rgba(150,185,255,0) 68%)}
+.page-bg i:nth-child(2){background:radial-gradient(circle,rgba(170,235,215,.5),rgba(170,235,215,0) 68%)}
+.page-bg i:nth-child(3){background:radial-gradient(circle,rgba(205,185,255,.5),rgba(205,185,255,0) 68%)}
+.page-bg i:nth-child(4){background:radial-gradient(circle,rgba(255,215,180,.45),rgba(255,215,180,0) 68%);opacity:1}
+:root[data-theme="dark"] .page-bg i:nth-child(1){background:radial-gradient(circle,rgba(31,79,184,.4),rgba(31,79,184,0) 68%);opacity:1}
+:root[data-theme="dark"] .page-bg i:nth-child(2){background:radial-gradient(circle,rgba(15,122,104,.35),rgba(15,122,104,0) 68%);opacity:1}
+:root[data-theme="dark"] .page-bg i:nth-child(3){background:radial-gradient(circle,rgba(74,47,160,.38),rgba(74,47,160,0) 68%);opacity:1}
+:root[data-theme="dark"] .page-bg i:nth-child(4){background:radial-gradient(circle,rgba(138,75,28,.25),rgba(138,75,28,0) 68%);opacity:1}
+.page-bg{contain:strict;transform:translateZ(0)}
+.finder::before{animation:none;background:linear-gradient(135deg,#2f6bff,#12c2a5 55%,#8b5cf6)}
+.hero h1 .grad{animation:none}
+.brand-mark::after{animation-duration:5s}
+
+/* Sorgu kartı: ana sayfadaki sol metinle aynı ekrana sığacak şekilde sıkılaştırıldı */
+.hero{padding-block:30px 36px}
+.finder{padding:20px 22px;gap:13px}
+.finder-head{padding-bottom:12px}
+.fh-ico{width:38px;height:38px;border-radius:10px}
+.fh-ico svg{width:19px;height:19px}
+.finder-head h2{font-size:17px}
+.finder-head p{font-size:13px}
+.finder .control-label,.finder .field>label{font-size:13px;margin-bottom:6px}
+.finder .types button{padding:8px 4px;gap:1px;border-radius:10px}
+.finder .types button b{font-size:14px}
+.finder .types button small{font-size:11px}
+.finder input[type=text],.finder select{min-height:42px;border-radius:10px;font-size:15px}
+.finder #score{font-size:17px}
+.il-switch{margin-top:8px;padding:7px 12px;font-size:13px}
+.finder .adv{padding:10px 14px;border-radius:10px}
+.finder .adv summary{font-size:14px}
+.finder .find-btn{min-height:46px;font-size:15.5px;border-radius:10px;box-shadow:0 8px 18px rgba(34,100,230,.28)}
+.finder-result:not(:empty):not(.chips){padding:8px 12px}
+.chip{padding:7px 6px}.chip strong{font-size:20px}
+.hero-lead{font-size:16.5px}
+.trust{margin-top:22px;gap:11px}
+.trust-ico{width:36px;height:36px}
