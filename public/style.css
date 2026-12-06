@@ -313,3 +313,20 @@ a.go:hover::before{transform:translateX(120%)}
 @keyframes mark-shine{0%,25%{background-position:150% 0}70%,100%{background-position:-50% 0}}
 @keyframes mark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.brand-mark::after,.brand-symbol{animation:none}}
+
+/* Sayfa arka planı: yavaşça süzülen yumuşak ışık lekeleri (dinlendirici, tüm sayfada sabit) */
+.page-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.page-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.page-bg i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-12vmax;background:#bcd4ff;animation:bg-a 38s ease-in-out infinite alternate}
+.page-bg i:nth-child(2){width:46vmax;height:46vmax;right:-12vmax;top:18vh;background:#c9f0e3;animation:bg-b 46s ease-in-out infinite alternate}
+.page-bg i:nth-child(3){width:44vmax;height:44vmax;left:22vw;bottom:-18vmax;background:#e3d6ff;animation:bg-c 52s ease-in-out infinite alternate}
+.page-bg i:nth-child(4){width:30vmax;height:30vmax;right:20vw;top:-8vmax;background:#ffe3c9;opacity:.35;animation:bg-b 60s ease-in-out infinite alternate-reverse}
+:root[data-theme="dark"] .page-bg i{opacity:.28}
+:root[data-theme="dark"] .page-bg i:nth-child(1){background:#1f4fb8}
+:root[data-theme="dark"] .page-bg i:nth-child(2){background:#0f7a68}
+:root[data-theme="dark"] .page-bg i:nth-child(3){background:#4a2fa0}
+:root[data-theme="dark"] .page-bg i:nth-child(4){background:#8a4b1c;opacity:.2}
+@keyframes bg-a{to{transform:translate(18vw,14vh) scale(1.15)}}
+@keyframes bg-b{to{transform:translate(-16vw,20vh) scale(.9)}}
+@keyframes bg-c{to{transform:translate(-14vw,-16vh) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.page-bg i{animation:none}}
