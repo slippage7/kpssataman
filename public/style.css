@@ -414,3 +414,8 @@ a.go:hover::before{transform:translateX(120%)}
 .hero-lead{font-size:16.5px}
 .trust{margin-top:22px;gap:11px}
 .trust-ico{width:36px;height:36px}
+
+/* Sonuç alanı için yer baştan ayrılır: puan yazılınca sayfa düzeni kaymaz */
+.finder-result{min-height:72px;align-content:center}
+.finder-result:empty{visibility:hidden}
+.finder-result:not(.chips):not(:empty){display:flex;align-items:center}
