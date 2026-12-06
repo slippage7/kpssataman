@@ -352,7 +352,10 @@
     };
     esles.sort(sirala); belirsiz.sort(sirala);
     const filtreVar = !!(lv || pt || pmin !== null || pmax !== null);
-    if (ozet) ozet.textContent = kesin.length + ' ilan bulundu' + (filtreVar ? ': ' + esles.length + ' ilanda ölçütler doğrulandı, ' + belirsiz.length + ' ilanda öğrenim veya puan bilgisi okunamadı.' : '.');
+    const gorunen = esles.length + belirsiz.length;
+    const gizliIl = il ? havuz.filter((i) => ilDurumu(i, il) === 'belirsiz').length : 0;
+    if (ozet) ozet.textContent = gorunen + ' ilan listeleniyor' + (filtreVar && gorunen ? ': ' + esles.length + ' ilanda ölçütler doğrulandı, ' + belirsiz.length + ' ilanın öğrenim veya puan bilgisi okunamadı.' : '.')
+      + (gizliIl ? ' İli belirtilmemiş ' + gizliIl + ' ilan, il seçtiğiniz için gizlendi.' : '');
 
     if (!esles.length && !belirsiz.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Filtreleri gevşetmeyi deneyin.')); renderTarihsizNotu(box); return; }
     const grupBasligi = (baslik, aciklama) => { const h = el('div', 'group-title'); h.appendChild(el('h3', null, baslik)); h.appendChild(el('p', null, aciklama)); box.appendChild(h); };
@@ -481,8 +484,9 @@
 
   function illeriDoldur() {
     const sel = $('f-il');
-    const iller = [...new Set(state.ilanlar.map((i) => i.il).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
-    iller.forEach((il) => { const o = el('option', null, il); o.value = il; sel.appendChild(o); });
+    if (sel.options.length > 1) return;
+    // Türkiye'nin 81 ilinin tamamı sorgu formundaki listeden alınır.
+    Array.from($('il').options).filter((o) => o.value).forEach((o) => { const x = el('option', null, o.textContent); x.value = o.value; sel.appendChild(x); });
   }
 
   function init() {
@@ -506,6 +510,8 @@
     $('il').addEventListener('change', function () { state.il = this.value; save(); renderUygun(); });
     $('il-belirsiz').addEventListener('change', function () { state.ilBelirsiz = this.checked; renderUygun(); });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
+    const LV_PT = { lisans: 'P3', onlisans: 'P93', orta: 'P94' };
+    $('f-level').addEventListener('change', function () { $('f-pt').value = LV_PT[this.value] || ''; });
     ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax', 'f-sirala'].forEach((id) => $(id).addEventListener('input', renderTum));
     $('filter-form').addEventListener('submit', (e) => { e.preventDefault(); renderTum(); const o = $('tum-ozet'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('filter-form').addEventListener('reset', () => setTimeout(renderTum, 0));
