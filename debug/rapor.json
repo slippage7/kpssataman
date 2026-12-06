@@ -1,13 +1,31 @@
 [
   {
     "kaynak": "kamuilan",
-    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
-    "hataTuru": "hata",
+    "hata": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
+    "hataTuru": "kisit",
     "kayitliSayfa": {
       "dosya": "yerel/kamuilan.html",
       "kayitTarihi": "2026-12-06T18:31:48+03:00",
       "bulunan": 115
     },
     "okunan": 115
+  },
+  {
+    "kaynak": "kariyerkapisi",
+    "okunan": 33
+  },
+  {
+    "kaynak": "iskur",
+    "okunan": 22
+  },
+  {
+    "kaynak": "osym",
+    "okunan": 0
+  },
+  {
+    "kaynak": "resmigazete",
+    "hata": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
+    "hataTuru": "desteklenmiyor",
+    "okunan": 0
   }
 ]
