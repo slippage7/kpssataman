@@ -63,7 +63,7 @@
             <li><span class="trust-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span><strong>Gizlilik</strong><small>Puanınız yalnızca bu tarayıcıda saklanır</small></span></li>
           </ul>
         </div>
-        <form class="finder" id="finder" aria-label="Uygunluk sorgusu">
+        <form class="finder" id="finder" autocomplete="off" aria-label="Uygunluk sorgusu">
           <div class="finder-head"><h2>Uygunluk sorgusu</h2><p>Bilgilerinizi girin, ilanlar anında eşleşsin.</p></div>
           <div class="finder-group">
             <span class="control-label" id="level-label"><i class="step">1</i> Öğrenim düzeyi</span>
@@ -111,7 +111,7 @@
 
   <section id="tab-tum" class="tab inner" hidden>
     <div class="section-heading"><p class="section-kicker">Güncel ilanlar</p><h1>Tüm İlanlar</h1><p>Süresi dolmamış ilanları kurum, kadro, il ve puan ölçütüne göre süzün.</p></div>
-    <form class="panel filter-panel" id="filter-form" role="search" aria-label="İlan filtreleri">
+    <form class="panel filter-panel" id="filter-form" autocomplete="off" role="search" aria-label="İlan filtreleri">
       <div class="filters">
         <div class="field wide"><label for="q">İlanlarda ara</label><input id="q" type="search" placeholder="Kurum, kadro, il veya anahtar kelime"></div>
         <div class="field"><label for="f-level">Öğrenim düzeyi</label><select id="f-level"><option value="">Tüm düzeyler</option><option value="lisans">Lisans</option><option value="onlisans">Önlisans</option><option value="orta">Ortaöğretim</option></select></div>

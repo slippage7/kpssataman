@@ -45,14 +45,10 @@
   const kaynakDisi = (i) => i.kaynak === 'osym' || i.kaynak === 'iskur' || i.kategori === 'merkezi';
   const sonBasvuruSirasi = (a, b) => (a.sonBasvuru || '9999') < (b.sonBasvuru || '9999') ? -1 : (a.sonBasvuru || '9999') > (b.sonBasvuru || '9999') ? 1 : 0;
 
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ level: state.level, pt: state.pt, score: state.score, bolum: state.bolum, kodlar: state.kodlar, il: state.il })); } catch (e) {}
-  }
+  // Sorgu bilgileri (puan, bölüm, il vb.) bilerek saklanmaz: site her açılışta boş başlar.
+  function save() {}
   function load() {
-    try {
-      const d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (d) ['level', 'pt', 'score', 'bolum', 'kodlar', 'il'].forEach((k) => { if (typeof d[k] === 'string') state[k] = d[k]; });
-    } catch (e) {}
+    try { localStorage.removeItem(KEY); } catch (e) {}
   }
   function profil() {
     return { level: state.level, pt: state.pt, score: num(state.score), bolum: state.bolum, kodlar: state.kodlar.split(/[\s,;]+/).filter(Boolean) };
@@ -480,6 +476,7 @@
 
   function init() {
     load();
+    window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
     initTheme();
     $('score').value = state.score; $('bolum').value = state.bolum; $('kodlar').value = state.kodlar; $('il').value = state.il;
     paintTypes();
