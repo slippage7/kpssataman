@@ -309,6 +309,49 @@
     }
   }
 
+  /* ---------- Meslek / kadro araması ---------- */
+  // Birbirine yakın meslek adları: aranan ifade bu gruplardan birine giriyorsa gruptaki tüm adlar aranır.
+  const SINONIM = [
+    ['büro', 'memur', 'sekreter', 'katip', 'ofis', 'veri hazırlama', 'kontrol işletmeni'],
+    ['şoför', 'sürücü', 'araç', 'makam şoförü'],
+    ['güvenlik', 'koruma', 'bekçi', 'koruma ve güvenlik'],
+    ['hemşire', 'ebe', 'sağlık', 'tekniker', 'sağlık teknikeri'],
+    ['bilişim', 'bilgisayar', 'yazılım', 'sistem', 'programcı'],
+    ['temizlik', 'hizmetli', 'destek personeli', 'işçi', 'beden işçisi'],
+    ['öğretmen', 'öğretim', 'akademisyen', 'araştırma görevlisi', 'öğretim görevlisi', 'öğretim üyesi', 'doçent', 'profesör'],
+    ['avukat', 'hukuk', 'hukukçu', 'müfettiş', 'hakim', 'savcı'],
+    ['zabıta', 'zabıta memuru'],
+    ['aşçı', 'mutfak', 'yemek', 'garson', 'yemekhane'],
+    ['teknisyen', 'tekniker', 'teknik', 'usta', 'operatör'],
+    ['mühendis', 'mimar', 'inşaat', 'elektrik', 'makine', 'harita'],
+    ['muhasebe', 'mali', 'maliye', 'bütçe', 'sayman', 'vergi', 'uzman yardımcısı'],
+    ['pilot', 'havacılık', 'uçak'],
+    ['uzman', 'uzman personel', 'alan uzmanı'],
+  ].map((g) => g.map((x) => M.norm(x)));
+  const DURAK = ['personel', 'personeli', 'alim', 'alimi', 'ilan', 'ilani', 'alacak', 'adet', 'sozlesmeli', 'surekli', 'kamu'].map(M.norm);
+  const govdeOf = (t) => t.length >= 7 ? t.slice(0, -2) : t.length >= 5 ? t.slice(0, -1) : t;
+  function kelimeAdaylari(tok) {
+    const grup = SINONIM.find((g) => g.some((w) => w.indexOf(' ') === -1 && w.length >= 3 && (tok === w || (tok.length >= 4 && (tok.indexOf(w) === 0 || w.indexOf(tok) === 0)))));
+    return [...new Set([tok, ...(grup || [])])].map((c) => govdeOf(c));
+  }
+  function aramaHazirla(q) {
+    const toks = M.norm(q).split(' ').filter(Boolean);
+    const adaylar = toks.map(kelimeAdaylari);
+    const ozel = toks.map((t) => !DURAK.includes(t));
+    return { toks, adaylar, ozel };
+  }
+  const samanOf = (i) => M.norm([i.baslik, i.kurum, i.birim, i.il, i.kadro, i.sartlar, KATEGORI[i.kategori]].filter(Boolean).join(' '));
+  function aramaEsles(i, a, gevsek) {
+    if (!a.toks.length) return true;
+    const saman = samanOf(i);
+    const var_ = (k) => a.adaylar[k].some((c) => saman.indexOf(c) !== -1);
+    // "personel", "alım" gibi genel sözcükler zorunlu sayılmaz; meslek sözcüğü aranır.
+    const idx = a.toks.map((_, k) => k);
+    const secilen = idx.filter((k) => a.ozel[k]);
+    const aranan = secilen.length ? secilen : idx;
+    return gevsek ? aranan.some(var_) : aranan.every(var_);
+  }
+
   function renderTum() {
     const box = $('list-tum'); box.textContent = '';
     const ozet = $('tum-ozet'); if (ozet) ozet.textContent = '';
@@ -326,15 +369,18 @@
     const ogrenimi = (i) => (i.ogrenim && i.ogrenim.length) ? i.ogrenim : (i.ogrenimMetin || []);
     const puanTuru = (i) => i.puanTuru ? [i.puanTuru] : (i.ptMetin || []);
     const taban = (i) => typeof i.tabanPuan === 'number' ? i.tabanPuan : null;
-    const kesin = havuz.filter((i) => {
+    const ara = aramaHazirla($('q').value);
+    const suz = (gevsek) => havuz.filter((i) => {
       if (sr && i.kaynak !== sr && !(i.kaynaklar || []).includes(sr)) return false;
       if (kt && i.kategori !== kt) return false;
       if (il && ilDurumu(i, il) !== 'evet') return false;
       if (yeniMi && !(i.ilkGorulme && (new Date(bugun) - new Date(gunTR(i.ilkGorulme))) / 86400000 <= 3)) return false;
       if (yakinMi) { const d = kalan(i); if (d === null || d > 7) return false; }
-      if (q && M.norm([i.baslik, i.kurum, i.birim, i.il, i.kadro].join(' ')).indexOf(q) === -1) return false;
+      if (!aramaEsles(i, ara, gevsek)) return false;
       return true;
     });
+    let kesin = suz(false), benzer = false;
+    if (!kesin.length && ara.toks.length) { const g = suz(true); if (g.length) { kesin = g; benzer = true; } }
     const esles = [], belirsiz = [];
     kesin.forEach((i) => {
       let belirsizMi = false, ok = true;
@@ -358,8 +404,9 @@
     if (ozet) ozet.textContent = gorunen + ' ilan listeleniyor' + (filtreVar && gorunen ? ': ' + esles.length + ' ilanda ölçütler doğrulandı, ' + belirsiz.length + ' ilanın öğrenim veya puan bilgisi okunamadı.' : '.')
       + (gizliIl ? ' İli belirtilmemiş ' + gizliIl + ' ilan, il seçtiğiniz için gizlendi.' : '');
 
-    if (!esles.length && !belirsiz.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Filtreleri gevşetmeyi deneyin.')); renderTarihsizNotu(box); return; }
+    if (!esles.length && !belirsiz.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Arama ifadesini kısaltmayı veya filtreleri gevşetmeyi deneyin. Kariyer Kapısı ilan başlıkları çoğu zaman kadro adını içermez, bu yüzden meslek adıyla aranınca sonuç çıkmayabilir.')); renderTarihsizNotu(box); return; }
     const grupBasligi = (baslik, aciklama) => { const h = el('div', 'group-title'); h.appendChild(el('h3', null, baslik)); h.appendChild(el('p', null, aciklama)); box.appendChild(h); };
+    if (benzer) grupBasligi('Benzer sonuçlar (' + (esles.length + belirsiz.length) + ')', '“' + $('q').value.trim() + '” ifadesiyle birebir eşleşen ilan yok. İfadenin bir bölümüyle veya benzer meslek adlarıyla eşleşen ilanlar gösteriliyor.');
     if (filtreVar && esles.length) grupBasligi('Ölçütleri doğrulanan ilanlar (' + esles.length + ')', 'Seçtiğiniz öğrenim, puan türü veya puan aralığı ilan bilgisiyle uyuşuyor.');
     esles.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
     if (belirsiz.length) {
