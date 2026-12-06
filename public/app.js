@@ -149,7 +149,7 @@
     const empty = el('div', 'empty');
     empty.appendChild(el('p', null, metin));
     if (buton !== false) {
-      const button = el('button', 'empty-action', 'Kaynakları görüntüle');
+      const button = el('button', 'empty-action', 'Kaynakları Görüntüle');
       button.type = 'button';
       button.addEventListener('click', () => showTab('kaynak'));
       empty.appendChild(button);
@@ -366,7 +366,7 @@
     rows.forEach((i, n) => box.appendChild(kart(i, null, Object.assign({ sira: n }, secenek))));
   }
   const renderMerkezi = () => renderListe('list-merkezi', (i) => i.kaynak === 'osym' || i.kategori === 'merkezi',
-    'Son 90 gün içinde yayımlanmış bir ÖSYM merkezi yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmi duyurularını inceleyin.', { tarihsizGizle: true });
+    'Son 90 gün içinde yayımlanmış bir ÖSYM Merkezi Yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmi duyurularını inceleyin.', { tarihsizGizle: true });
   const renderIskur = () => renderListe('list-iskur', (i) => i.kaynak === 'iskur',
     'Şu anda listelenebilen bir İŞKUR ilanı yok. Güncel açık iş ilanları için İŞKUR’un resmi internet sitesini ziyaret edin.');
 
