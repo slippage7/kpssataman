@@ -182,11 +182,13 @@ export function parseKamuIlanSBB(html, base = 'https://kamuilan.sbb.gov.tr/') {
     let yil = +ref[3];
     if (iso(yil, ay, gun) > refIso) yil -= 1;
     const yayin = iso(yil, ay, gun);
-    const re = /<a href=['"]ilanDetay\.aspx\?kod=[^'"]*['"][^>]*>.*?<p class=['"]alt_p1['"]>(.*?)<\/p>\s*<p class=['"]alt_p2['"]>(.*?)<\/p>/gs;
+    const re = /<a href=['"](ilanDetay\.aspx\?kod=[^'"]*)['"][^>]*>.*?<p class=['"]alt_p1['"]>(.*?)<\/p>\s*<p class=['"]alt_p2['"]>(.*?)<\/p>/gs;
     let m;
     while ((m = re.exec(g))) {
-      const kurum = decodeHtml(stripTags(m[1])).trim();
-      const alt = m[2];
+      const kurum = decodeHtml(stripTags(m[2])).trim();
+      const alt = m[3];
+      let detayUrl = base;
+      try { detayUrl = new URL(decodeHtml(m[1]), base).toString(); } catch { /* ana sayfa */ }
       const tm = alt.match(/<em[^>]*>\s*\(\s*(\d{1,2})\s+([^\s\-–]+)\s*[-–]\s*(\d{1,2})\s+([^\s)]+)\s*\)\s*<\/em>/);
       const metin = decodeHtml(stripTags(alt.replace(/<em[\s\S]*?<\/em>/, ''))).replace(/\s+/g, ' ').trim();
       if (!kurum || !metin) continue;
@@ -205,7 +207,7 @@ export function parseKamuIlanSBB(html, base = 'https://kamuilan.sbb.gov.tr/') {
       if (gorulen.has(anahtar)) continue;
       gorulen.add(anahtar);
       out.push({
-        anahtar, url: base, baslik: `${kurum} – ${metin}`, kurum, kadro,
+        anahtar, url: detayUrl, baslik: `${kurum} – ${metin}`, kurum, kadro,
         kontenjan: km ? Number(km[1]) : null,
         yayinTarihi: yayin, baslangicTarihi: bas, sonBasvuru: son,
         kategori: kategoriOf(metin, 'memur'),
