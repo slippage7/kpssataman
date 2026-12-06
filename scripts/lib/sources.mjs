@@ -159,10 +159,67 @@ export function parseGenelBaglantilar(html, base, varsayilanKategori = null) {
     }));
 }
 
+/* ---------- SBB Kamu İlanları (kamuilan.sbb.gov.tr) ---------- */
+
+const AYLAR = { ocak: 1, şubat: 2, mart: 3, nisan: 4, mayıs: 5, haziran: 6, temmuz: 7, ağustos: 8, eylül: 9, ekim: 10, kasım: 11, aralık: 12 };
+const ayNo = (ad) => AYLAR[String(ad || '').toLocaleLowerCase('tr').trim()] || null;
+const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const gunFarki = (a, b) => Math.abs(new Date(a + 'T00:00:00Z') - new Date(b + 'T00:00:00Z')) / 86400000;
+
+// Sayfadaki tarihlerde yıl yazmaz. Yıl, sayfanın kendi görsel adreslerindeki sürüm tarihinden (#6.12.2026) çıkarılır.
+export function parseKamuIlanSBB(html, base = 'https://kamuilan.sbb.gov.tr/') {
+  const ref = html.match(/#(\d{1,2})\.(\d{1,2})\.(20\d{2})\b/);
+  if (!ref) throw new KaynakHatasi('SBB sayfasında tarih bilgisi bulunamadı. Sayfa yapısı değişmiş olabilir.', 'yapi');
+  const refIso = iso(+ref[3], +ref[2], +ref[1]);
+  const liste = html.slice(Math.max(html.indexOf('id="nav2"'), 0));
+  const gruplar = liste.split(/<li><time class=['"]cbp_tmtime['"]>/).slice(1);
+  const out = [];
+  const gorulen = new Set();
+  for (const g of gruplar) {
+    const gm = g.match(/^<h4>\s*(\d{1,2})\s*<\/h4>\s*<h3>\s*([^<\s]+)\s*<\/h3>/);
+    if (!gm) continue;
+    const gun = +gm[1], ay = ayNo(gm[2]); if (!ay) continue;
+    let yil = +ref[3];
+    if (iso(yil, ay, gun) > refIso) yil -= 1;
+    const yayin = iso(yil, ay, gun);
+    const re = /<a href='ilanDetay\.aspx\?kod=[^']*'[^>]*>.*?<p class='alt_p1'>(.*?)<\/p>\s*<p class='alt_p2'>(.*?)<\/p>/gs;
+    let m;
+    while ((m = re.exec(g))) {
+      const kurum = decodeHtml(stripTags(m[1])).trim();
+      const alt = m[2];
+      const tm = alt.match(/<em[^>]*>\s*\(\s*(\d{1,2})\s+([^\s\-–]+)\s*[-–]\s*(\d{1,2})\s+([^\s)]+)\s*\)\s*<\/em>/);
+      const metin = decodeHtml(stripTags(alt.replace(/<em[\s\S]*?<\/em>/, ''))).replace(/\s+/g, ' ').trim();
+      if (!kurum || !metin) continue;
+      let bas = null, son = null;
+      if (tm && ayNo(tm[2]) && ayNo(tm[4])) {
+        // Başlangıç yılı: yayım tarihine en yakın olan. Bitiş: başlangıçtan sonraki ilk uygun tarih.
+        const adaylar = [yil - 1, yil, yil + 1].map((y) => iso(y, ayNo(tm[2]), +tm[1]));
+        bas = adaylar.sort((a, b) => gunFarki(a, yayin) - gunFarki(b, yayin))[0];
+        const by = +bas.slice(0, 4);
+        son = iso(by, ayNo(tm[4]), +tm[3]);
+        if (son < bas) son = iso(by + 1, ayNo(tm[4]), +tm[3]);
+      }
+      const km = metin.match(/^(\d+)\s+(?:ADET\s+)?(.+?)\s+ALACAK$/i);
+      const kadro = km ? km[2].trim() : null;
+      const anahtar = [kurum, metin, bas || yayin].join('|');
+      if (gorulen.has(anahtar)) continue;
+      gorulen.add(anahtar);
+      out.push({
+        anahtar, url: base, baslik: `${kurum} – ${metin}`, kurum, kadro,
+        kontenjan: km ? Number(km[1]) : null,
+        yayinTarihi: yayin, baslangicTarihi: bas, sonBasvuru: son,
+        kategori: kategoriOf(metin, 'memur'),
+      });
+    }
+  }
+  if (!out.length) throw new KaynakHatasi('SBB sayfasından ilan okunamadı. Sayfa yapısı değişmiş olabilir.', 'yapi');
+  return out;
+}
+
 async function kamuIlanCanli(ctx) {
   const r = await get('https://kamuilan.sbb.gov.tr/');
   await ctx.debug('kamuilan.html', r.text);
-  return parseGenelBaglantilar(r.text, r.url, 'memur');
+  return /cbp_tmtimeline/.test(r.text) ? parseKamuIlanSBB(r.text, r.url) : parseGenelBaglantilar(r.text, r.url, 'memur');
 }
 
 /* ---------- ÖSYM ---------- */
@@ -292,7 +349,7 @@ async function iskurCanli(ctx) {
 /* ---------- Kayıt ---------- */
 
 export const KAYNAKLAR = [
-  { id: 'kamuilan', ad: 'SBB Kamu İlanları', url: 'https://kamuilan.sbb.gov.tr/', canli: kamuIlanCanli, kayitli: (h) => parseGenelBaglantilar(h, 'https://kamuilan.sbb.gov.tr/', 'memur') },
+  { id: 'kamuilan', ad: 'SBB Kamu İlanları', url: 'https://kamuilan.sbb.gov.tr/', canli: kamuIlanCanli, kayitli: (h) => /cbp_tmtimeline/.test(h) ? parseKamuIlanSBB(h) : parseGenelBaglantilar(h, 'https://kamuilan.sbb.gov.tr/', 'memur') },
   { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', url: 'https://kariyerkapisi.gov.tr/isealim', canli: kariyerKapisiCanli, kayitli: (h) => (/<item>/i.test(h) ? parseKariyerKapisiRss(h) : parseKariyerKapisiDom(h)) },
   { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', canli: iskurCanli, kayitli: (h) => parseIskur(h) },
   { id: 'osym', ad: 'ÖSYM', url: 'https://www.osym.gov.tr/SinavGrubu/Menu/338', canli: osymCanli, kayitli: (h) => parseOsym(h) },

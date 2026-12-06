@@ -175,3 +175,18 @@ test('Tarayıcı ayrıştırıcısı metindeki şartları okur', async () => {
   assert.equal(P.gun('2026-12-25T23:59:00'), '2026-12-25');
   assert.equal(P.bbMetin('[b]Başlık[/b][br]Satır[*]Madde'), 'Başlık\nSatır\n• Madde');
 });
+
+test('SBB Kamu İlanları: liste sayfası yıl çıkarımıyla okunur', async () => {
+  const { parseKamuIlanSBB } = await import('../scripts/lib/sources.mjs');
+  const html = `<img src='./ilan_dosyalar/logolar/1.png#6.12.2026 00:00:00'/><ul id="nav2" class="cbp_tmtimeline "><li><time class='cbp_tmtime'><h4>5</h4><h3> Aralık</h3></time><div class='cbp_tmlabel'>`
+    + `<a href='ilanDetay.aspx?kod=abc' class='xx' target='_blank'><div><p class='alt_p1'>ANKARA KALKINMA AJANSI</p><p class='alt_p2'> 2 SüREKLİ İŞÇİ ALACAK<em style='color: #ff3d00' > ( 25 Aralık - 11 Ocak) </em> </p></div></a></div></li></ul>`;
+  const r = parseKamuIlanSBB(html);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].kurum, 'ANKARA KALKINMA AJANSI');
+  assert.equal(r[0].kontenjan, 2);
+  assert.equal(r[0].yayinTarihi, '2026-12-05');
+  assert.equal(r[0].baslangicTarihi, '2026-12-25');
+  assert.equal(r[0].sonBasvuru, '2027-01-11');
+  assert.equal(r[0].kategori, 'isci');
+  assert.throws(() => parseKamuIlanSBB('<html></html>'));
+});
