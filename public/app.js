@@ -143,13 +143,13 @@
   function kaynakOzeti() {
     const hatali = state.kaynaklar.filter((k) => k.durum !== 'ok').length;
     if (!state.kaynaklar.length) return '';
-    return hatali ? ' Şu anda ' + state.kaynaklar.length + ' kaynağın ' + hatali + ' tanesi tam okunamıyor. Ayrıntı için “Resmi kaynaklar” bölümüne bakın.' : '';
+    return hatali ? ' Şu anda ' + state.kaynaklar.length + ' kaynaktan ' + hatali + '’si tam okunamıyor. Ayrıntı için “Kaynaklar” sekmesine bakın.' : '';
   }
   function bos(container, metin, buton) {
     const empty = el('div', 'empty');
     empty.appendChild(el('p', null, metin));
     if (buton !== false) {
-      const button = el('button', 'empty-action', 'Resmi kaynakları görüntüle');
+      const button = el('button', 'empty-action', 'Kaynakları görüntüle');
       button.type = 'button';
       button.addEventListener('click', () => showTab('kaynak'));
       empty.appendChild(button);
