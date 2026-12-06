@@ -117,14 +117,26 @@
 
     if (sonuc) {
       const det = el('details', 'reasons');
-      det.appendChild(el('summary', null, 'Eşleşme ayrıntısı'));
+      det.open = true;
+      det.appendChild(el('summary', null, 'Eşleşme Ayrıntısı'));
       const ul = el('ul');
+      const KONU = [[/öğrenim/i, 'Öğrenim düzeyi'], [/puan türü/i, 'Puan türü'], [/taban/i, 'Taban puan'], [/bölüm|program/i, 'Bölüm / program'], [/nitelik/i, 'Nitelik kodu']];
+      const konuBul = (m) => { const k = KONU.find((x) => x[0].test(m)); return k ? k[1] : null; };
+      const eksikler = sonuc.nedenler.filter((n) => n.t === 'eksik' && konuBul(n.m));
+      const grupla = eksikler.length >= 2;
       sonuc.nedenler.forEach((n) => {
+        if (grupla && eksikler.includes(n)) return;
         const li = el('li', 'reason-' + n.t);
         li.appendChild(el('b', null, NEDEN_ETIKET[n.t] + ': '));
         li.appendChild(document.createTextNode(n.m));
         ul.appendChild(li);
       });
+      if (grupla) {
+        const li = el('li', 'reason-eksik');
+        li.appendChild(el('b', null, 'Kontrol edin: '));
+        li.appendChild(document.createTextNode('Şu şartlar kaynaktan otomatik okunamadı: ' + eksikler.map((n) => konuBul(n.m).toLocaleLowerCase('tr')).join(', ') + '. Resmi ilan metninden doğrulayın.'));
+        ul.appendChild(li);
+      }
       det.appendChild(ul);
       c.appendChild(det);
     }
