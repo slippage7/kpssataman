@@ -98,7 +98,7 @@
     if (gerekli && !i.sartlar) {
       const eksikNot = i._detay === 'yukleniyor' ? 'Başvuru şartları ilan sayfasından okunuyor…'
         : i.kaynak === 'iskur' ? 'Öğrenim ve diğer şartlar İŞKUR ilan sayfasında yer alır. Resmi sayfadan ilan numarasıyla arayın.'
-        : 'Başvuru şartları (öğrenim, puan, kontenjan, tarih) bu tarayıcıdan okunamadı. “Resmi ilanı gör” ile ilan sayfasında inceleyin.';
+        : 'Başvuru şartları (öğrenim, puan, kontenjan, tarih) bu tarayıcıdan okunamadı. “Resmi İlanı Gör” ile ilan sayfasında inceleyin.';
       c.appendChild(el('p', 'note-missing', eksikNot));
     }
     if (i.sartlar) {
@@ -132,7 +132,7 @@
     const alt = el('div', 'card-foot');
     const z = fmtZaman(i.sonKontrol);
     alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
-    const a = el('a', 'go', secenek.arsiv ? 'Resmi sayfayı aç' : 'Resmi ilanı gör');
+    const a = el('a', 'go', secenek.arsiv ? 'Resmi sayfayı aç' : 'Resmi İlanı Gör');
     a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
     alt.appendChild(a);
     c.appendChild(alt);
