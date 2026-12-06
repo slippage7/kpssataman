@@ -342,3 +342,32 @@ a.go:hover::before{transform:translateX(120%)}
 .show-all input:checked + .sa-track .sa-thumb{transform:translateX(16px)}
 .show-all:has(input:focus-visible){outline:3px solid rgba(34,100,230,.35);outline-offset:2px}
 @media (max-width:640px){.show-all{width:100%}}
+
+/* Uygunluk sorgusu: kurumsal görünüm */
+.finder{padding:28px;gap:20px;border:1px solid rgba(255,255,255,.5)}
+.finder-head{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.fh-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,var(--accent),#4f8bff);color:#fff;box-shadow:0 8px 18px rgba(34,100,230,.3)}
+.finder-head h2{font-size:19px;letter-spacing:-.01em}
+.finder .control-label,.finder .field>label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.finder .step{margin:0;width:22px;height:22px;font-size:12px;font-style:normal;font-weight:700;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(34,100,230,.25)}
+.finder .opt{font-weight:400;color:var(--ink-3)}
+.finder .types{gap:10px;border:0;border-radius:0;overflow:visible}
+.finder .types button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border:1.5px solid var(--line-strong);border-right:1.5px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:none}
+.finder .types button b{font-size:14.5px;font-weight:600}
+.finder .types button small{font-size:11.5px;color:var(--ink-3)}
+.finder .types button:hover{border-color:var(--accent);background:var(--surface-2)}
+.finder .types button[aria-pressed="true"]{border-color:var(--accent);background:linear-gradient(145deg,var(--accent),#3a78f0);color:#fff;box-shadow:0 8px 18px rgba(34,100,230,.28)}
+.finder .types button[aria-pressed="true"] small{color:#e5eeff;opacity:1}
+.finder input[type=text],.finder select{width:100%;min-height:48px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.finder select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371809b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.finder input[type=text]:focus,.finder select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(34,100,230,.15)}
+.finder #score{font-size:20px;font-weight:600;letter-spacing:.01em}
+.il-switch{margin-top:12px;display:flex;width:100%;border-radius:12px;padding:10px 14px;font-size:14px;background:var(--surface-2)}
+.il-switch .sa-text{flex:1}
+.finder .adv{border:1.5px dashed var(--line-strong);border-radius:12px;padding:14px 16px;background:var(--surface-2)}
+.finder .adv[open]{border-style:solid;background:var(--surface)}
+.finder .adv summary{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.finder .adv summary span{font-weight:600}
+.finder .adv summary::before{background:var(--accent-soft);color:var(--accent);border-color:transparent;border-radius:6px}
+.finder .find-btn{min-height:54px;border-radius:12px;font-size:16.5px;letter-spacing:.01em;box-shadow:0 12px 24px rgba(34,100,230,.3)}
+@media (max-width:520px){.finder{padding:20px}.finder .types{gap:8px}.finder .types button b{font-size:13.5px}}
