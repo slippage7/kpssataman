@@ -144,7 +144,7 @@
     const alt = el('div', 'card-foot');
     const z = fmtZaman(i.sonKontrol);
     alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
-    const a = el('a', 'go', secenek.arsiv ? 'Resmi sayfayı aç' : 'Resmi İlanı Gör');
+    const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
     a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
     alt.appendChild(a);
     c.appendChild(alt);
@@ -408,18 +408,16 @@
       c.appendChild(el('p', 'meta source-meta', s.kurum));
       c.appendChild(el('p', 'hint source-description', s.not));
       if (d) {
-        c.appendChild(el('p', 'source-message', d.mesaj));
+        // Ziyaretçiye teknik ayrıntı gösterilmez: yalnızca son güncelleme ve (okunamıyorsa) kısa neden.
+        if (d.durum !== 'ok') c.appendChild(el('p', 'source-message', d.mesaj));
         const satirlar = el('dl', 'source-facts');
-        const ekle = (k, v) => { if (v) { satirlar.appendChild(el('dt', null, k)); satirlar.appendChild(el('dd', null, v)); } };
-        ekle('Son başarılı okuma', fmtZaman(d.sonBasarili) || 'Henüz yok');
-        ekle('Son deneme', fmtZaman(d.sonDeneme));
-        ekle('Okunan ilan', typeof d.ilanSayisi === 'number' ? String(d.ilanSayisi) : null);
-        if (d.tur === 'kayitli-sayfa') ekle('Okuma türü', 'Kaydedilmiş sayfa');
+        satirlar.appendChild(el('dt', null, 'Son güncelleme'));
+        satirlar.appendChild(el('dd', null, fmtZaman(d.sonBasarili) || 'Henüz güncellenmedi'));
         c.appendChild(satirlar);
       } else {
         c.appendChild(el('p', 'source-message', 'Bu kaynak henüz kontrol edilmedi.'));
       }
-      const a = el('a', 'go', 'Resmi sayfayı aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      const a = el('a', 'go', 'Resmi Sayfayı Aç'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       c.appendChild(a); box.appendChild(c);
     });
   }
@@ -539,7 +537,7 @@
       state.kaynaklar = d.kaynaklar;
       state.meta = d; state.yuklendi = true;
       const k = fmtZaman(d.guncelleme), b = fmtZaman(d.sonBasarili);
-      $('updated').textContent = k ? 'Son kontrol: ' + k + (b ? ' · Son başarılı okuma: ' + b : ' · Henüz başarılı okuma yok') : '';
+      $('updated').textContent = (b || k) ? 'Son güncelleme: ' + (b || k) : '';
       illeriDoldur(); durumBandi(d); renderHepsi();
       detaylariYukle();
     }).catch(() => {
