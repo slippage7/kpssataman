@@ -302,3 +302,14 @@ a.go:hover::before{transform:translateX(120%)}
 @media (max-width:520px){.find-btn-inline,.ghost-btn{width:100%}}
 .opt{font-weight:400;color:var(--ink-3);margin-left:6px}
 .il-check{margin-top:10px;font-size:13.5px}
+
+/* Amblem: hafif süzülme ve üzerinden geçen parlak şerit (yalnızca amblemin şekli içinde görünür) */
+.brand-mark::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%) no-repeat;
+  background-size:300% 100%;background-position:150% 0;
+  -webkit-mask:url(assets/kpss-ataman-mark.svg) center/contain no-repeat;mask:url(assets/kpss-ataman-mark.svg) center/contain no-repeat;
+  animation:mark-shine 3.8s ease-in-out infinite}
+.brand-symbol{animation:mark-float 5s ease-in-out infinite}
+@keyframes mark-shine{0%,25%{background-position:150% 0}70%,100%{background-position:-50% 0}}
+@keyframes mark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.brand-mark::after,.brand-symbol{animation:none}}
