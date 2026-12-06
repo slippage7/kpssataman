@@ -1,8 +1,8 @@
 [
   {
     "kaynak": "kamuilan",
-    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
-    "hataTuru": "hata",
+    "hata": "Kaynak bu sunucunun bulunduğu bölgeden erişime izin vermiyor (bölge kısıtı).",
+    "hataTuru": "kisit",
     "kayitliSayfa": {
       "dosya": "yerel/kamuilan.html",
       "kayitTarihi": "2026-12-06T18:31:48+03:00",
@@ -12,20 +12,14 @@
   },
   {
     "kaynak": "kariyerkapisi",
-    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
-    "hataTuru": "hata",
-    "okunan": 0
+    "okunan": 33
   },
   {
     "kaynak": "iskur",
-    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
-    "hataTuru": "hata",
-    "okunan": 0
+    "okunan": 22
   },
   {
     "kaynak": "osym",
-    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
-    "hataTuru": "hata",
     "okunan": 0
   },
   {
