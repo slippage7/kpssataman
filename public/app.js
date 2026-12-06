@@ -143,7 +143,7 @@
   function kaynakOzeti() {
     const hatali = state.kaynaklar.filter((k) => k.durum !== 'ok').length;
     if (!state.kaynaklar.length) return '';
-    return hatali ? ' Şu anda ' + state.kaynaklar.length + ' kaynaktan ' + hatali + '’si tam okunamıyor. Ayrıntı için “Kaynaklar” sekmesine bakın.' : '';
+    return hatali ? ' Şu anda ' + hatali + ' kaynak tam okunamıyor (toplam ' + state.kaynaklar.length + ' kaynak). Ayrıntı için “Kaynaklar” sekmesine bakın.' : '';
   }
   function bos(container, metin, buton) {
     const empty = el('div', 'empty');
