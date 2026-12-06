@@ -293,7 +293,7 @@
       grup[g[0]].forEach((r, n) => box.appendChild(kart(r.ilan, r.sonuc, { sira: n })));
     });
     if (!grup.uygun.length && !grup.kontrol.length) {
-      box.appendChild(el('div', 'empty', 'Bu profille eşleşen veya kontrol edilebilecek ilan bulunamadı. “Koşulları karşılamayanları da göster” seçeneğiyle nedenlerine bakabilirsiniz.'));
+      box.appendChild(el('div', 'empty', 'Bu profille eşleşen veya kontrol edilebilecek ilan bulunamadı. “Koşulları Karşılamayanları Göster” seçeneğiyle nedenlerine bakabilirsiniz.'));
     }
   }
 
