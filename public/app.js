@@ -317,7 +317,8 @@
     const yeniMi = $('f-yeni').checked, yakinMi = $('f-yakin').checked, sira = $('f-sirala').value;
     const pmin = num($('f-pmin').value), pmax = num($('f-pmax').value);
     const bugun = M.today();
-    const havuz = aktifIlanlar();
+    // Tüm İlanlar: İŞKUR işçi ilanları dahil, yalnızca ÖSYM/merkezi yerleştirme kayıtları ayrı sekmede.
+    const havuz = state.ilanlar.filter((i) => i.kaynak !== 'osym' && i.kategori !== 'merkezi' && aktifMi(i));
     if (!havuz.length) { bos(box, VERI_YOK()); renderTarihsizNotu(box); return; }
 
     // Kesin ölçütler (kaynak, kategori, il, tarih, arama) herkese uygulanır.
