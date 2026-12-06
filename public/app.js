@@ -460,7 +460,6 @@
     const notlar = [];
     const ok = state.kaynaklar.filter((k) => k.durum === 'ok').length;
     if (state.kaynaklar.length && ok === 0) notlar.push('Şu anda hiçbir kaynaktan ilan okunamıyor. Aşağıdaki liste boş olabilir. Güncel ilanlar için resmi kaynakları doğrudan ziyaret edin.');
-    else if (state.kaynaklar.length && ok < state.kaynaklar.length) notlar.push((state.kaynaklar.length - ok) + ' kaynak tam okunamıyor. Listelenen ilanlar yalnızca okunabilen kaynaklara dayanır.');
     if (d.guncelleme) {
       const saat = (Date.now() - new Date(d.guncelleme).getTime()) / 3600000;
       if (saat > STALE_SAAT) notlar.push('Veri ' + Math.floor(saat) + ' saattir güncellenmedi. İlanlar güncel olmayabilir.');
