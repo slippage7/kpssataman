@@ -207,7 +207,7 @@ export function parseKamuIlanSBB(html, base = 'https://kamuilan.sbb.gov.tr/') {
       if (gorulen.has(anahtar)) continue;
       gorulen.add(anahtar);
       out.push({
-        anahtar, url: detayUrl, baslik: `${kurum} – ${metin}`, kurum, kadro,
+        anahtar, url: base, baslik: `${kurum} – ${metin}`, kurum, kadro,
         kontenjan: km ? Number(km[1]) : null,
         yayinTarihi: yayin, baslangicTarihi: bas, sonBasvuru: son,
         kategori: kategoriOf(metin, 'memur'),

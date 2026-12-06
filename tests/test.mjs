@@ -183,7 +183,7 @@ test('SBB Kamu İlanları: liste sayfası yıl çıkarımıyla okunur', async ()
   const r = parseKamuIlanSBB(html);
   assert.equal(r.length, 1);
   assert.equal(r[0].kurum, 'ANKARA KALKINMA AJANSI');
-  assert.equal(r[0].url, 'https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=abc');
+  assert.equal(r[0].url, 'https://kamuilan.sbb.gov.tr/');
   assert.equal(r[0].kontenjan, 2);
   assert.equal(r[0].yayinTarihi, '2026-12-05');
   assert.equal(r[0].baslangicTarihi, '2026-12-25');
