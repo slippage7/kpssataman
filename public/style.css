@@ -419,3 +419,45 @@ a.go:hover::before{transform:translateX(120%)}
 .finder-result{min-height:72px;align-content:center}
 .finder-result:empty{visibility:hidden}
 .finder-result:not(.chips):not(:empty){display:flex;align-items:center}
+
+/* Telefon ve tablet: sürekli çalışan ve yeniden boyama yapan efektler kapatıldı (iOS/Android takılmasını önler) */
+@media (max-width:900px),(hover:none){
+  .page-bg,.hero-fx .orb,.hero-fx .grid{display:none}
+  .brand-mark::after{display:none}
+  .brand-symbol{animation:none}
+  .card,.stat,.hero-copy>*,.finder{animation:none}
+  .tab:not([hidden]){animation:none}
+  .empty::after,a.go::before{display:none}
+  .card:hover{transform:none}
+  .finder{box-shadow:0 10px 24px rgba(3,10,30,.28)}
+  .find-btn{box-shadow:none}
+}
+
+/* Tema değişiminde renkler anında geçer (yalnızca anahtarın kendi hareketi korunur) */
+:root.tema-gecis *:not(.tt-thumb):not(.tt-ico):not(.tt-track):not(.sa-thumb){transition:none!important}
+
+/* Telefon boyutları */
+@media (max-width:520px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .inner{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .top-inner{padding-block:8px}
+  .brand-mark{width:38px;height:38px}
+  .brand-name{font-size:16px}
+  .brand-caption{font-size:11px}
+  #tabs a{padding:11px 12px;font-size:14px}
+  .hero h1{font-size:clamp(26px,8vw,32px);line-height:1.15}
+  .hero-lead{font-size:15.5px}
+  .trust small{font-size:13px}
+  .finder{padding:18px 16px;gap:14px}
+  .finder input[type=text],.finder select,.find-btn,.ghost-btn,.show-all{min-height:48px}
+  .finder input[type=text],.finder select{font-size:16px}
+  .section-heading h1,.results-heading h2{font-size:23px}
+  .results-heading{align-items:stretch}
+  .card h3{font-size:16.5px}
+  .card-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .card-foot a.go{width:100%;text-align:center;justify-content:center;min-height:46px}
+  .filter-actions{flex-direction:column}
+  .filter-actions>*{width:100%}
+  .stats{gap:0}
+  .stat-value{font-size:24px}
+}

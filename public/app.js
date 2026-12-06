@@ -429,6 +429,10 @@
   /* ---------- Tema ve sekmeler ---------- */
   function setTheme(theme, persist) {
     const koyu = theme === 'dark';
+    const kok = document.documentElement;
+    kok.classList.add('tema-gecis');
+    clearTimeout(setTheme._t);
+    setTheme._t = setTimeout(() => kok.classList.remove('tema-gecis'), 350);
     document.documentElement.setAttribute('data-theme', koyu ? 'dark' : 'light');
     const t = $('theme-toggle');
     if (t) {
