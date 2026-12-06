@@ -5,9 +5,33 @@
     "hataTuru": "hata",
     "kayitliSayfa": {
       "dosya": "yerel/kamuilan.html",
-      "kayitTarihi": "2026-12-06T15:13:51.192Z",
+      "kayitTarihi": "2026-12-06T18:14:05+03:00",
       "bulunan": 115
     },
     "okunan": 115
+  },
+  {
+    "kaynak": "kariyerkapisi",
+    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
+    "hataTuru": "hata",
+    "okunan": 0
+  },
+  {
+    "kaynak": "iskur",
+    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
+    "hataTuru": "hata",
+    "okunan": 0
+  },
+  {
+    "kaynak": "osym",
+    "hata": "Bağlantı kurulamadı (ENOTFOUND).",
+    "hataTuru": "hata",
+    "okunan": 0
+  },
+  {
+    "kaynak": "resmigazete",
+    "hata": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
+    "hataTuru": "desteklenmiyor",
+    "okunan": 0
   }
 ]
