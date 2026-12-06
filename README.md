@@ -37,3 +37,9 @@ npm run cek     # ilanları çek (Node 20+)
 - Kariyer Kapısı resmi RSS yayını (`/RSS`) okunur. Yayında son başvuru tarihi yoktur, bu yüzden kartlarda "Resmi ilandan doğrulayın" yazar.
 - İŞKUR kamu işyeri ilanları sayfalar gezilerek okunur.
 - SBB Kamu İlanları bölge kısıtı nedeniyle okunamaz. Resmî Gazete ilanları serbest metin olduğu için otomatik okunmaz.
+
+## SBB ilanlarını günlük yükleme (Tampermonkey)
+
+SBB Kamu İlanları yurt dışından açılmadığı için sayfa Türkiye'deki tarayıcıdan yüklenir.
+`araclar/kamuilan-yukle.user.js` betiği, SBB sayfasını açtığınızda günde bir kez sayfa kaynağını
+`yerel/kamuilan.html` olarak depoya yükler. Yükleme çekiciyi hemen çalıştırır.

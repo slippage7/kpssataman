@@ -182,7 +182,7 @@ export function parseKamuIlanSBB(html, base = 'https://kamuilan.sbb.gov.tr/') {
     let yil = +ref[3];
     if (iso(yil, ay, gun) > refIso) yil -= 1;
     const yayin = iso(yil, ay, gun);
-    const re = /<a href='ilanDetay\.aspx\?kod=[^']*'[^>]*>.*?<p class='alt_p1'>(.*?)<\/p>\s*<p class='alt_p2'>(.*?)<\/p>/gs;
+    const re = /<a href=['"]ilanDetay\.aspx\?kod=[^'"]*['"][^>]*>.*?<p class=['"]alt_p1['"]>(.*?)<\/p>\s*<p class=['"]alt_p2['"]>(.*?)<\/p>/gs;
     let m;
     while ((m = re.exec(g))) {
       const kurum = decodeHtml(stripTags(m[1])).trim();
