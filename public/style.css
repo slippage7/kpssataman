@@ -38,9 +38,9 @@ a{color:var(--accent)}
 .brand-caption{font-size:12px;color:#aebcd9}
 #tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
 #tabs::-webkit-scrollbar{display:none}
-#tabs button{background:none;border:0;color:#cdd8ee;padding:10px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-size:14.5px;font-weight:500}
-#tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
-#tabs button[aria-pressed="true"]{background:#fff;color:var(--navy);font-weight:600}
+#tabs a{text-decoration:none;display:block;background:none;border:0;color:#cdd8ee;padding:10px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-size:14.5px;font-weight:500}
+#tabs a:hover{background:rgba(255,255,255,.08);color:#fff}
+#tabs a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:600}
 
 /* Giriş alanı */
 .hero{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#fff;padding-block:44px 52px}
@@ -209,8 +209,8 @@ a.go:hover{filter:brightness(1.08)}
 .brand-mark{position:relative;transition:transform .3s}
 .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
 @keyframes sweep{to{transform:translateX(120%)}}
-#tabs button{transition:background .2s,color .2s,transform .15s}
-#tabs button:hover{transform:translateY(-1px)}
+#tabs a{text-decoration:none;display:block;transition:background .2s,color .2s,transform .15s}
+#tabs a:hover{transform:translateY(-1px)}
 a.go{position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s}
 a.go:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(29,95,209,.35);filter:none}
 a.go::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}

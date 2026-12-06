@@ -444,7 +444,7 @@
   }
 
   function showTab(name) {
-    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'));
+    document.querySelectorAll('[data-tab]').forEach((b) => { const aktif = b.dataset.tab === name; if (b.tagName === 'A') { if (aktif) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } else b.setAttribute('aria-pressed', aktif ? 'true' : 'false'); });
     TABS.forEach((t) => { $('tab-' + t).hidden = t !== name; });
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
     if (name === 'arsiv' && state.arsiv === null) arsivYukle();
@@ -502,7 +502,13 @@
     $('filter-form').addEventListener('submit', (e) => { e.preventDefault(); renderTum(); const o = $('tum-ozet'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('filter-form').addEventListener('reset', () => setTimeout(renderTum, 0));
     $('q-arsiv').addEventListener('input', renderArsiv);
-    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', (e) => {
+      // Bağlantılarda orta tuş, Ctrl/Cmd/Shift tıklaması tarayıcıya bırakılır (yeni sekmede açılır).
+      if (b.tagName === 'A' && (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
+      e.preventDefault();
+      showTab(b.dataset.tab);
+    }));
+    window.addEventListener('hashchange', () => { const x = (location.hash || '').replace('#', ''); if (TABS.includes(x)) showTab(x); });
 
     renderHepsi();
     const h = (location.hash || '').replace('#', '');
