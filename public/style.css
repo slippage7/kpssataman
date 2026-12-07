@@ -461,3 +461,5 @@ a.go:hover::before{transform:translateX(120%)}
   .stats{gap:0}
   .stat-value{font-size:24px}
 }
+
+:root.yeniden-ciz .card,:root.yeniden-ciz .stat{animation:none!important}

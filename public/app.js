@@ -614,8 +614,15 @@
     if (!window.KPSSEk) return;
     fetchJson('api/ek-bilgi', 25000).then((d) => {
       if (!d || !Array.isArray(d.kayitlar) || !d.kayitlar.length) return;
-      state.ilanlar = window.KPSSEk.uygula(state.ilanlar, d.kayitlar, d.kaynak);
+      const yeni = window.KPSSEk.uygula(state.ilanlar, d.kayitlar, d.kaynak);
+      if (!yeni.some((x, n) => x !== state.ilanlar[n])) return; // değişen yoksa yeniden çizme
+      state.ilanlar = yeni;
+      // Kartlar zaten görünüyor: yeniden çizerken giriş animasyonunu oynatma, kaydırma yeri korunsun.
+      const kok = document.documentElement, y = window.scrollY;
+      kok.classList.add('yeniden-ciz');
       renderHepsi();
+      window.scrollTo(0, y);
+      setTimeout(() => kok.classList.remove('yeniden-ciz'), 100);
     }).catch(() => {});
   }
 
