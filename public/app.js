@@ -86,16 +86,17 @@
     olgu('Kadro', i.kadro);
     olgu('Kontenjan', Number.isInteger(i.kontenjan) ? String(i.kontenjan) : null);
     const ogr = (i.ogrenim && i.ogrenim.length) ? i.ogrenim : i.ogrenimMetin;
-    olgu('Öğrenim', ogr && ogr.length ? ogr.map((l) => LEVELS[l] || l).join(' / ') + (i.ogrenim && i.ogrenim.length ? '' : ' (ilan metninde geçen)') : null);
+    olgu('Öğrenim', ogr && ogr.length ? ogr.map((l) => LEVELS[l] || l).join(' / ') + (i.ogrenim && i.ogrenim.length ? '' : i.ekKaynak ? ' (' + i.ekKaynak.ad + ')' : ' (ilan metninde geçen)') : null);
     const pt = i.puanTuru || (i.ptMetin && i.ptMetin.length ? i.ptMetin.join(' / ') : null);
     olgu('Puan', [pt, typeof i.tabanPuan === 'number' ? 'taban ' + fmtPuan(i.tabanPuan) : null].filter(Boolean).join(' · ') || null);
+    olgu('KPSS', i.kpssNotu);
     olgu('Başvuru başlangıcı', bas);
     if (!bas) olgu('Yayım tarihi', yay);
     if (son) olgu('Son başvuru', son + (d === null ? '' : d < 0 ? ' (süresi doldu)' : d === 0 ? ' (son gün bugün)' : ' (' + d + ' gün kaldı)'), d !== null && d >= 0 && d <= 3 ? 'urgent' : null);
     else if (gerekli) olgu('Son başvuru', 'Resmi ilandan doğrulayın');
     if (olgular.childNodes.length) c.appendChild(olgular);
 
-    if (gerekli && !i.sartlar) {
+    if (gerekli && !i.sartlar && !i.ekKaynak) {
       const eksikNot = i._detay === 'yukleniyor' ? 'Başvuru şartları ilan sayfasından okunuyor…'
         : i.kaynak === 'iskur' ? 'Öğrenim ve diğer şartlar İŞKUR ilan sayfasında yer alır. Resmi sayfadan ilan numarasıyla arayın.'
         : 'Başvuru şartları (öğrenim, puan, kontenjan, tarih) bu tarayıcıdan okunamadı. “Resmi İlanı Gör” ile ilan sayfasında inceleyin.';
