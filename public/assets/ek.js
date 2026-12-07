@@ -52,7 +52,7 @@
       if (!r) return a;
       const b = { ...a }, alanlar = [];
       if (!Number.isInteger(b.kontenjan) && Number.isInteger(r.kontenjan)) { b.kontenjan = r.kontenjan; alanlar.push('kontenjan'); }
-      if (!b.il && r.il && !/[,/]|\bve\b/i.test(r.il) && r.il.length < 20) { b.il = r.il; alanlar.push('il'); }
+      if (!b.il && r.il && !/[,/]|\bve\b|türkiye|geneli|taşra/i.test(r.il) && r.il.length < 20) { b.il = r.il; alanlar.push('il'); }
       if (!b.sonBasvuru && r.sonBasvuru) { b.sonBasvuru = r.sonBasvuru; alanlar.push('son başvuru'); }
       if (!(b.ogrenim && b.ogrenim.length) && !(b.ogrenimMetin && b.ogrenimMetin.length) && r.ogrenim && r.ogrenim.length) { b.ogrenimMetin = r.ogrenim; b.ogrenimAciklama = r.ogrenimMetin; alanlar.push('öğrenim'); }
       if (!b.puanTuru && !(b.ptMetin && b.ptMetin.length) && r.puanTuru) { b.ptMetin = [r.puanTuru]; alanlar.push('KPSS puan türü'); }
