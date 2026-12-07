@@ -144,6 +144,13 @@
     const alt = el('div', 'card-foot');
     const z = fmtZaman(i.sonKontrol);
     alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
+    if (i.ekKaynak) {
+      const n = el('span', 'trace', 'Eksik bilgiler (' + i.ekKaynak.alanlar.join(', ') + ') ');
+      const l = el('a', '', i.ekKaynak.ad + "'ndan");
+      l.href = i.ekKaynak.url; l.target = '_blank'; l.rel = 'noopener noreferrer';
+      n.appendChild(l); n.appendChild(document.createTextNode(' alındı; resmî ilandan doğrulayın.'));
+      alt.appendChild(n);
+    }
     const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
     a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
     alt.appendChild(a);
@@ -591,11 +598,23 @@
       $('updated').textContent = (b || k) ? 'Son güncelleme: ' + (b || k) : '';
       illeriDoldur(); durumBandi(d); renderHepsi();
       detaylariYukle();
+      ekBilgiYukle();
     }).catch(() => {
       state.yuklendi = true;
       $('status').textContent = 'İlan listesi yüklenemedi. Güncel duyurular için ilgili kurumların resmi internet sitelerini ziyaret edebilirsiniz.';
       renderHepsi();
     });
+  }
+
+  /* ---------- Ek bilgi (Kamu İlan Takvimi, izinle) ---------- */
+  // Resmî kaynaktan okunamayan alanlar, güvenle eşleşen kayıtlardan tamamlanır. Başarısız olursa sayfa aynen kalır.
+  function ekBilgiYukle() {
+    if (!window.KPSSEk) return;
+    fetchJson('api/ek-bilgi', 25000).then((d) => {
+      if (!d || !Array.isArray(d.kayitlar) || !d.kayitlar.length) return;
+      state.ilanlar = window.KPSSEk.uygula(state.ilanlar, d.kayitlar, d.kaynak);
+      renderHepsi();
+    }).catch(() => {});
   }
 
   /* ---------- Kariyer Kapısı ilan ayrıntıları (ziyaretçinin kendi tarayıcısından) ---------- */

@@ -191,3 +191,26 @@ test('SBB Kamu İlanları: liste sayfası yıl çıkarımıyla okunur', async ()
   assert.equal(r[0].kategori, 'isci');
   assert.throws(() => parseKamuIlanSBB('<html></html>'));
 });
+
+test('Kamu İlan Takvimi: kart çözümleme ve tutucu eşleştirme', async () => {
+  const { parseTakvim } = await import('../scripts/lib/takvim.mjs');
+  const { createRequire } = await import('node:module');
+  const Ek = createRequire(import.meta.url)('../public/assets/ek.js');
+  const kart = `<article class="job-news-card" data-job-id="1"><a class="job-news-card__media" href="/ilanlar/konak-40-beden-iscisi-2026"><div class="job-news-card__badges"><span class="job-location-badge"><i class="bi bi-geo-alt-fill me-1"></i> &#x130;zmir</span></div></a><div class="job-news-card__body"><div class="job-news-card__institution"><i class="bi bi-building me-1"></i><span>&#x130;zmir Konak Belediye Ba&#x15F;kanl&#x131;&#x11F;&#x131;</span></div><h3 class="job-news-card__title"><a href="/ilanlar/konak-40-beden-iscisi-2026">Konak 40 Beden &#x130;&#x15F;&#xE7;isi Al&#x131;m&#x131;</a></h3><div class="job-news-card__tags"><span class="job-meta-tag primary"><i class="bi bi-person-fill me-1"></i> 40 Ki&#x15F;i</span><span class="job-meta-tag"><i class="bi bi-mortarboard-fill me-1"></i> &#x130;lk&#xF6;&#x11F;retim ve Lise</span><span class="job-meta-tag warning"><i class="bi bi-award-fill me-1"></i> KPSS P3</span></div></div><div class="job-news-card__footer"><strong class="deadline-date">7 Aral&#x131;k 2026</strong></div></article>`;
+  const k = parseTakvim(kart);
+  assert.equal(k.length, 1);
+  assert.equal(k[0].kontenjan, 40);
+  assert.equal(k[0].sonBasvuru, '2026-12-07');
+  assert.equal(k[0].puanTuru, 'P3');
+  assert.deepEqual(k[0].ogrenim, ['orta']);
+  const ilan = (x) => ({ kurum: 'İzmir Konak Belediyebaşkanlığı', baslik: 'İZMİR KONAK BELEDİYEBAŞKANLIĞI – Beden İşçisi (Genel)', kadro: 'Beden İşçisi (Genel)', kontenjan: 40, sonBasvuru: '2026-12-07', ...x });
+  const [a] = Ek.uygula([ilan({ kontenjan: null, il: null })], k);
+  assert.equal(a.kontenjan, 40); assert.equal(a.il, 'İzmir'); assert.deepEqual(a.ptMetin, ['P3']); assert.deepEqual(a.ogrenimMetin, ['orta']);
+  assert.equal(a.ekKaynak.ad, 'Kamu İlan Takvimi');
+  assert.equal(a.ogrenim, undefined, 'metinden gelen bilgi kesin alana yazılmaz');
+  // Çelişen tarih: eşleşme yok
+  assert.equal(Ek.uygula([ilan({ sonBasvuru: '2026-12-20' })], k)[0].ekKaynak, undefined);
+  // İki ilan aynı kayda düşerse belirsizlik: ikisi de kontenjan tutmuyorsa eklenmez
+  const iki = Ek.uygula([ilan({ kontenjan: null, baslik: 'X Beden İşçisi' }), ilan({ kontenjan: null, baslik: 'Y Beden İşçisi' })], k);
+  assert.equal(iki.filter((x) => x.ekKaynak).length, 0);
+});

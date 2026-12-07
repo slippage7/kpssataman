@@ -1,0 +1,66 @@
+// Ek bilgi eşleştirme: resmî kaynaktan okunamayan alanlar, izinle kullanılan Kamu İlan Takvimi kayıtlarından tamamlanır.
+// Eşleşme tutucudur: kurum adı uyuşmalı, tarih ve kontenjan çelişmemeli, eşleşme tek olmalıdır. Emin olunamazsa hiçbir şey eklenmez.
+(function (root, fabrika) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrika();
+  else root.KPSSEk = fabrika();
+})(typeof self !== 'undefined' ? self : this, function () {
+  const kucuk = (s) => String(s == null ? '' : s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr');
+  const GENEL = /genel müdürlüğü|başkanlığı|rektörlüğü|müdürlüğü|belediye başkanlığı|bakanlığı|a\.ş\.|\(.*?\)/g;
+  const sadelestir = (s) => kucuk(s).replace(GENEL, ' ').replace(/[^a-z0-9çğıöşü]/g, '');
+  const kelimeler = (s) => kucuk(s).replace(/[^a-z0-9çğıöşü\s]/g, ' ').split(/\s+/).filter((k) => k.length >= 4);
+  const DURAK = new Set(['alım', 'alımı', 'alacak', 'personel', 'ilanı', 'sözleşmeli', 'sürekli', 'adet', 'kişi', '2026', '2027']);
+
+  function kurumEsles(a, r) {
+    const x = sadelestir(a.kurum), y = sadelestir(r.kurum);
+    if (x.length < 6 || y.length < 6) return false;
+    return x === y || x.includes(y) || y.includes(x);
+  }
+  function baslikOrtak(a, r) {
+    const A = new Set(kelimeler([a.baslik, a.kadro].join(' ')).filter((k) => !DURAK.has(k)));
+    return kelimeler(r.baslik).filter((k) => !DURAK.has(k) && [...A].some((z) => z.startsWith(k.slice(0, 5)) || k.startsWith(z.slice(0, 5)))).length;
+  }
+
+  function esle(ilanlar, kayitlar) {
+    const secim = new Map(); // ilan indeksi -> kayıt
+    ilanlar.forEach((a, i) => {
+      let adaylar = kayitlar.filter((r) => kurumEsles(a, r)
+        && !(a.sonBasvuru && r.sonBasvuru && a.sonBasvuru !== r.sonBasvuru)
+        && !(Number.isInteger(a.kontenjan) && Number.isInteger(r.kontenjan) && a.kontenjan !== r.kontenjan));
+      if (adaylar.length > 1) {
+        const dar = adaylar.filter((r) => (Number.isInteger(a.kontenjan) && a.kontenjan === r.kontenjan) || baslikOrtak(a, r) > 0);
+        adaylar = dar;
+      }
+      if (adaylar.length === 1) secim.set(i, adaylar[0]);
+    });
+    // Bir kayıt birden çok ilana düşüyorsa yalnızca kontenjanı birebir tutanlar kalır; yine de birden çoksa hiçbiri.
+    const sayac = new Map();
+    secim.forEach((r) => sayac.set(r, (sayac.get(r) || 0) + 1));
+    secim.forEach((r, i) => {
+      if (sayac.get(r) > 1) {
+        const tutan = [...secim].filter(([, q]) => q === r).filter(([j]) => Number.isInteger(ilanlar[j].kontenjan) && ilanlar[j].kontenjan === r.kontenjan);
+        if (!(tutan.length === 1 && tutan[0][0] === i)) secim.delete(i);
+      }
+    });
+    return secim;
+  }
+
+  // İlanları kopyalar, eksik alanları tamamlar ve hangi alanların nereden geldiğini işaretler.
+  function uygula(ilanlar, kayitlar, kaynak) {
+    const secim = esle(ilanlar, kayitlar || []);
+    return ilanlar.map((a, i) => {
+      const r = secim.get(i);
+      if (!r) return a;
+      const b = { ...a }, alanlar = [];
+      if (!Number.isInteger(b.kontenjan) && Number.isInteger(r.kontenjan)) { b.kontenjan = r.kontenjan; alanlar.push('kontenjan'); }
+      if (!b.il && r.il && !/[,/]|\bve\b/i.test(r.il) && r.il.length < 20) { b.il = r.il; alanlar.push('il'); }
+      if (!b.sonBasvuru && r.sonBasvuru) { b.sonBasvuru = r.sonBasvuru; alanlar.push('son başvuru'); }
+      if (!(b.ogrenim && b.ogrenim.length) && !(b.ogrenimMetin && b.ogrenimMetin.length) && r.ogrenim && r.ogrenim.length) { b.ogrenimMetin = r.ogrenim; b.ogrenimAciklama = r.ogrenimMetin; alanlar.push('öğrenim'); }
+      if (!b.puanTuru && !(b.ptMetin && b.ptMetin.length) && r.puanTuru) { b.ptMetin = [r.puanTuru]; alanlar.push('KPSS puan türü'); }
+      if (r.kpssGerekmiyor && !b.kpssNotu) { b.kpssNotu = 'KPSS şartı yok'; alanlar.push('KPSS'); }
+      if (!alanlar.length) return a;
+      b.ekKaynak = { ad: (kaynak && kaynak.ad) || 'Kamu İlan Takvimi', url: r.url, alanlar };
+      return b;
+    });
+  }
+  return { esle, uygula, kurumEsles, sadelestir };
+});
