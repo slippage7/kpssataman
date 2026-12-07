@@ -41,6 +41,26 @@
         if (!(tutan.length === 1 && tutan[0][0] === i)) secim.delete(i);
       }
     });
+    // Kaynak, birleşik bir ilanı (ör. "4 Engelli ve Eski Hükümlü İşçi") bizde ayrı ilanlar olarak vermiş olabilir.
+    // Aynı kurumda, kadro sözcüklerinin tamamı başlıkta geçen ve kontenjanları toplamı kaydın kontenjanına eşit olan ilanlar birlikte eşlenir.
+    const kadroTamam = (a, r) => {
+      const k = kelimeler(a.kadro).filter((w) => !DURAK.has(w));
+      const b = kucuk(r.baslik);
+      return k.length > 0 && k.every((w) => b.includes(w.slice(0, 5)));
+    };
+    const grup = new Map();
+    ilanlar.forEach((a, i) => {
+      if (secim.has(i) || !Number.isInteger(a.kontenjan) || !a.kadro) return;
+      const adaylar = kayitlar.filter((r) => kurumEsles(a, r) && Number.isInteger(r.kontenjan)
+        && !(a.sonBasvuru && r.sonBasvuru && a.sonBasvuru !== r.sonBasvuru) && kadroTamam(a, r));
+      if (adaylar.length !== 1) return;
+      if (!grup.has(adaylar[0])) grup.set(adaylar[0], []);
+      grup.get(adaylar[0]).push(i);
+    });
+    grup.forEach((idx, r) => {
+      const kullanilmis = [...secim.values()].includes(r);
+      if (!kullanilmis && idx.length > 1 && idx.reduce((t, i) => t + ilanlar[i].kontenjan, 0) === r.kontenjan) idx.forEach((i) => secim.set(i, r));
+    });
     return secim;
   }
 

@@ -214,3 +214,15 @@ test('Kamu İlan Takvimi: kart çözümleme ve tutucu eşleştirme', async () =>
   const iki = Ek.uygula([ilan({ kontenjan: null, baslik: 'X Beden İşçisi' }), ilan({ kontenjan: null, baslik: 'Y Beden İşçisi' })], k);
   assert.equal(iki.filter((x) => x.ekKaynak).length, 0);
 });
+
+test('Ek bilgi: birleşik ilan, ayrı SBB ilanlarına kontenjan toplamıyla eşlenir', async () => {
+  const { createRequire } = await import('node:module');
+  const Ek = createRequire(import.meta.url)('../public/assets/ek.js');
+  const k = [{ url: 'u', baslik: 'Et ve Süt Kurumu 4 Engelli ve Eski Hükümlü İşçi Alımı', kurum: 'Et ve Süt Kurumu Genel Müdürlüğü', il: 'Erzincan, Van', kontenjan: 4, ogrenim: ['orta'], ogrenimMetin: 'En az ortaöğretim', kpssGerekmiyor: false, sonBasvuru: '2026-12-07' }];
+  const a = (kadro, n) => ({ kurum: 'ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ', baslik: 'ET VE SÜT KURUMU – ' + kadro, kadro, kontenjan: n, sonBasvuru: '2026-12-07' });
+  const r = Ek.uygula([a('ENGELLİ İŞÇİ', 2), a('ESKİ HüKüMLÜ İŞÇİ', 2)], k);
+  assert.equal(r.filter((x) => x.ekKaynak).length, 2);
+  assert.deepEqual(r[0].ogrenimMetin, ['orta']);
+  // Toplam tutmuyorsa eşlenmez
+  assert.equal(Ek.uygula([a('ENGELLİ İŞÇİ', 2), a('ESKİ HüKüMLÜ İŞÇİ', 1)], k).filter((x) => x.ekKaynak).length, 0);
+});

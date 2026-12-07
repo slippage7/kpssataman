@@ -99,6 +99,7 @@
     if (gerekli && !i.sartlar && !i.ekKaynak) {
       const eksikNot = i._detay === 'yukleniyor' ? 'Başvuru şartları ilan sayfasından okunuyor…'
         : i.kaynak === 'iskur' ? 'Öğrenim ve diğer şartlar İŞKUR ilan sayfasında yer alır. Resmi sayfadan ilan numarasıyla arayın.'
+        : i.kaynak === 'kamuilan' ? 'SBB listesi başvuru şartlarını vermiyor ve ek kaynakta bu ilan için güvenle eşleşen bir kayıt bulunamadı. Şartları “Resmi İlanı Gör” ile ilan sayfasında inceleyin.'
         : 'Başvuru şartları (öğrenim, puan, kontenjan, tarih) bu tarayıcıdan okunamadı. “Resmi İlanı Gör” ile ilan sayfasında inceleyin.';
       c.appendChild(el('p', 'note-missing', eksikNot));
     }
