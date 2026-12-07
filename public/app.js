@@ -148,7 +148,7 @@
     alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
     if (i.ekKaynak) {
       const n = el('span', 'trace', 'Eksik bilgiler (' + i.ekKaynak.alanlar.join(', ') + ') ');
-      const l = el('a', '', i.ekKaynak.ad + "'ndan");
+      const l = el('a', '', i.ekKaynak.ad + "'nden");
       l.href = i.ekKaynak.url; l.target = '_blank'; l.rel = 'noopener noreferrer';
       n.appendChild(l); n.appendChild(document.createTextNode(' alındı; resmî ilandan doğrulayın.'));
       alt.appendChild(n);
@@ -623,6 +623,8 @@
       renderHepsi();
       window.scrollTo(0, y);
       setTimeout(() => kok.classList.remove('yeniden-ciz'), 100);
+      const n = yeni.filter((x) => x.ekKaynak).length, dd = $('detay-durum');
+      if (dd && !dd.textContent) dd.textContent = n + ' ilanın eksik bilgisi ' + ((d.kaynak && d.kaynak.ad) || 'ek kaynak') + "'nden tamamlandı.";
     }).catch(() => {});
   }
 

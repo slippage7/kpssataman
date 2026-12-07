@@ -64,6 +64,16 @@
     return secim;
   }
 
+  // Kaydın puan türleri: çözümlenmiş alan ya da KPSS metni ("KPSSP3", "P3 / P93"). "P1,2,3" gibi kısmi listeler alınmaz.
+  function puanlar(r) {
+    const metin = String(r.kpssMetin || '').replace(/KPSS/gi, ' ');
+    const bulunan = [];
+    let m; const re = /\bP\s?(\d{1,3})(?![\d,])/gi;
+    while ((m = re.exec(metin))) { const t = 'P' + m[1]; if (!bulunan.includes(t)) bulunan.push(t); }
+    if (!bulunan.length && r.puanTuru) bulunan.push(r.puanTuru);
+    return bulunan;
+  }
+
   // İlanları kopyalar, eksik alanları tamamlar ve hangi alanların nereden geldiğini işaretler.
   function uygula(ilanlar, kayitlar, kaynak) {
     const secim = esle(ilanlar, kayitlar || []);
@@ -75,7 +85,10 @@
       if (!b.il && r.il && !/[,/]|\bve\b|türkiye|geneli|taşra/i.test(r.il) && r.il.length < 20) { b.il = r.il; alanlar.push('il'); }
       if (!b.sonBasvuru && r.sonBasvuru) { b.sonBasvuru = r.sonBasvuru; alanlar.push('son başvuru'); }
       if (!(b.ogrenim && b.ogrenim.length) && !(b.ogrenimMetin && b.ogrenimMetin.length) && r.ogrenim && r.ogrenim.length) { b.ogrenimMetin = r.ogrenim; b.ogrenimAciklama = r.ogrenimMetin; alanlar.push('öğrenim'); }
-      if (!b.puanTuru && !(b.ptMetin && b.ptMetin.length) && r.puanTuru) { b.ptMetin = [r.puanTuru]; alanlar.push('KPSS puan türü'); }
+      if (!b.puanTuru && !(b.ptMetin && b.ptMetin.length)) {
+        const pt = puanlar(r);
+        if (pt.length) { b.ptMetin = pt; alanlar.push('KPSS puan türü'); }
+      }
       if (r.kpssGerekmiyor && !b.kpssNotu) { b.kpssNotu = 'KPSS şartı yok'; alanlar.push('KPSS'); }
       if (!alanlar.length) return a;
       b.ekKaynak = { ad: (kaynak && kaynak.ad) || 'Kamu İlan Takvimi', url: r.url, alanlar };

@@ -226,3 +226,13 @@ test('Ek bilgi: birleşik ilan, ayrı SBB ilanlarına kontenjan toplamıyla eşl
   // Toplam tutmuyorsa eşlenmez
   assert.equal(Ek.uygula([a('ENGELLİ İŞÇİ', 2), a('ESKİ HüKüMLÜ İŞÇİ', 1)], k).filter((x) => x.ekKaynak).length, 0);
 });
+
+test('Ek bilgi: KPSS metninden puan türü çıkarılır, kısmi liste alınmaz', async () => {
+  const { createRequire } = await import('node:module');
+  const Ek = createRequire(import.meta.url)('../public/assets/ek.js');
+  const rec = (kpssMetin) => [{ url: 'u', baslik: 'x', kurum: 'Elazığ İl Özel İdaresi', kontenjan: 3, ogrenim: ['lisans'], kpssMetin, puanTuru: null, sonBasvuru: '2026-12-09' }];
+  const ilan = [{ kurum: 'ELAZIĞ İL ÖZEL İDARESİ', baslik: 'ELAZIĞ İL ÖZEL İDARESİ – 3 SÖZLEŞMELİ PERSONEL', kadro: 'SÖZLEŞMELİ PERSONEL', kontenjan: 3, sonBasvuru: '2026-12-09' }];
+  assert.deepEqual(Ek.uygula(ilan, rec('P3'))[0].ptMetin, ['P3']);
+  assert.deepEqual(Ek.uygula(ilan, rec('KPSS P3 / P93 / P94'))[0].ptMetin, ['P3', 'P93', 'P94']);
+  assert.equal(Ek.uygula(ilan, rec('P1,2,3,4,14 vs.'))[0].ptMetin, undefined);
+});
