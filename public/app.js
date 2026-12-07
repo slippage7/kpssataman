@@ -536,7 +536,7 @@
     const sel = $('f-il');
     if (sel.options.length > 1) return;
     // Türkiye'nin 81 ilinin tamamı sorgu formundaki listeden alınır.
-    Array.from($('il').options).filter((o) => o.value).forEach((o) => { const x = el('option', null, o.textContent); x.value = o.value; sel.appendChild(x); });
+    Array.from($('il').children).forEach((n) => { if (n.value === '') return; sel.appendChild(n.cloneNode(true)); });
   }
 
   function init() {
