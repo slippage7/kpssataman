@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,
+                                       initial-scale=1.0" />
+    <link href="/lib/bootstrap/dist/css/bootstrap.min.46ein0sx1k.css" rel="stylesheet" />
+    <style>
+        body,
+        html {
+            height: 100%;
+        }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-756JYX7QPN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-756JYX7QPN');
+    </script>
+</head>
+
+<body>
+    <div class="col-md-12 text-center">
+        <img class="img-fluid" src="/img/error.uo0m5k43l8.png" style="width:100px;height:100px;">
+    </div>
+    <div class="col-md-12 text-center">
+        <p>
+            Bir hata alındı. Lütfen daha sonra tekrar deneyiniz.
+        </p>
+    </div>
+    <div class="col-md-12 text-center">
+        <a href="/isealim">Anasayfaya dön</a>
+    </div>
+</body>
+
+</html>
