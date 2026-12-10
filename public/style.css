@@ -485,3 +485,32 @@ a.go.go-alt{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.
 .quick .q-n{font-size:12px;font-weight:700;background:rgba(127,127,127,.18);border-radius:999px;padding:1px 8px}
 .quick button[aria-pressed=true] .q-n{background:rgba(255,255,255,.25)}
 @media (max-width:520px){.quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.quick button{white-space:nowrap;flex:0 0 auto}}
+
+/* Kompakt ilan kartı */
+.card{padding:14px 16px;gap:8px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card-head h3{font-size:16px;line-height:1.3;flex:1;min-width:0}
+.card-head .badge{flex:0 0 auto;white-space:nowrap}
+.card-org{font-size:13.5px;margin-top:-4px}
+.facts{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px 14px;padding:8px 0}
+.facts dt{font-size:10.5px}
+.facts dd{font-size:14px;margin-top:1px}
+.badges{gap:5px}
+.badge{font-size:12px;padding:2px 9px}
+.reasons{font-size:13.5px}
+.reasons ul{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.reasons li{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:4px 9px;line-height:1.35}
+.reasons li.reason-ok{border-color:transparent;background:var(--ok-bg)}
+.reasons li.reason-eksik{border-color:transparent;background:var(--warn-bg)}
+.reasons li.reason-ret{border-color:transparent;background:var(--bad-bg)}
+.card-foot{gap:8px}
+.card-foot a.go{padding:8px 14px;font-size:14px}
+@media (max-width:520px){
+  .card-head{flex-direction:column;gap:6px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:520px){
+  a.go.go-alt{margin-left:0}
+  .card-foot a.go{min-height:42px}
+}

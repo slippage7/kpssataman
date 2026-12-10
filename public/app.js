@@ -69,7 +69,10 @@
     const c = el('article', 'card');
     c.style.setProperty('--i', Math.min(secenek.sira || 0, 12));
     if (sonuc) c.classList.add('card-' + DURUM[sonuc.durum].sinif);
-    c.appendChild(el('h3', null, i.baslik || 'İlan'));
+    const baslikSatiri = el('div', 'card-head');
+    baslikSatiri.appendChild(el('h3', null, i.baslik || 'İlan'));
+    if (sonuc) baslikSatiri.appendChild(el('span', 'badge ' + DURUM[sonuc.durum].sinif, DURUM[sonuc.durum].etiket));
+    c.appendChild(baslikSatiri);
 
     const kurum = [i.kurum, i.birim].filter(Boolean).join(' · ');
     if (kurum) c.appendChild(el('p', 'card-org', kurum));
@@ -92,7 +95,7 @@
     const pt = i.puanTuru || (i.ptMetin && i.ptMetin.length ? i.ptMetin.join(' / ') : null);
     olgu('Puan', [pt, typeof i.tabanPuan === 'number' ? 'taban ' + fmtPuan(i.tabanPuan) : null].filter(Boolean).join(' · ') || null);
     olgu('KPSS', i.kpssNotu);
-    olgu('Başvuru başlangıcı', bas);
+    olgu('Başlangıç', bas);
     if (!bas) olgu('Yayım tarihi', yay);
     if (son) olgu('Son başvuru', son + (d === null ? '' : d < 0 ? ' (süresi doldu)' : d === 0 ? ' (son gün bugün)' : ' (' + d + ' gün kaldı)'), d !== null && d >= 0 && d <= 3 ? 'urgent' : null);
     else if (gerekli) olgu('Son başvuru', 'Resmi ilandan doğrulayın');
@@ -116,7 +119,6 @@
     (i.kaynaklar && i.kaynaklar.length ? i.kaynaklar : [i.kaynak]).forEach((k) => b.appendChild(el('span', 'badge', kaynakAdi(k))));
     if (i.kategori && KATEGORI[i.kategori] && i.kategori !== 'diger') b.appendChild(el('span', 'badge', KATEGORI[i.kategori]));
     if (secenek.arsivNedeni) b.appendChild(el('span', 'badge warn', 'Arşiv nedeni: ' + secenek.arsivNedeni));
-    if (sonuc) b.appendChild(el('span', 'badge ' + DURUM[sonuc.durum].sinif, DURUM[sonuc.durum].etiket));
     c.appendChild(b);
 
     if (sonuc) {
@@ -138,7 +140,7 @@
       if (grupla) {
         const li = el('li', 'reason-eksik');
         li.appendChild(el('b', null, 'Kontrol edin: '));
-        li.appendChild(document.createTextNode('Şu şartlar kaynaktan otomatik okunamadı: ' + eksikler.map((n) => konuBul(n.m).toLocaleLowerCase('tr')).join(', ') + '. Resmi ilan metninden doğrulayın.'));
+        li.appendChild(document.createTextNode('Okunamadı: ' + eksikler.map((n) => konuBul(n.m).toLocaleLowerCase('tr')).join(', ') + '.'));
         ul.appendChild(li);
       }
       det.appendChild(ul);
@@ -147,12 +149,13 @@
 
     const alt = el('div', 'card-foot');
     const z = fmtZaman(i.sonKontrol);
-    alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
+    alt.appendChild(el('span', 'trace', (z ? 'Son kontrol: ' + z : '')));
     if (i.ekKaynak) {
-      const n = el('span', 'trace', 'Eksik bilgiler (' + i.ekKaynak.alanlar.join(', ') + ') ');
-      const l = el('a', '', i.ekKaynak.ad + "'nden");
+      const n = el('span', 'trace', '');
+      const l = el('a', '', i.ekKaynak.ad);
       l.href = i.ekKaynak.url; l.target = '_blank'; l.rel = 'noopener noreferrer';
-      n.appendChild(l); n.appendChild(document.createTextNode(' alındı; resmî ilandan doğrulayın.'));
+      n.appendChild(document.createTextNode('Ek bilgi (' + i.ekKaynak.alanlar.join(', ') + '): ')); n.appendChild(l);
+      n.title = 'Resmî ilandan doğrulayın.';
       alt.appendChild(n);
     }
     const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
