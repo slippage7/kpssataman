@@ -18,7 +18,7 @@
   const kaynakAdi = (id) => { const s = SOURCES.find((x) => x.id === id); return s ? s.ad : id === 'manuel' ? 'Elle eklendi' : id || 'Kaynak'; };
 
   const state = {
-    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', anahtar: '', ilBelirsiz: false, hepsi: false,
+    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', anahtar: '', hepsi: false,
     ilanlar: [], arsiv: null, kaynaklar: [], meta: {}, yuklendi: false,
   };
   const $ = (id) => document.getElementById(id);
@@ -270,7 +270,7 @@
     if (!b) return 'belirsiz';
     return b.iller.some((x) => M.norm(x) === M.norm(il)) ? 'evet' : 'hayir';
   }
-  const ilGorunur = (i) => { const d = ilDurumu(i); return d === 'evet' || (d === 'belirsiz' && state.ilBelirsiz); };
+  const ilGorunur = (i) => { const d = ilDurumu(i); return d === 'evet' || d === 'belirsiz'; };
 
   function ozetYaz(o) {
     const n = $('finder-result'); if (!n) return;
@@ -338,14 +338,14 @@
     const havuz = aramaSuz(tumHavuz.filter(ilGorunur));
     const ilDisi = tumHavuz.length - tumHavuz.filter(ilGorunur).length;
     if (!havuz.length && aramaVar) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.'); return; }
-    if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor.' + (tumHavuz.some((i) => ilDurumu(i) === 'belirsiz') ? ' İli belirtilmemiş ilanlar için “İli belirtilmemiş ilanları da göster” kutusunu işaretleyebilirsiniz.' : '') : VERI_YOK()); return; }
+    if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor.' + (tumHavuz.some((i) => ilDurumu(i) === 'belirsiz') ? ' ' : '') : VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
     sonuclar.forEach((r) => grup[r.sonuc.durum].push(r));
     ozetYaz({ uygun: grup.uygun.length, kontrol: grup.kontrol.length, degil: grup.uygunDegil.length });
     if (state.il) {
       const belirsizSayi = tumHavuz.filter((i) => ilDurumu(i) === 'belirsiz').length;
-      box.appendChild(el('p', 'hint', state.il + ' ili için listeleniyor. ' + (ilDisi - (state.ilBelirsiz ? 0 : belirsizSayi)) + ' ilan başka illerde.' + (belirsizSayi ? (state.ilBelirsiz ? ' İli belirtilmemiş ' + belirsizSayi + ' ilan da dahil edildi, kurumun ili farklı olabilir.' : ' İli belirtilmemiş ' + belirsizSayi + ' ilan gizlendi.') : '')));
+      box.appendChild(el('p', 'hint', state.il + ' ili için listeleniyor. ' + ilDisi + ' ilan başka illerde.' + (belirsizSayi ? ' Yeri belirtilmemiş veya ülke geneli ' + belirsizSayi + ' ilan da dahil edildi.' : '')));
     }
     if (aramaVar) box.appendChild(aramaNotu(havuz.length));
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
@@ -435,7 +435,7 @@
     const suz = (gevsek) => havuz.filter((i) => {
       if (sr && i.kaynak !== sr && !(i.kaynaklar || []).includes(sr)) return false;
       if (kt && i.kategori !== kt) return false;
-      if (il && ilDurumu(i, il) !== 'evet') return false;
+      if (il && ilDurumu(i, il) !== 'evet' && ilDurumu(i, il) !== 'belirsiz') return false;
       if (yeniMi && !(i.ilkGorulme && (new Date(bugun) - new Date(gunTR(i.ilkGorulme))) / 86400000 <= 3)) return false;
       if (yakinMi) { const d = kalan(i); if (d === null || d > 7) return false; }
       if (!aramaEsles(i, ara, gevsek)) return false;
@@ -464,7 +464,7 @@
     const gorunen = esles.length + belirsiz.length;
     const gizliIl = il ? havuz.filter((i) => ilDurumu(i, il) === 'belirsiz').length : 0;
     if (ozet) ozet.textContent = gorunen + ' ilan listeleniyor' + (filtreVar && gorunen ? ': ' + esles.length + ' ilanda ölçütler doğrulandı, ' + belirsiz.length + ' ilanın öğrenim veya puan bilgisi okunamadı.' : '.')
-      + (gizliIl ? ' İli belirtilmemiş ' + gizliIl + ' ilan, il seçtiğiniz için gizlendi.' : '');
+      + (gizliIl ? ' Yeri belirtilmemiş veya ülke geneli ' + gizliIl + ' ilan da dahil.' : '');
 
     if (!esles.length && !belirsiz.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Arama ifadesini kısaltmayı veya filtreleri gevşetmeyi deneyin. Kariyer Kapısı ilan başlıkları çoğu zaman kadro adını içermez, bu yüzden meslek adıyla aranınca sonuç çıkmayabilir.')); renderTarihsizNotu(box); return; }
     const grupBasligi = (baslik, aciklama) => { const h = el('div', 'group-title'); h.appendChild(el('h3', null, baslik)); h.appendChild(el('p', null, aciklama)); box.appendChild(h); };
@@ -628,7 +628,6 @@
     });
     $('il').addEventListener('change', function () { state.il = this.value; save(); renderUygun(); });
     $('anahtar').addEventListener('input', function () { state.anahtar = this.value; bekletUygun(); });
-    $('il-belirsiz').addEventListener('change', function () { state.ilBelirsiz = this.checked; renderUygun(); });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     const LV_PT = { lisans: 'P3', onlisans: 'P93', orta: 'P94' };
     $('f-level').addEventListener('change', function () { $('f-pt').value = LV_PT[this.value] || ''; });
