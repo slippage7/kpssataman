@@ -18,7 +18,7 @@
   const kaynakAdi = (id) => { const s = SOURCES.find((x) => x.id === id); return s ? s.ad : id === 'manuel' ? 'Elle eklendi' : id || 'Kaynak'; };
 
   const state = {
-    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', ilBelirsiz: false, hepsi: false,
+    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', anahtar: '', ilBelirsiz: false, hepsi: false,
     ilanlar: [], arsiv: null, kaynaklar: [], meta: {}, yuklendi: false,
   };
   const $ = (id) => document.getElementById(id);
@@ -286,10 +286,30 @@
     const box = $('list-uygun'); box.textContent = '';
     const p = profil();
     ozetYaz(null);
+    const ara = aramaHazirla(state.anahtar), aramaVar = ara.toks.length > 0;
+    // Anahtar kelime (kurum veya meslek): ilan listesini daraltır; puan girilmediyse yalnızca eşleşen ilanlar listelenir.
+    let benzer = false;
+    const aramaSuz = (liste) => {
+      if (!aramaVar) return liste;
+      let r = liste.filter((i) => aramaEsles(i, ara, false));
+      if (!r.length) { r = liste.filter((i) => aramaEsles(i, ara, true)); benzer = r.length > 0; }
+      return r;
+    };
+    const aramaNotu = (sayi) => (aramaVar ? el('p', 'hint', '“' + state.anahtar.trim() + '” için ' + sayi + ' ilan ' + (benzer ? 'benzer sonuç olarak gösteriliyor (birebir eşleşen ilan yok).' : 'bulundu.')) : null);
+    if (p.score === null && aramaVar) {
+      const bulunan = aramaSuz(aktifIlanlar().filter(ilGorunur)).sort(sonBasvuruSirasi);
+      if (state.score.trim()) ozetYaz({ hata: true });
+      if (!bulunan.length) { box.appendChild(el('div', 'empty', '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.')); return; }
+      box.appendChild(aramaNotu(bulunan.length));
+      box.appendChild(el('p', 'hint', 'Koşullara göre uygunluğu görmek için KPSS puanınızı girin.'));
+      bulunan.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
+      return;
+    }
     if (p.score === null) { ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
     const tumHavuz = aktifIlanlar();
-    const havuz = tumHavuz.filter(ilGorunur);
-    const ilDisi = tumHavuz.length - havuz.length;
+    const havuz = aramaSuz(tumHavuz.filter(ilGorunur));
+    const ilDisi = tumHavuz.length - tumHavuz.filter(ilGorunur).length;
+    if (!havuz.length && aramaVar) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.'); return; }
     if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor.' + (tumHavuz.some((i) => ilDurumu(i) === 'belirsiz') ? ' İli belirtilmemiş ilanlar için “İli belirtilmemiş ilanları da göster” kutusunu işaretleyebilirsiniz.' : '') : VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
@@ -299,6 +319,7 @@
       const belirsizSayi = tumHavuz.filter((i) => ilDurumu(i) === 'belirsiz').length;
       box.appendChild(el('p', 'hint', state.il + ' ili için listeleniyor. ' + (ilDisi - (state.ilBelirsiz ? 0 : belirsizSayi)) + ' ilan başka illerde.' + (belirsizSayi ? (state.ilBelirsiz ? ' İli belirtilmemiş ' + belirsizSayi + ' ilan da dahil edildi, kurumun ili farklı olabilir.' : ' İli belirtilmemiş ' + belirsizSayi + ' ilan gizlendi.') : '')));
     }
+    if (aramaVar) box.appendChild(aramaNotu(havuz.length));
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
     const bolumler = [
       ['uygun', 'Koşullar karşılanıyor', 'Bu ilanlarda öğrenim, puan türü, puan, bölüm ve nitelik şartlarının tamamı okunabildi ve sizinle uyuşuyor.'],
@@ -320,6 +341,8 @@
 
   /* ---------- Meslek / kadro araması ---------- */
   // Birbirine yakın meslek adları: aranan ifade bu gruplardan birine giriyorsa gruptaki tüm adlar aranır.
+  // Türkçe karakter yazılmadan da aranabilsin: ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u (hem aranan hem ilan metni).
+  const fold = (t) => t.replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u');
   const SINONIM = [
     ['büro', 'memur', 'sekreter', 'katip', 'ofis', 'veri hazırlama', 'kontrol işletmeni'],
     ['şoför', 'sürücü', 'araç', 'makam şoförü'],
@@ -336,20 +359,22 @@
     ['muhasebe', 'mali', 'maliye', 'bütçe', 'sayman', 'vergi', 'uzman yardımcısı'],
     ['pilot', 'havacılık', 'uçak'],
     ['uzman', 'uzman personel', 'alan uzmanı'],
-  ].map((g) => g.map((x) => M.norm(x)));
-  const DURAK = ['personel', 'personeli', 'alim', 'alimi', 'ilan', 'ilani', 'alacak', 'adet', 'sozlesmeli', 'surekli', 'kamu'].map(M.norm);
+  ].map((g) => g.map((x) => fold(M.norm(x))));
+  // Genel kurum sözcükleri tek başına eşleşme sayılmaz ("nüfus müdürlüğü" aranınca her müdürlük gelmesin).
+  const DURAK = ['personel', 'personeli', 'alim', 'alimi', 'ilan', 'ilani', 'alacak', 'adet', 'sozlesmeli', 'surekli', 'kamu',
+    'mudurlugu', 'mudurluk', 'belediye', 'belediyesi', 'baskanligi', 'baskanlik', 'bakanligi', 'bakanlik', 'genel', 'universitesi', 'kurumu', 'idaresi'].map((x) => fold(M.norm(x)));
   const govdeOf = (t) => t.length >= 7 ? t.slice(0, -2) : t.length >= 5 ? t.slice(0, -1) : t;
   function kelimeAdaylari(tok) {
     const grup = SINONIM.find((g) => g.some((w) => w.indexOf(' ') === -1 && w.length >= 3 && (tok === w || (tok.length >= 4 && (tok.indexOf(w) === 0 || w.indexOf(tok) === 0)))));
     return [...new Set([tok, ...(grup || [])])].map((c) => govdeOf(c));
   }
   function aramaHazirla(q) {
-    const toks = M.norm(q).split(' ').filter(Boolean);
+    const toks = fold(M.norm(q)).split(' ').filter(Boolean);
     const adaylar = toks.map(kelimeAdaylari);
     const ozel = toks.map((t) => !DURAK.includes(t));
     return { toks, adaylar, ozel };
   }
-  const samanOf = (i) => M.norm([i.baslik, i.kurum, i.birim, i.il, i.kadro, i.sartlar, KATEGORI[i.kategori]].filter(Boolean).join(' '));
+  const samanOf = (i) => fold(M.norm([i.baslik, i.kurum, i.birim, i.il, i.kadro, i.sartlar, KATEGORI[i.kategori]].filter(Boolean).join(' ')));
   function aramaEsles(i, a, gevsek) {
     if (!a.toks.length) return true;
     const saman = samanOf(i);
@@ -567,6 +592,7 @@
       const r = $('results'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('il').addEventListener('change', function () { state.il = this.value; save(); renderUygun(); });
+    $('anahtar').addEventListener('input', function () { state.anahtar = this.value; renderUygun(); });
     $('il-belirsiz').addEventListener('change', function () { state.ilBelirsiz = this.checked; renderUygun(); });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     const LV_PT = { lisans: 'P3', onlisans: 'P93', orta: 'P94' };
