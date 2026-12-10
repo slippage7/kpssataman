@@ -471,3 +471,8 @@ a.go:hover::before{transform:translateX(120%)}
 .more-wrap{display:flex;justify-content:center;padding:6px 0 18px}
 .more-btn{min-width:240px}
 a.go.go-alt{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);margin-left:8px}
+
+/* Telefonda üst çubuk sayfayla birlikte kayar: sabit kalınca ekranın dörtte birini kaplıyordu */
+@media (max-width:700px){
+  .top{position:relative}
+}

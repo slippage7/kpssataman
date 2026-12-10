@@ -190,8 +190,10 @@ export function parseKamuIlanSBB(html, base = 'https://kamuilan.sbb.gov.tr/') {
       let detayUrl = base;
       try { detayUrl = new URL(decodeHtml(m[1]), base).toString(); } catch { /* ana sayfa */ }
       const tm = alt.match(/<em[^>]*>\s*\(\s*(\d{1,2})\s+([^\s\-–]+)\s*[-–]\s*(\d{1,2})\s+([^\s)]+)\s*\)\s*<\/em>/);
-      const metin = decodeHtml(stripTags(alt.replace(/<em[\s\S]*?<\/em>/, ''))).replace(/\s+/g, ' ').trim();
-      if (!kurum || !metin) continue;
+      const metinHam = decodeHtml(stripTags(alt.replace(/<em[\s\S]*?<\/em>/, ''))).replace(/\s+/g, ' ').trim();
+      if (!kurum || !metinHam) continue;
+      // Kaynakta büyük harfli metnin içinde küçük "ü" gibi harfler kalabiliyor (SüREKLİ): Türkçe kurallarla düzeltilir.
+      const metin = /[A-ZÇĞİÖŞÜ]{3,}/.test(metinHam) ? metinHam.toLocaleUpperCase('tr') : metinHam;
       let bas = null, son = null;
       if (tm && ayNo(tm[2]) && ayNo(tm[4])) {
         // Başlangıç yılı: yayım tarihine en yakın olan. Bitiş: başlangıçtan sonraki ilk uygun tarih.
@@ -203,7 +205,7 @@ export function parseKamuIlanSBB(html, base = 'https://kamuilan.sbb.gov.tr/') {
       }
       const km = metin.match(/^(\d+)\s+(?:ADET\s+)?(.+?)\s+ALACAK$/i);
       const kadro = km ? km[2].trim() : null;
-      const anahtar = [kurum, metin, bas || yayin].join('|');
+      const anahtar = [kurum, metinHam, bas || yayin].join('|'); // kimlik, harf düzeltmesinden etkilenmez
       if (gorulen.has(anahtar)) continue;
       gorulen.add(anahtar);
       out.push({
