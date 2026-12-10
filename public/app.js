@@ -247,6 +247,15 @@
     if (!ilListesi) ilListesi = [...$('il').options].map((o) => o.value).filter(Boolean).map((x) => ({ ad: x, n: M.norm(x) }));
     return ilListesi;
   }
+  // Adında il geçmeyen yerel kurumlar için bilinen il eşleşmeleri (ilçe belediyeleri ve üniversiteler). Yalnızca emin olunanlar.
+  const YEREL_IL = [['bergama', 'İzmir'], ['akhisar', 'Manisa'], ['eyyübiye', 'Şanlıurfa'], ['karatay', 'Konya'], ['ula belediye', 'Muğla'], ['mudurnu', 'Bolu'], ['gerede', 'Bolu'],
+    ['eleşkirt', 'Ağrı'], ['gaziosmanpaşa', 'İstanbul'], ['zeytinburnu', 'İstanbul'], ['safranbolu', 'Karabük'], ['mucur', 'Kırşehir'], ['akseki', 'Antalya'], ['gündoğmuş', 'Antalya'],
+    ['selçuk üniversitesi', 'Konya'], ['munzur', 'Tunceli'], ['alanya', 'Antalya'], ['boğaziçi', 'İstanbul'], ['inönü üniversitesi', 'Malatya'], ['çukurova üniversitesi', 'Adana'],
+    ['akdeniz üniversitesi', 'Antalya'], ['necmettin erbakan', 'Konya'], ['karamanoğlu', 'Karaman'], ['gebze teknik', 'Kocaeli'], ['marmara üniversitesi', 'İstanbul'],
+    ['karadeniz teknik', 'Trabzon'], ['tarsus', 'Mersin'], ['istiklal bilim', 'Kahramanmaraş'], ['bandırma', 'Balıkesir'], ['mersin üniversitesi', 'Mersin']].map((x) => [M.norm(x[0]), x[1]]);
+  // Tek bir yere bağlı yerel kurum mu? (belediye, üniversite, il özel idaresi, kalkınma ajansı…) Bunların ili bilinmiyorsa başka ilin ilanı sayılır.
+  const yerelKurum = (i) => /belediye|universite|üniversite|il özel idaresi|kalkınma ajansı|valiliği|kaymakamlığı|hastane/.test(M.norm(i.kurum || ''));
+
   function ilBilgisi(i) {
     if (i._il !== undefined) return i._il;
     let r = null;
@@ -256,6 +265,7 @@
       const metin = ' ' + M.norm([i.kurum, i.baslik].join(' ')) + ' ';
       const bulunan = ilAdlari().filter((x) => metin.indexOf(' ' + x.n + ' ') > -1 || metin.indexOf(' ' + x.n + 'ın ') > -1 || metin.indexOf(' ' + x.n + 'in ') > -1);
       if (bulunan.length === 1) r = { iller: [bulunan[0].ad], tahmin: true };
+      else if (!bulunan.length) { const y = YEREL_IL.find((x) => metin.indexOf(' ' + x[0]) > -1); if (y) r = { iller: [y[1]], tahmin: true }; }
     }
     i._il = r;
     return r;
@@ -265,7 +275,7 @@
     il = il === undefined ? state.il : il;
     if (!il) return 'evet';
     const b = ilBilgisi(i);
-    if (!b) return 'belirsiz';
+    if (!b) return yerelKurum(i) ? 'hayir' : 'belirsiz'; // ülke geneli çalışan merkezi kurumlar dahil, ili bilinmeyen yerel kurum değil
     return b.iller.some((x) => M.norm(x) === M.norm(il)) ? 'evet' : 'hayir';
   }
   const ilGorunur = (i) => { const d = ilDurumu(i); return d === 'evet' || d === 'belirsiz'; };
@@ -288,7 +298,7 @@
     n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
-  const AKADEMIK = /ogretim (uyesi|elemani|gorevlisi)|arastirma gorevlisi|docent|profesor/;
+  const AKADEMIK = /ogretim (uyesi|elemani|gorevlisi)|arastirma gorevlisi|docent|profesor|uzman yardimci|mufettis yardimci|denetmen yardimci|kaymakam|avukat|muhendis|hakim|savci/;
   // Hızlı bölümler: süresi yakında dolanlar (7 gün) ve yeni eklenenler (son 3 gün).
   const yakinMi = (i) => { const d = kalan(i); return d !== null && d >= 0 && d <= 7; };
   const yeniEklendi = (i) => {
@@ -363,16 +373,20 @@
     sonuclar.forEach((r) => {
       const a = r.ilan; if (!a.ekKaynak || !r.sonuc || r.sonuc.durum === 'uygunDegil') return;
       const ogr = a.ogrenimMetin && a.ogrenimMetin.length ? a.ogrenimMetin : null;
-      if (ogr && !(a.ogrenim && a.ogrenim.length) && !ogr.includes(p.level)) r.sonuc.nedenler.push({ t: 'eksik', m: 'Ek kaynağa göre bu ilan yalnızca ' + ogr.map((l) => LEVELS[l] || l).join(' / ') + ' mezunlarına açık görünüyor; resmî ilandan doğrulayın.' });
+      if (ogr && !(a.ogrenim && a.ogrenim.length) && !ogr.includes(p.level)) {
+        // Kamu İlan Takvimi'nin öğrenim alanı yapılandırılmış veridir: düzeyiniz yoksa ilan "karşılanmıyor" sayılır (açıklamasıyla).
+        r.sonuc = { durum: 'uygunDegil', nedenler: [{ t: 'ret', m: 'Ek kaynağa göre bu ilan yalnızca ' + ogr.map((l) => LEVELS[l] || l).join(' / ') + ' mezunlarına açık; resmî ilandan doğrulayın.' }] };
+        return;
+      }
       const pts = a.ptMetin && a.ptMetin.length && !a.puanTuru ? a.ptMetin : null;
       if (pts && !pts.includes(p.pt)) r.sonuc.nedenler.push({ t: 'eksik', m: 'Ek kaynakta KPSS türü ' + pts.join(' / ') + ' görünüyor, sizin türünüz ' + p.pt + '; resmî ilandan doğrulayın.' });
     });
-    // Akademik kadrolar (öğretim üyesi/elemanı/görevlisi, araştırma görevlisi) en az lisans, çoğunlukla lisansüstü öğrenim ister:
+    // Akademik kadrolar, uzman/müfettiş yardımcılığı, avukat, mühendis gibi kadrolar en az lisans ister:
     // ortaöğretim ve önlisans mezunlarına uygun sayılmaz, kaynakta öğrenim yazmasa da.
     if (p.level !== 'lisans') {
       sonuclar.forEach((r) => {
         const ham = (r.ilan.kadro || '') + ' ' + (r.ilan.baslik || '');
-        if (AKADEMIK.test(fold(M.norm(ham)))) r.sonuc = { durum: 'uygunDegil', nedenler: [{ t: 'ret', m: 'Akademik kadro: en az lisans, çoğunlukla lisansüstü öğrenim gerekir.' }] };
+        if (AKADEMIK.test(fold(M.norm(ham)))) r.sonuc = { durum: 'uygunDegil', nedenler: [{ t: 'ret', m: 'Bu kadro (akademik, uzman/müfettiş yardımcılığı, avukat, mühendis vb.) en az lisans öğrenimi ister.' }] };
       });
     }
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
@@ -380,7 +394,7 @@
     ozetYaz({ uygun: grup.uygun.length, kontrol: grup.kontrol.length, degil: grup.uygunDegil.length });
     if (state.il) {
       const belirsizSayi = tumHavuz.filter((i) => ilDurumu(i) === 'belirsiz').length;
-      box.appendChild(el('p', 'hint', state.il + ' ili için listeleniyor. ' + ilDisi + ' ilan başka illerde.' + (belirsizSayi ? ' Yeri belirtilmemiş veya ülke geneli ' + belirsizSayi + ' ilan da dahil edildi.' : '')));
+      box.appendChild(el('p', 'hint', state.il + ' ili için listeleniyor. ' + ilDisi + ' ilan başka illerde.' + (belirsizSayi ? ' Ülke genelinde çalışan merkezi kurumların ' + belirsizSayi + ' ilanı da dahil edildi.' : '')));
     }
     if (aramaVar) box.appendChild(aramaNotu(havuz.length));
     box.appendChild(el('p', 'hint', grup.uygun.length + ' ilanda tüm koşullar karşılanıyor, ' + grup.kontrol.length + ' ilanda bazı koşullar kontrol edilmeli, ' + grup.uygunDegil.length + ' ilan koşullarınızı karşılamıyor.'));
@@ -500,7 +514,7 @@
     const gorunen = esles.length + belirsiz.length;
     const gizliIl = il ? havuz.filter((i) => ilDurumu(i, il) === 'belirsiz').length : 0;
     if (ozet) ozet.textContent = gorunen + ' ilan listeleniyor' + (filtreVar && gorunen ? ': ' + esles.length + ' ilanda ölçütler doğrulandı, ' + belirsiz.length + ' ilanın öğrenim veya puan bilgisi okunamadı.' : '.')
-      + (gizliIl ? ' Yeri belirtilmemiş veya ülke geneli ' + gizliIl + ' ilan da dahil.' : '');
+      + (gizliIl ? ' Ülke geneli merkezi kurumların ' + gizliIl + ' ilanı da dahil.' : '');
 
     if (!esles.length && !belirsiz.length) { box.appendChild(el('div', 'empty', 'Ölçütlerinizle eşleşen ilan bulunamadı. Arama ifadesini kısaltmayı veya filtreleri gevşetmeyi deneyin. Kariyer Kapısı ilan başlıkları çoğu zaman kadro adını içermez, bu yüzden meslek adıyla aranınca sonuç çıkmayabilir.')); renderTarihsizNotu(box); return; }
     const grupBasligi = (baslik, aciklama) => { const h = el('div', 'group-title'); h.appendChild(el('h3', null, baslik)); h.appendChild(el('p', null, aciklama)); box.appendChild(h); };
