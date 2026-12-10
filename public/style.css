@@ -476,3 +476,12 @@ a.go.go-alt{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.
 @media (max-width:700px){
   .top{position:relative}
 }
+
+/* Hızlı bölümler */
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.quick button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);background:var(--surface,#fff);border:1.5px solid var(--line,#d5dbe6);border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}
+.quick button:hover{border-color:var(--accent)}
+.quick button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.quick .q-n{font-size:12px;font-weight:700;background:rgba(127,127,127,.18);border-radius:999px;padding:1px 8px}
+.quick button[aria-pressed=true] .q-n{background:rgba(255,255,255,.25)}
+@media (max-width:520px){.quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.quick button{white-space:nowrap;flex:0 0 auto}}

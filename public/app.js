@@ -18,7 +18,7 @@
   const kaynakAdi = (id) => { const s = SOURCES.find((x) => x.id === id); return s ? s.ad : id === 'manuel' ? 'Elle eklendi' : id || 'Kaynak'; };
 
   const state = {
-    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', anahtar: '', hepsi: false,
+    level: 'lisans', pt: 'P3', score: '', bolum: '', kodlar: '', il: '', anahtar: '', hepsi: false, hizli: '',
     ilanlar: [], arsiv: null, kaynaklar: [], meta: {}, yuklendi: false,
   };
   const $ = (id) => document.getElementById(id);
@@ -290,6 +290,23 @@
     n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
+  // Hızlı bölümler: süresi yakında dolanlar (7 gün) ve yeni eklenenler (son 3 gün).
+  const yakinMi = (i) => { const d = kalan(i); return d !== null && d >= 0 && d <= 7; };
+  const yeniEklendi = (i) => {
+    const g = i.yayinTarihi || gunTR(i.ilkGorulme); if (!g) return false;
+    const f = (new Date(M.today()) - new Date(g)) / 86400000; return f >= 0 && f <= 3;
+  };
+  const hizliSuz = (liste) => state.hizli === 'yakin' ? liste.filter(yakinMi) : state.hizli === 'yeni' ? liste.filter(yeniEklendi) : liste;
+  const yayinSirasi = (a, b) => (b.yayinTarihi || b.ilkGorulme || '') < (a.yayinTarihi || a.ilkGorulme || '') ? -1 : 1;
+  const hizliSirala = (liste, al) => { if (state.hizli === 'yakin') liste.sort((a, b) => sonBasvuruSirasi(al(a), al(b))); else if (state.hizli === 'yeni') liste.sort((a, b) => yayinSirasi(al(a), al(b))); return liste; };
+  function hizliYaz(taban) {
+    const say = { '': taban.length, yakin: taban.filter(yakinMi).length, yeni: taban.filter(yeniEklendi).length };
+    document.querySelectorAll('#hizli button').forEach((b) => {
+      const k = b.dataset.hizli; b.setAttribute('aria-pressed', state.hizli === k ? 'true' : 'false');
+      const c = b.querySelector('.q-n'); if (c) c.textContent = say[k];
+    });
+  }
+
   // Uzun listeler parça parça çizilir: ilk 30 kart hemen, kalanı "Daha fazla göster" ile. Telefonda ve yavaş cihazlarda donmayı önler.
   const SAYFA = 30;
   function ekle(box, liste, olustur) {
@@ -325,7 +342,8 @@
     };
     const aramaNotu = (sayi) => (aramaVar ? el('p', 'hint', '“' + state.anahtar.trim() + '” için ' + sayi + ' ilan ' + (benzer ? 'benzer sonuç olarak gösteriliyor (birebir eşleşen ilan yok).' : 'bulundu.')) : null);
     if (p.score === null && aramaVar) {
-      const bulunan = aramaSuz(aktifIlanlar().filter(ilGorunur)).sort(sonBasvuruSirasi);
+      const tabanK = aramaSuz(aktifIlanlar().filter(ilGorunur)); hizliYaz(tabanK);
+      const bulunan = hizliSirala(hizliSuz(tabanK).slice().sort(sonBasvuruSirasi), (x) => x);
       if (state.score.trim()) ozetYaz({ hata: true });
       if (!bulunan.length) { box.appendChild(el('div', 'empty', '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.')); return; }
       box.appendChild(aramaNotu(bulunan.length));
@@ -333,10 +351,12 @@
       ekle(box, bulunan, (i, n) => kart(i, null, { sira: n }));
       return;
     }
-    if (p.score === null) { ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
+    if (p.score === null) { hizliYaz(aktifIlanlar().filter(ilGorunur)); ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
     const tumHavuz = aktifIlanlar();
-    const havuz = aramaSuz(tumHavuz.filter(ilGorunur));
+    const taban = aramaSuz(tumHavuz.filter(ilGorunur)); hizliYaz(taban);
+    const havuz = hizliSuz(taban);
     const ilDisi = tumHavuz.length - tumHavuz.filter(ilGorunur).length;
+    if (!havuz.length && state.hizli && taban.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, state.hizli === 'yakin' ? 'Önümüzdeki 7 gün içinde süresi dolacak ilan görünmüyor.' : 'Son 3 günde eklenen ilan görünmüyor.'); return; }
     if (!havuz.length && aramaVar) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.'); return; }
     if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor.' + (tumHavuz.some((i) => ilDurumu(i) === 'belirsiz') ? ' ' : '') : VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
@@ -360,6 +380,7 @@
       h.appendChild(el('h3', null, g[1] + ' (' + grup[g[0]].length + ')'));
       h.appendChild(el('p', null, g[2]));
       box.appendChild(h);
+      hizliSirala(grup[g[0]], (r) => r.ilan);
       ekle(box, grup[g[0]], (r, n) => kart(r.ilan, r.sonuc, { sira: n }));
     });
     if (!grup.uygun.length && !grup.kontrol.length) {
@@ -628,6 +649,7 @@
     });
     $('il').addEventListener('change', function () { state.il = this.value; save(); renderUygun(); });
     $('anahtar').addEventListener('input', function () { state.anahtar = this.value; bekletUygun(); });
+    document.querySelectorAll('#hizli button').forEach((b) => b.addEventListener('click', () => { state.hizli = b.dataset.hizli; renderUygun(); }));
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     const LV_PT = { lisans: 'P3', onlisans: 'P93', orta: 'P94' };
     $('f-level').addEventListener('change', function () { $('f-pt').value = LV_PT[this.value] || ''; });
