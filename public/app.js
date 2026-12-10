@@ -288,6 +288,7 @@
     n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
+  const AKADEMIK = /ogretim (uyesi|elemani|gorevlisi)|arastirma gorevlisi|docent|profesor/;
   // Hızlı bölümler: süresi yakında dolanlar (7 gün) ve yeni eklenenler (son 3 gün).
   const yakinMi = (i) => { const d = kalan(i); return d !== null && d >= 0 && d <= 7; };
   const yeniEklendi = (i) => {
@@ -358,6 +359,14 @@
     if (!havuz.length && aramaVar) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.'); return; }
     if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor.' + (tumHavuz.some((i) => ilDurumu(i) === 'belirsiz') ? ' ' : '') : VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
+    // Akademik kadrolar (öğretim üyesi/elemanı/görevlisi, araştırma görevlisi) en az lisans, çoğunlukla lisansüstü öğrenim ister:
+    // ortaöğretim ve önlisans mezunlarına uygun sayılmaz, kaynakta öğrenim yazmasa da.
+    if (p.level !== 'lisans') {
+      sonuclar.forEach((r) => {
+        const ham = (r.ilan.kadro || '') + ' ' + (r.ilan.baslik || '');
+        if (AKADEMIK.test(fold(M.norm(ham)))) r.sonuc = { durum: 'uygunDegil', nedenler: [{ t: 'ret', m: 'Akademik kadro: en az lisans, çoğunlukla lisansüstü öğrenim gerekir.' }] };
+      });
+    }
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
     sonuclar.forEach((r) => grup[r.sonuc.durum].push(r));
     ozetYaz({ uygun: grup.uygun.length, kontrol: grup.kontrol.length, degil: grup.uygunDegil.length });
