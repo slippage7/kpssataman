@@ -22,6 +22,8 @@
     ilanlar: [], arsiv: null, kaynaklar: [], meta: {}, yuklendi: false,
   };
   const $ = (id) => document.getElementById(id);
+  // Yazarken her tuşta tüm listeyi yeniden çizmek yerine kısa bir bekleme sonrası bir kez çizilir.
+  const beklet = (fn, ms) => { let t; return function () { clearTimeout(t); t = setTimeout(fn, ms || 180); }; };
 
   /* ---------- Yardımcılar ---------- */
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -156,6 +158,12 @@
     const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
     a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
     alt.appendChild(a);
+    if (i.ekKaynak && i.ekKaynak.url) {
+      const d2 = el('a', 'go go-alt', 'Ayrıntılı İlan Sayfası');
+      d2.href = i.ekKaynak.url; d2.target = '_blank'; d2.rel = 'noopener noreferrer';
+      d2.title = i.ekKaynak.ad + ' üzerindeki bu ilanın sayfası';
+      alt.appendChild(d2);
+    }
     c.appendChild(alt);
     return c;
   }
@@ -282,6 +290,26 @@
     n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
+  // Uzun listeler parça parça çizilir: ilk 30 kart hemen, kalanı "Daha fazla göster" ile. Telefonda ve yavaş cihazlarda donmayı önler.
+  const SAYFA = 30;
+  function ekle(box, liste, olustur) {
+    let n = 0;
+    const butonYer = el('div', 'more-wrap');
+    const parca = () => {
+      const son = Math.min(n + SAYFA, liste.length), kes = document.createDocumentFragment();
+      for (; n < son; n++) kes.appendChild(olustur(liste[n], n));
+      box.insertBefore(kes, butonYer);
+      butonYer.textContent = '';
+      if (n < liste.length) {
+        const b = el('button', 'ghost-btn more-btn', 'Daha fazla göster (' + (liste.length - n) + ' ilan daha)');
+        b.type = 'button'; b.addEventListener('click', parca);
+        butonYer.appendChild(b);
+      }
+    };
+    box.appendChild(butonYer);
+    parca();
+  }
+
   function renderUygun() {
     const box = $('list-uygun'); box.textContent = '';
     const p = profil();
@@ -302,7 +330,7 @@
       if (!bulunan.length) { box.appendChild(el('div', 'empty', '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.')); return; }
       box.appendChild(aramaNotu(bulunan.length));
       box.appendChild(el('p', 'hint', 'Koşullara göre uygunluğu görmek için KPSS puanınızı girin.'));
-      bulunan.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
+      ekle(box, bulunan, (i, n) => kart(i, null, { sira: n }));
       return;
     }
     if (p.score === null) { ozetYaz(state.score.trim() ? { hata: true } : null); box.appendChild(el('div', 'empty', 'KPSS puanınızı girin. Öğrenim düzeyiniz, puan türünüz, bölümünüz ve nitelik kodlarınızla karşılaştırılan ilanlar burada listelenir.')); return; }
@@ -332,7 +360,7 @@
       h.appendChild(el('h3', null, g[1] + ' (' + grup[g[0]].length + ')'));
       h.appendChild(el('p', null, g[2]));
       box.appendChild(h);
-      grup[g[0]].forEach((r, n) => box.appendChild(kart(r.ilan, r.sonuc, { sira: n })));
+      ekle(box, grup[g[0]], (r, n) => kart(r.ilan, r.sonuc, { sira: n }));
     });
     if (!grup.uygun.length && !grup.kontrol.length) {
       box.appendChild(el('div', 'empty', 'Bu profille eşleşen veya kontrol edilebilecek ilan bulunamadı. “Koşulları Karşılamayanları Göster” seçeneğiyle nedenlerine bakabilirsiniz.'));
@@ -347,7 +375,7 @@
     ['büro', 'memur', 'sekreter', 'katip', 'ofis', 'veri hazırlama', 'kontrol işletmeni'],
     ['şoför', 'sürücü', 'araç', 'makam şoförü'],
     ['güvenlik', 'koruma', 'bekçi', 'koruma ve güvenlik'],
-    ['hemşire', 'ebe', 'sağlık', 'tekniker', 'sağlık teknikeri'],
+    ['hemşire', 'ebe', 'sağlık teknikeri', 'sağlık memuru'],
     ['bilişim', 'bilgisayar', 'yazılım', 'sistem', 'programcı'],
     ['temizlik', 'hizmetli', 'destek personeli', 'işçi', 'beden işçisi'],
     ['öğretmen', 'öğretim', 'akademisyen', 'araştırma görevlisi', 'öğretim görevlisi', 'öğretim üyesi', 'doçent', 'profesör'],
@@ -442,10 +470,10 @@
     const grupBasligi = (baslik, aciklama) => { const h = el('div', 'group-title'); h.appendChild(el('h3', null, baslik)); h.appendChild(el('p', null, aciklama)); box.appendChild(h); };
     if (benzer) grupBasligi('Benzer sonuçlar (' + (esles.length + belirsiz.length) + ')', '“' + $('q').value.trim() + '” ifadesiyle birebir eşleşen ilan yok. İfadenin bir bölümüyle veya benzer meslek adlarıyla eşleşen ilanlar gösteriliyor.');
     if (filtreVar && esles.length) grupBasligi('Ölçütleri doğrulanan ilanlar (' + esles.length + ')', 'Seçtiğiniz öğrenim, puan türü veya puan aralığı ilan bilgisiyle uyuşuyor.');
-    esles.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
+    ekle(box, esles, (i, n) => kart(i, null, { sira: n }));
     if (belirsiz.length) {
       grupBasligi('Şartı okunamayan ilanlar (' + belirsiz.length + ')', 'Bu ilanlarda öğrenim, puan türü veya taban puan bilgisi okunamadı. Elenmediler. Resmi ilandan şartları kontrol edin.');
-      belirsiz.forEach((i, n) => box.appendChild(kart(i, null, { sira: n })));
+      ekle(box, belirsiz, (i, n) => kart(i, null, { sira: n }));
     }
     renderTarihsizNotu(box);
   }
@@ -460,7 +488,7 @@
     const rows = state.ilanlar.filter(tahmin).sort((a, b) => (b.yayinTarihi || b.ilkGorulme || '') < (a.yayinTarihi || a.ilkGorulme || '') ? -1 : 1);
     if (!rows.length) { bos(box, bosMetin + kaynakOzeti()); return; }
     box.appendChild(el('p', 'hint', rows.length + ' kayıt bulundu. Başvuru koşullarını ilgili kurumun resmi duyurusundan doğrulayın.'));
-    rows.forEach((i, n) => box.appendChild(kart(i, null, Object.assign({ sira: n }, secenek))));
+    ekle(box, rows, (i, n) => kart(i, null, Object.assign({ sira: n }, secenek)));
   }
   const renderMerkezi = () => renderListe('list-merkezi', (i) => i.kaynak === 'osym' || i.kategori === 'merkezi',
     'Son 90 gün içinde yayımlanmış bir ÖSYM Merkezi Yerleştirme kaydı bulunamadı. Güncel bilgi için ÖSYM’nin resmi duyurularını inceleyin.', { tarihsizGizle: true });
@@ -504,8 +532,12 @@
   }
 
   function renderHepsi() {
-    renderIstatistik(); renderUygun(); renderTum(); renderMerkezi(); renderIskur(); renderKaynak();
+    // Yalnızca görünen sekme çizilir; diğerleri açıldıklarında çizilir (gizli sekmeler için boşuna DOM üretilmez).
+    renderIstatistik();
+    const r = SEKME_CIZ[state.sekme || 'uygun']; if (r) r();
+    if (state.sekme && state.sekme !== 'uygun') renderUygun();
   }
+  const SEKME_CIZ = { uygun: () => renderUygun(), tum: () => renderTum(), merkezi: () => renderMerkezi(), iskur: () => renderIskur(), kaynak: () => renderKaynak() };
 
   /* ---------- Tema ve sekmeler ---------- */
   function setTheme(theme, persist) {
@@ -542,6 +574,8 @@
     document.querySelectorAll('[data-tab]').forEach((b) => { const aktif = b.dataset.tab === name; if (b.tagName === 'A') { if (aktif) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } else b.setAttribute('aria-pressed', aktif ? 'true' : 'false'); });
     TABS.forEach((t) => { $('tab-' + t).hidden = t !== name; });
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    state.sekme = name;
+    if (state.yuklendi && SEKME_CIZ[name]) SEKME_CIZ[name]();
     if (name === 'arsiv' && state.arsiv === null) arsivYukle();
     window.scrollTo({ top: 0 });
   }
@@ -585,19 +619,20 @@
     document.querySelectorAll('#types button').forEach((b) => b.addEventListener('click', () => {
       state.level = b.dataset.level; state.pt = b.dataset.pt; paintTypes(); save(); renderUygun();
     }));
-    [['score', 'score'], ['bolum', 'bolum'], ['kodlar', 'kodlar']].forEach((p) => $(p[0]).addEventListener('input', function () { state[p[1]] = this.value; save(); renderUygun(); }));
+    const bekletUygun = beklet(() => renderUygun(), 180);
+    [['score', 'score'], ['bolum', 'bolum'], ['kodlar', 'kodlar']].forEach((p) => $(p[0]).addEventListener('input', function () { state[p[1]] = this.value; save(); bekletUygun(); }));
     $('finder').addEventListener('submit', (e) => {
       e.preventDefault();
       renderUygun();
       const r = $('results'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('il').addEventListener('change', function () { state.il = this.value; save(); renderUygun(); });
-    $('anahtar').addEventListener('input', function () { state.anahtar = this.value; renderUygun(); });
+    $('anahtar').addEventListener('input', function () { state.anahtar = this.value; bekletUygun(); });
     $('il-belirsiz').addEventListener('change', function () { state.ilBelirsiz = this.checked; renderUygun(); });
     $('f-hepsi').addEventListener('change', function () { state.hepsi = this.checked; renderUygun(); });
     const LV_PT = { lisans: 'P3', onlisans: 'P93', orta: 'P94' };
     $('f-level').addEventListener('change', function () { $('f-pt').value = LV_PT[this.value] || ''; });
-    ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax', 'f-sirala'].forEach((id) => $(id).addEventListener('input', renderTum));
+    ['q', 'f-level', 'f-src', 'f-pt', 'f-kat', 'f-il', 'f-yeni', 'f-yakin', 'f-pmin', 'f-pmax', 'f-sirala'].forEach((id) => $(id).addEventListener('input', id === 'q' || id === 'f-pmin' || id === 'f-pmax' ? beklet(renderTum, 180) : renderTum));
     $('filter-form').addEventListener('submit', (e) => { e.preventDefault(); renderTum(); const o = $('tum-ozet'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('filter-form').addEventListener('reset', () => setTimeout(renderTum, 0));
     $('q-arsiv').addEventListener('input', renderArsiv);

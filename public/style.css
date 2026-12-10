@@ -463,3 +463,11 @@ a.go:hover::before{transform:translateX(120%)}
 }
 
 :root.yeniden-ciz .card,:root.yeniden-ciz .stat{animation:none!important}
+
+/* Performans: ekran dışındaki kartlar çizilmez; dönen çerçeve ve parıltılı başlık kapatıldı */
+.card{content-visibility:auto;contain-intrinsic-size:auto 240px}
+.finder::before{animation:none}
+.hero h1 .grad{animation:none}
+.more-wrap{display:flex;justify-content:center;padding:6px 0 18px}
+.more-btn{min-width:240px}
+a.go.go-alt{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);margin-left:8px}
