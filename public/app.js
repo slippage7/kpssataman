@@ -39,7 +39,8 @@
     const d = new Date(iso);
     return isNaN(d) ? null : d.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
   }
-  const gunTR = (iso) => iso ? new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }) : null;
+  const gunBicimi = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' });
+  const gunTR = (iso) => { if (!iso) return null; const d = new Date(iso); return isNaN(d) ? null : gunBicimi.format(d); };
   const kalan = (i) => M.daysLeft(i);
   // Son başvuru tarihi kaynakta yayımlanmayan ilanlar, kaynakta listelendiği sürece aktif sayılır; tarih açıkça "doğrulayın" notuyla gösterilir.
   const aktifMi = (i) => !i.sonBasvuru || i.sonBasvuru >= M.today();

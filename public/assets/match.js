@@ -13,7 +13,15 @@
   }
   function tokens(s) { return norm(s).split(' ').filter(function (w) { return w.length > 2; }); }
 
-  function today() { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }); }
+  // Bugünün tarihi (İstanbul). Her ilan için defalarca çağrıldığından biçimlendirici ve sonuç kısa süre önbelleğe alınır (telefonda yük sayfa yüklenişini 0,8 sn uzatıyordu).
+  var gunBicim = null, gunSon = 0, gunDeger = '';
+  function today() {
+    var t = Date.now();
+    if (gunDeger && t - gunSon < 30000) return gunDeger;
+    if (!gunBicim) gunBicim = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' });
+    gunDeger = gunBicim.format(new Date(t)); gunSon = t;
+    return gunDeger;
+  }
   function dayDiff(a, b) {
     var x = Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10));
     var y = Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10));
