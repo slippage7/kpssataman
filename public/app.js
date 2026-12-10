@@ -359,6 +359,14 @@
     if (!havuz.length && aramaVar) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, '“' + state.anahtar.trim() + '” ile eşleşen aktif ilan bulunamadı. Başka bir kurum veya meslek adı deneyin.'); return; }
     if (!havuz.length) { ozetYaz({ uygun: 0, kontrol: 0, degil: 0 }); bos(box, tumHavuz.length ? state.il + ' ilinde eşleşen ilan görünmüyor.' + (tumHavuz.some((i) => ilDurumu(i) === 'belirsiz') ? ' ' : '') : VERI_YOK()); return; }
     const sonuclar = M.evaluateAll(havuz.map((i) => metinKanitli(i, p)), p);
+    // Ek kaynaktan (Kamu İlan Takvimi) gelen öğrenim / puan türü sizinkiyle uyuşmuyorsa, ilan elenmez ama kartta açıkça uyarılır.
+    sonuclar.forEach((r) => {
+      const a = r.ilan; if (!a.ekKaynak || !r.sonuc || r.sonuc.durum === 'uygunDegil') return;
+      const ogr = a.ogrenimMetin && a.ogrenimMetin.length ? a.ogrenimMetin : null;
+      if (ogr && !(a.ogrenim && a.ogrenim.length) && !ogr.includes(p.level)) r.sonuc.nedenler.push({ t: 'eksik', m: 'Ek kaynağa göre bu ilan yalnızca ' + ogr.map((l) => LEVELS[l] || l).join(' / ') + ' mezunlarına açık görünüyor; resmî ilandan doğrulayın.' });
+      const pts = a.ptMetin && a.ptMetin.length && !a.puanTuru ? a.ptMetin : null;
+      if (pts && !pts.includes(p.pt)) r.sonuc.nedenler.push({ t: 'eksik', m: 'Ek kaynakta KPSS türü ' + pts.join(' / ') + ' görünüyor, sizin türünüz ' + p.pt + '; resmî ilandan doğrulayın.' });
+    });
     // Akademik kadrolar (öğretim üyesi/elemanı/görevlisi, araştırma görevlisi) en az lisans, çoğunlukla lisansüstü öğrenim ister:
     // ortaöğretim ve önlisans mezunlarına uygun sayılmaz, kaynakta öğrenim yazmasa da.
     if (p.level !== 'lisans') {
