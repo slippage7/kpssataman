@@ -1,17 +1,17 @@
 {
-  "guncelleme": "2026-12-10T20:28:37.707Z",
-  "sonBasarili": "2026-12-10T20:28:37.707Z",
+  "guncelleme": "2026-12-10T21:01:39.660Z",
+  "sonBasarili": "2026-12-10T21:01:39.660Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
       "ad": "SBB Kamu İlanları",
       "url": "https://kamuilan.sbb.gov.tr/",
       "durum": "ok",
-      "mesaj": "116 ilan okundu. Canlı erişim yok, 2026-12-10 tarihinde kaydedilen sayfadan okundu.",
+      "mesaj": "110 ilan okundu. Canlı erişim yok, 2026-12-11 tarihinde kaydedilen sayfadan okundu.",
       "tur": "kayitli-sayfa",
-      "sonDeneme": "2026-12-10T20:28:37.707Z",
-      "sonBasarili": "2026-12-10T12:23:20+03:00",
-      "ilanSayisi": 116,
+      "sonDeneme": "2026-12-10T21:01:39.660Z",
+      "sonBasarili": "2026-12-11T00:01:18+03:00",
+      "ilanSayisi": 110,
       "hataTuru": "kisit"
     },
     {
@@ -21,8 +21,8 @@
       "durum": "ok",
       "mesaj": "34 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T20:28:37.707Z",
-      "sonBasarili": "2026-12-10T20:28:37.707Z",
+      "sonDeneme": "2026-12-10T21:01:39.660Z",
+      "sonBasarili": "2026-12-10T21:01:39.660Z",
       "ilanSayisi": 34
     },
     {
@@ -32,8 +32,8 @@
       "durum": "ok",
       "mesaj": "26 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T20:28:37.707Z",
-      "sonBasarili": "2026-12-10T20:28:37.707Z",
+      "sonDeneme": "2026-12-10T21:01:39.660Z",
+      "sonBasarili": "2026-12-10T21:01:39.660Z",
       "ilanSayisi": 26
     },
     {
@@ -43,8 +43,8 @@
       "durum": "ok",
       "mesaj": "Arşiv tarandı. Son 90 günde yeni KPSS yerleştirme duyurusu yok.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T20:28:37.707Z",
-      "sonBasarili": "2026-12-10T20:28:37.707Z",
+      "sonDeneme": "2026-12-10T21:01:39.660Z",
+      "sonBasarili": "2026-12-10T21:01:39.660Z",
       "ilanSayisi": 0
     },
     {
@@ -54,188 +54,20 @@
       "durum": "error",
       "mesaj": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T20:28:37.707Z",
+      "sonDeneme": "2026-12-10T21:01:39.660Z",
       "sonBasarili": "2026-12-04T21:57:30.128Z",
       "ilanSayisi": 0,
       "hataTuru": "desteklenmiyor"
     }
   ],
   "istatistik": {
-    "yeni": 3,
+    "yeni": 1,
     "mukerrer": 0,
-    "aktif": 176,
-    "arsiv": 64,
+    "aktif": 170,
+    "arsiv": 71,
     "reddedilen": {}
   },
   "ilanlar": [
-    {
-      "id": "b5b86d66a91e",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "MERSİN ÜNİVERSİTESİ – 1 ADET SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
-      "kurum": "MERSİN ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "SÖZLEŞMELİ BİLİŞİM PERSONELİ",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "sozlesmeli",
-      "yayinTarihi": "2026-11-26",
-      "baslangicTarihi": "2026-11-26",
-      "sonBasvuru": "2026-12-10",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
-    },
-    {
-      "id": "9f474dfd63da",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ – 55 ÖĞRETİM ELEMANI ALACAK",
-      "kurum": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ELEMANI",
-      "kontenjan": 55,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-26",
-      "baslangicTarihi": "2026-11-26",
-      "sonBasvuru": "2026-12-10",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
-    },
-    {
-      "id": "fd73a1d9818a",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "BOĞAZİÇİ ÜNİVERSİTESİ – 4 ÖĞRETİM ELEMANI ALACAK",
-      "kurum": "BOĞAZİÇİ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ELEMANI",
-      "kontenjan": 4,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-26",
-      "baslangicTarihi": "2026-11-26",
-      "sonBasvuru": "2026-12-10",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
-    },
-    {
-      "id": "d83e3e3fb093",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ – 3 ÖĞRETİM ELEMANI ALACAK",
-      "kurum": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ELEMANI",
-      "kontenjan": 3,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-26",
-      "baslangicTarihi": "2026-11-26",
-      "sonBasvuru": "2026-12-10",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
-    },
-    {
-      "id": "d8f386045df4",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ – 19 ÖĞRETİM ÜYESİ ALACAK",
-      "kurum": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ÜYESİ",
-      "kontenjan": 19,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-26",
-      "baslangicTarihi": "2026-11-26",
-      "sonBasvuru": "2026-12-10",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
-    },
-    {
-      "id": "856ae94e5460",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "EYYÜBİYE BELEDİYE BAŞKANLIĞI – 9 MEMUR ALACAK",
-      "kurum": "EYYÜBİYE BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": "MEMUR",
-      "kontenjan": 9,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-10-28",
-      "baslangicTarihi": "2026-12-07",
-      "sonBasvuru": "2026-12-10",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
-    },
     {
       "id": "097254439df4",
       "kaynak": "kamuilan",
@@ -262,7 +94,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "653287f81e0a",
@@ -290,7 +122,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "1ca53f407aaa",
@@ -318,7 +150,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "0564fa6140b3",
@@ -346,7 +178,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "b30eae100e22",
@@ -374,7 +206,7 @@
       "baslangicTarihi": "2026-11-23",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "d99c971a56dd",
@@ -402,7 +234,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "ffc5adc25de3",
@@ -430,7 +262,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "6ad792f3eb48",
@@ -458,7 +290,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "cf79207d9b2b",
@@ -486,7 +318,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "760be73b1fc1",
@@ -514,7 +346,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "87276bb6fdc8",
@@ -542,7 +374,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c647878cc942",
@@ -570,7 +402,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "206331bf1357",
@@ -598,7 +430,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c1dd12588b42",
@@ -626,7 +458,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "92ce30580817",
@@ -654,7 +486,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "69ea030ad9ed",
@@ -682,7 +514,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "bcbfc8270b8b",
@@ -710,7 +542,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "875fd128ce08",
@@ -738,7 +570,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5fdf3cfde25f",
@@ -766,7 +598,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "504babc9d2b6",
@@ -794,7 +626,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "96af2e572894",
@@ -822,7 +654,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "0ab781d4e030",
@@ -850,7 +682,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "8aedde4370e9",
@@ -878,7 +710,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "91ce04231bfb",
@@ -906,7 +738,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "a1711f300c10",
@@ -934,7 +766,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5d69712bd276",
@@ -962,7 +794,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "040468cedcc7",
@@ -990,7 +822,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "1c6888a2d401",
@@ -1018,7 +850,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "bb52c68b4ffd",
@@ -1046,7 +878,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "75214a430c0a",
@@ -1074,7 +906,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-11",
       "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "129d282c3d5c",
@@ -1102,7 +934,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5846309b8b26",
@@ -1130,7 +962,7 @@
       "baslangicTarihi": "2026-11-29",
       "sonBasvuru": "2026-12-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "a2f288357b98",
@@ -1158,7 +990,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "1a1801a1c6fe",
@@ -1186,7 +1018,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "9b3722b33375",
@@ -1214,7 +1046,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "a3e6e39ff69d",
@@ -1242,7 +1074,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "3a11bdb703cc",
@@ -1270,7 +1102,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "3b3bf3f0cc89",
@@ -1298,7 +1130,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "6ba8e81aa98c",
@@ -1326,7 +1158,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "77511a8fee69",
@@ -1354,7 +1186,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "dba2aeb9018b",
@@ -1382,7 +1214,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "e93cbb2166cc",
@@ -1410,7 +1242,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "753f7df14b17",
@@ -1438,7 +1270,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c6c0b6fc66a8",
@@ -1466,7 +1298,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "600878959956",
@@ -1494,7 +1326,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "939cd22c24be",
@@ -1522,7 +1354,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "7d26f425ec96",
@@ -1550,7 +1382,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "1b1dbbb8a489",
@@ -1578,7 +1410,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5e6c7455b08c",
@@ -1606,7 +1438,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "fc5dcc618e27",
@@ -1634,7 +1466,7 @@
       "baslangicTarihi": "2026-12-01",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "24e5024fe854",
@@ -1662,7 +1494,7 @@
       "baslangicTarihi": "2026-11-25",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "9d9030307bbc",
@@ -1690,7 +1522,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "822e47d24043",
@@ -1718,7 +1550,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "10f2d67911eb",
@@ -1746,7 +1578,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "11e2a038472d",
@@ -1774,7 +1606,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "27d825c5c8bf",
@@ -1802,7 +1634,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "407dfd2dd088",
@@ -1830,7 +1662,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "97b85ff9de7a",
@@ -1858,7 +1690,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "a5bfcd9f9573",
@@ -1886,7 +1718,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-15",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "53f7a555fc21",
@@ -1914,7 +1746,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-16",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "65fdb56a068d",
@@ -1942,7 +1774,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-16",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "de305cc69620",
@@ -1970,7 +1802,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "50396c40a356",
@@ -1998,7 +1830,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "83a6fce3a10f",
@@ -2026,7 +1858,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "d5ecc3523972",
@@ -2054,7 +1886,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "e361c011f4e1",
@@ -2082,7 +1914,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "54dd32156794",
@@ -2110,7 +1942,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "f91b394c1173",
@@ -2138,7 +1970,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "58ce0798aa75",
@@ -2166,7 +1998,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "e60327e7e936",
@@ -2194,7 +2026,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "2b90fa6d7bf5",
@@ -2222,7 +2054,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "50321f49fca3",
@@ -2250,7 +2082,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "ca5ed19d2888",
@@ -2278,7 +2110,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "b78285d8e138",
@@ -2306,7 +2138,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "00d0086fe270",
@@ -2334,7 +2166,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5ca1f1974b5c",
@@ -2362,7 +2194,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "2286b18bf3a4",
@@ -2390,7 +2222,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "6000b1e8554c",
@@ -2418,7 +2250,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "4ad60f3cbaac",
@@ -2446,7 +2278,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "43951425dc4e",
@@ -2474,7 +2306,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5bcd7fb562ae",
@@ -2502,7 +2334,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "f0552dd0f5bd",
@@ -2530,7 +2362,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c8cd0521028a",
@@ -2558,7 +2390,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "09b95c853c0a",
@@ -2586,7 +2418,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "832b04dfc02e",
@@ -2614,7 +2446,7 @@
       "baslangicTarihi": "2026-12-16",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "4d8310c605a8",
@@ -2642,7 +2474,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "13f5981e81a3",
@@ -2670,7 +2502,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "159c1f95103f",
@@ -2698,7 +2530,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c270f4ad800e",
@@ -2726,7 +2558,7 @@
       "baslangicTarihi": "2026-12-06",
       "sonBasvuru": "2026-12-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "47503e12f46c",
@@ -2754,7 +2586,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "05d4e875597a",
@@ -2782,7 +2614,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "864c7b8b9fed",
@@ -2810,7 +2642,7 @@
       "baslangicTarihi": "2026-11-20",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "14beb7ba3acf",
@@ -2838,7 +2670,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "03f5ac9c2844",
@@ -2866,7 +2698,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5862d4d994ce",
@@ -2894,7 +2726,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "eed28f3c6fb0",
@@ -2922,7 +2754,7 @@
       "baslangicTarihi": "2026-12-05",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5893c1494edc",
@@ -2950,7 +2782,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c50f615bf08c",
@@ -2978,7 +2810,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "d2d3f92d5155",
@@ -3006,7 +2838,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "53d6de9ab260",
@@ -3034,7 +2866,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "63cd1f512e3c",
@@ -3062,7 +2894,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c92ddc238653",
@@ -3090,7 +2922,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "7939b9d08d22",
@@ -3118,7 +2950,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "10f23d0ba0e2",
@@ -3146,7 +2978,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "b6b7d8c8cb2e",
@@ -3174,7 +3006,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "bfe22d8d4215",
@@ -3202,7 +3034,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "43f1aa7850a9",
@@ -3230,7 +3062,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "06d6a5e37146",
@@ -3258,7 +3090,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "4ea45d560b24",
@@ -3286,7 +3118,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "0dd61feb0ae9",
@@ -3314,7 +3146,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "34e63a076a74",
@@ -3342,7 +3174,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "cc6b2e0370f2",
@@ -3370,7 +3202,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "d1b498f76998",
@@ -3398,7 +3230,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "b754d64bbd86",
@@ -3426,7 +3258,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "d620e458810e",
@@ -3454,7 +3286,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "c4e8a1bf043d",
@@ -3482,7 +3314,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "4eaaf022559f",
@@ -3510,7 +3342,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-28",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "01f650f552fb",
@@ -3538,7 +3370,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-28",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "1ecccb6f79ff",
@@ -3566,7 +3398,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-29",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "b9f3cec5aa25",
@@ -3594,7 +3426,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-29",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "e97b009a67bf",
@@ -3622,7 +3454,7 @@
       "baslangicTarihi": "2026-12-16",
       "sonBasvuru": "2026-12-30",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "e8aa43129fa0",
@@ -3650,7 +3482,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "21ea240f8ffb",
@@ -3678,7 +3510,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "023987b95f07",
@@ -3706,7 +3538,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "9e381095c57b",
@@ -3734,7 +3566,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2027-01-05",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "8863e93667f8",
@@ -3762,7 +3594,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "f307c075067e",
@@ -3790,7 +3622,7 @@
       "baslangicTarihi": "2027-01-04",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "761646217d40",
@@ -3818,7 +3650,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "e56d66e1043c",
@@ -3846,7 +3678,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "86933e7a880c",
@@ -3874,7 +3706,7 @@
       "baslangicTarihi": "2026-12-25",
       "sonBasvuru": "2027-01-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "0f0d431e8a8f",
@@ -3902,7 +3734,7 @@
       "baslangicTarihi": "2027-01-11",
       "sonBasvuru": "2027-01-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "861fe4362143",
@@ -3930,7 +3762,7 @@
       "baslangicTarihi": "2026-12-24",
       "sonBasvuru": "2027-01-14",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "7674df3b0df1",
@@ -3958,7 +3790,7 @@
       "baslangicTarihi": "2027-01-18",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "17b7cd21aa22",
@@ -3986,7 +3818,7 @@
       "baslangicTarihi": "2027-01-13",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "9d337348910c",
@@ -4014,7 +3846,7 @@
       "baslangicTarihi": "2027-01-18",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "595d12dc508e",
@@ -4042,35 +3874,7 @@
       "baslangicTarihi": "2027-01-25",
       "sonBasvuru": "2027-01-27",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
-    },
-    {
-      "id": "7570516378de",
-      "kaynak": "kariyerkapisi",
-      "kaynaklar": [
-        "kariyerkapisi"
-      ],
-      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6119f52b-afb3-478d-aeb0-23fda9009aa5",
-      "basvuruUrl": null,
-      "baslik": "MERSİN ÜNİVERSİTESİ REKTÖRLÜĞÜ - 1 ADET SÖZLEŞMELİ BİLİŞİM PERSONEL ALIM İLANI",
-      "kurum": "Mersin Üniversitesi Rektörlüğü",
-      "birim": "Sözleşmeli Personel İlanları",
-      "kadro": null,
-      "kontenjan": null,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "sozlesmeli",
-      "yayinTarihi": "2026-11-26",
-      "baslangicTarihi": null,
-      "sonBasvuru": null,
-      "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "aa5ac6643b20",
@@ -4098,7 +3902,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "ae22538aac82",
@@ -4126,7 +3930,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "3ac2446f88b4",
@@ -4154,7 +3958,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "d1010b4e2559",
@@ -4182,7 +3986,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "9db3d993ada5",
@@ -4210,7 +4014,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "da77a6d5b87a",
@@ -4238,7 +4042,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "087984c302f4",
@@ -4266,7 +4070,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "1a6e56e0e2f9",
@@ -4294,7 +4098,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "cef541bf6193",
@@ -4322,7 +4126,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "b31e1c4a6f92",
@@ -4350,7 +4154,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "946d829f7c95",
@@ -4378,7 +4182,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "29ad78965af4",
@@ -4406,7 +4210,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "a5a288e03b55",
@@ -4434,7 +4238,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "e11b184d9239",
@@ -4462,7 +4266,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "840c22994b84",
@@ -4490,7 +4294,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "6a95c1c4eba5",
@@ -4518,7 +4322,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "20166cedd3b4",
@@ -4546,7 +4350,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "088ab0161607",
@@ -4574,7 +4378,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "f5840fb54eeb",
@@ -4602,7 +4406,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "035f93d96184",
@@ -4630,7 +4434,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "57fd07dd648f",
@@ -4658,7 +4462,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "073dc8e7acad",
@@ -4686,7 +4490,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "f79f1bcabe0f",
@@ -4714,7 +4518,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "10289c2b4e37",
@@ -4742,7 +4546,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "eb93e86c33d5",
@@ -4770,7 +4574,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "15711732ba09",
@@ -4798,7 +4602,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "87738ba241bb",
@@ -4826,7 +4630,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "437430a477b9",
@@ -4854,7 +4658,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "90124afbf75e",
@@ -4882,7 +4686,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "4858b8a4b7c9",
@@ -4910,7 +4714,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-09T18:36:57.183Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "9c975146126f",
@@ -4938,7 +4742,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "5680688a2ae1",
@@ -4966,7 +4770,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     },
     {
       "id": "70f531015aab",
@@ -4994,7 +4798,35 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-10T20:28:37.707Z"
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
+    },
+    {
+      "id": "585682ba0e26",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48",
+      "basvuruUrl": null,
+      "baslik": "TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSI BAŞKANLIĞI (TİKA) - SÖZLEŞMELİ ALAN UZMANI ALIM İLANI",
+      "kurum": "Türk İşbirliği Ve Koordinasyon Ajansı Başkanlığı (Tika)",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-14",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-10T21:01:39.660Z",
+      "sonKontrol": "2026-12-10T21:01:39.660Z"
     }
   ]
 }
