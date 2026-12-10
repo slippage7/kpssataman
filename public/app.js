@@ -98,7 +98,7 @@
     else if (gerekli) olgu('Son başvuru', 'Resmi ilandan doğrulayın');
     if (olgular.childNodes.length) c.appendChild(olgular);
 
-    if (gerekli && !i.sartlar && !i.ekKaynak) {
+    if (gerekli && !i.sartlar && !i.ekKaynak && i.kaynak !== 'kamuilan') {
       const eksikNot = i._detay === 'yukleniyor' ? 'Başvuru şartları ilan sayfasından okunuyor…'
         : i.kaynak === 'iskur' ? 'Öğrenim ve diğer şartlar İŞKUR ilan sayfasında yer alır. Resmi sayfadan ilan numarasıyla arayın.'
         : i.kaynak === 'kamuilan' ? 'SBB listesi başvuru şartlarını vermiyor ve ek kaynakta bu ilan için güvenle eşleşen bir kayıt bulunamadı. Şartları “Resmi İlanı Gör” ile ilan sayfasında inceleyin.'
