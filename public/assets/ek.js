@@ -5,7 +5,7 @@
   else root.KPSSEk = fabrika();
 })(typeof self !== 'undefined' ? self : this, function () {
   const kucuk = (s) => String(s == null ? '' : s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr');
-  const GENEL = /genel müdürlüğü|başkanlığı|rektörlüğü|müdürlüğü|belediye başkanlığı|bakanlığı|a\.ş\.|\(.*?\)/g;
+  const GENEL = /belediyebaşkanlığı|belediye başkanlığı|genel müdürlüğü|başkanlığı|rektörlüğü|müdürlüğü|belediye başkanlığı|bakanlığı|a\.ş\.|\(.*?\)/g;
   const sadelestir = (s) => kucuk(s).replace(GENEL, ' ').replace(/[^a-z0-9çğıöşü]/g, '');
   const kelimeler = (s) => kucuk(s).replace(/[^a-z0-9çğıöşü\s]/g, ' ').split(/\s+/).filter((k) => k.length >= 4);
   const DURAK = new Set(['alım', 'alımı', 'alacak', 'personel', 'ilanı', 'sözleşmeli', 'sürekli', 'adet', 'kişi', '2026', '2027']);
@@ -13,11 +13,18 @@
   function kurumEsles(a, r) {
     const x = sadelestir(a.kurum), y = sadelestir(r.kurum);
     if (x.length < 6 || y.length < 6) return false;
-    return x === y || x.includes(y) || y.includes(x);
+    if (x === y) return true;
+    // Üst kurum, alt biriminin kaydına eşlenmesin (ör. "Tarım ve Orman Bakanlığı" ≠ "…Doğa Koruma ve Millî Parklar Genel Müdürlüğü"):
+    // biri ötekini içeriyorsa kısa olan uzunun en az %60'ı kadar olmalı.
+    const kisa = x.length < y.length ? x : y, uzun = x.length < y.length ? y : x;
+    return uzun.includes(kisa) && kisa.length / uzun.length >= 0.6;
   }
+  // Başlık ortaklığı yalnızca kadro/meslek sözcüklerine bakar; kurum adındaki sözcükler sayılmaz.
   function baslikOrtak(a, r) {
-    const A = new Set(kelimeler([a.baslik, a.kadro].join(' ')).filter((k) => !DURAK.has(k)));
-    return kelimeler(r.baslik).filter((k) => !DURAK.has(k) && [...A].some((z) => z.startsWith(k.slice(0, 5)) || k.startsWith(z.slice(0, 5)))).length;
+    const kurumKel = new Set(kelimeler([a.kurum, r.kurum].join(' ')).map((k) => k.slice(0, 5)));
+    const uygun = (k) => !DURAK.has(k) && !kurumKel.has(k.slice(0, 5));
+    const A = new Set(kelimeler([a.baslik, a.kadro].join(' ')).filter(uygun));
+    return kelimeler(r.baslik).filter((k) => uygun(k) && [...A].some((z) => z.startsWith(k.slice(0, 5)) || k.startsWith(z.slice(0, 5)))).length;
   }
 
   function esle(ilanlar, kayitlar) {
@@ -26,6 +33,8 @@
       let adaylar = kayitlar.filter((r) => kurumEsles(a, r)
         && !(a.sonBasvuru && r.sonBasvuru && a.sonBasvuru !== r.sonBasvuru)
         && !(Number.isInteger(a.kontenjan) && Number.isInteger(r.kontenjan) && a.kontenjan !== r.kontenjan));
+      // Doğrulanacak sayı ya da tarih yoksa, tek aday bile olsa kadro/meslek sözcüğü uyuşmalı.
+      if (adaylar.length === 1 && !Number.isInteger(a.kontenjan) && !a.sonBasvuru && baslikOrtak(a, adaylar[0]) === 0) adaylar = [];
       if (adaylar.length > 1) {
         const dar = adaylar.filter((r) => (Number.isInteger(a.kontenjan) && a.kontenjan === r.kontenjan) || baslikOrtak(a, r) > 0);
         adaylar = dar;

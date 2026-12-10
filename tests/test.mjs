@@ -236,3 +236,11 @@ test('Ek bilgi: KPSS metninden puan türü çıkarılır, kısmi liste alınmaz'
   assert.deepEqual(Ek.uygula(ilan, rec('KPSS P3 / P93 / P94'))[0].ptMetin, ['P3', 'P93', 'P94']);
   assert.equal(Ek.uygula(ilan, rec('P1,2,3,4,14 vs.'))[0].ptMetin, undefined);
 });
+
+test('Ek bilgi: üst kurum ilanı alt birim kaydına eşlenmez', async () => {
+  const { createRequire } = await import('node:module');
+  const Ek = createRequire(import.meta.url)('../public/assets/ek.js');
+  const kayit = [{ url: 'u', baslik: 'Doğa Koruma ve Millî Parklar 86 Orman Muhafaza Memuru Alımı', kurum: 'Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü (DKMP)', kontenjan: 86, ogrenim: ['onlisans'], kpssMetin: 'KPSS P93', sonBasvuru: '2026-12-13' }];
+  const ilan = [{ kaynak: 'kariyerkapisi', kurum: 'Tarım ve Orman Bakanlığı', baslik: 'TARIM VE ORMAN BAKANLIĞI - TARIM VE ORMAN UZMAN YARDIMCILIĞI YARIŞMA SINAV İLANI' }];
+  assert.equal(Ek.uygula(ilan, kayit)[0].ekKaynak, undefined);
+});

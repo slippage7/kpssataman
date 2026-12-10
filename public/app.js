@@ -161,12 +161,6 @@
     const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
     a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
     alt.appendChild(a);
-    if (i.ekKaynak && i.ekKaynak.url) {
-      const d2 = el('a', 'go go-alt', 'Ayrıntılı İlan Sayfası');
-      d2.href = i.ekKaynak.url; d2.target = '_blank'; d2.rel = 'noopener noreferrer';
-      d2.title = i.ekKaynak.ad + ' üzerindeki bu ilanın sayfası';
-      alt.appendChild(d2);
-    }
     c.appendChild(alt);
     return c;
   }
