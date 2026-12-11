@@ -104,5 +104,27 @@
       return b;
     });
   }
-  return { esle, uygula, kurumEsles, sadelestir };
+  // Takvim'de olup listemizde hiç karşılığı olmayan açık ilanlar yeni ilan olarak eklenir.
+  // Mükerrer ilan göstermemek için, kurumu listedeki herhangi bir ilanla eşleşen kayıt eklenmez.
+  function yeniler(ilanlar, kayitlar, kaynak, bugun) {
+    const kullanilan = new Set(esle(ilanlar, kayitlar || []).values());
+    const ad = (kaynak && kaynak.ad) || 'Kamu İlan Takvimi';
+    const out = [];
+    (kayitlar || []).forEach((r) => {
+      if (!r || !r.url || !r.baslik || !r.kurum || kullanilan.has(r)) return;
+      if (!r.sonBasvuru || (bugun && r.sonBasvuru < bugun)) return; // tarihi bilinmeyen/geçmiş kayıt alınmaz
+      if (ilanlar.some((a) => kurumEsles(a, r))) return;
+      if (out.some((o) => o.url === r.url)) return;
+      out.push({
+        id: 'takvim-' + r.url.split('/').filter(Boolean).pop(), kaynak: 'takvim', url: r.url,
+        baslik: r.baslik, kurum: r.kurum, kadro: '', il: r.il && !/[,/]|\bve\b|türkiye|geneli|taşra/i.test(r.il) ? r.il : null,
+        kontenjan: Number.isInteger(r.kontenjan) ? r.kontenjan : null,
+        ogrenim: r.ogrenim && r.ogrenim.length ? r.ogrenim : null, ogrenimAciklama: r.ogrenimMetin || null,
+        ptMetin: puanlar(r).length ? puanlar(r) : null, kpssNotu: r.kpssGerekmiyor ? 'KPSS şartı yok' : null,
+        sonBasvuru: r.sonBasvuru, ekKaynak: { ad, url: r.url, alanlar: ['ilanın tamamı'] },
+      });
+    });
+    return out;
+  }
+  return { esle, uygula, yeniler, kurumEsles, sadelestir };
 });

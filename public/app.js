@@ -9,6 +9,7 @@
   const STALE_SAAT = 36;
 
   const SOURCES = [
+    { id: 'takvim', ad: 'Kamu İlan Takvimi', kurum: 'kamuilantakvimi.com', url: 'https://www.kamuilantakvimi.com/', not: 'Ek kaynak: SBB, Kariyer Kapısı ve İŞKUR listesinde bulunmayan açık ilanlar. Resmî ilandan doğrulayın.' },
     { id: 'kamuilan', ad: 'SBB Kamu İlanları', kurum: 'Strateji ve Bütçe Başkanlığı', url: 'https://kamuilan.sbb.gov.tr/', not: 'Kamu kurumlarının personel alım duyuruları.' },
     { id: 'kariyerkapisi', ad: 'Kariyer Kapısı İşe Alım', kurum: 'Cumhurbaşkanlığı İnsan Kaynakları Ofisi', url: 'https://kariyerkapisi.gov.tr/isealim', not: 'Kamu kurumlarının personel alım ilanları ve başvuru süreçleri.' },
     { id: 'iskur', ad: 'İŞKUR Açık İş İlanları', kurum: 'Türkiye İş Kurumu', url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', not: 'Kamu işçisi alımları dahil olmak üzere yayımlanan açık iş ilanları.' },
@@ -161,6 +162,7 @@
     }
     // SBB Kamu İlanları ilan başına bağlantı vermez; ana sayfaya yönlendirmek yanıltıcıdır, bu yüzden düğme konmaz.
     const genelSayfa = !i.basvuruUrl && i.kaynak === 'kamuilan';
+    const takvimIlani = i.kaynak === 'takvim';
     if (genelSayfa && i.ekKaynak) {
       const a = el('a', 'go', 'İlan Ayrıntısı');
       a.href = i.ekKaynak.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -168,6 +170,11 @@
       alt.appendChild(a);
     } else if (genelSayfa) {
       alt.appendChild(el('span', 'trace', 'Doğrudan bağlantı yok: SBB Kamu İlanları’nda kurum adıyla aratın.'));
+    } else if (takvimIlani) {
+      const a = el('a', 'go', 'Kamu İlan Takvimi’nde Aç');
+      a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.title = 'Resmî ilandan doğrulayın.';
+      alt.appendChild(a);
     } else {
       const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
       a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -746,8 +753,10 @@
     if (!window.KPSSEk) return;
     fetchJson('api/ek-bilgi', 25000).then((d) => {
       if (!d || !Array.isArray(d.kayitlar) || !d.kayitlar.length) return;
-      const yeni = window.KPSSEk.uygula(state.ilanlar, d.kayitlar, d.kaynak);
-      if (!yeni.some((x, n) => x !== state.ilanlar[n])) return; // değişen yoksa yeniden çizme
+      const eklenen = window.KPSSEk.yeniler(state.ilanlar, d.kayitlar, d.kaynak, M.today())
+        .filter((i) => !IPTAL.test(fold(M.norm(i.baslik))));
+      const yeni = window.KPSSEk.uygula(state.ilanlar, d.kayitlar, d.kaynak).concat(eklenen);
+      if (!eklenen.length && !yeni.some((x, n) => x !== state.ilanlar[n])) return; // değişen yoksa yeniden çizme
       state.ilanlar = yeni;
       // Kartlar zaten görünüyor: yeniden çizerken giriş animasyonunu oynatma, kaydırma yeri korunsun.
       const kok = document.documentElement, y = window.scrollY;

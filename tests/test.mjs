@@ -244,3 +244,16 @@ test('Ek bilgi: üst kurum ilanı alt birim kaydına eşlenmez', async () => {
   const ilan = [{ kaynak: 'kariyerkapisi', kurum: 'Tarım ve Orman Bakanlığı', baslik: 'TARIM VE ORMAN BAKANLIĞI - TARIM VE ORMAN UZMAN YARDIMCILIĞI YARIŞMA SINAV İLANI' }];
   assert.equal(Ek.uygula(ilan, kayit)[0].ekKaynak, undefined);
 });
+
+test('Takvim: listede karşılığı olmayan açık ilan eklenir, mükerrer ve süresi geçmiş eklenmez', () => {
+  const Ek = createRequire(import.meta.url)('../public/assets/ek.js');
+  const ilanlar = [{ kurum: 'BERGAMA BELEDİYE BAŞKANLIĞI', kadro: 'MEMUR', kontenjan: 4 }];
+  const yeni = { url: 'https://x.test/ilanlar/a-1', baslik: 'YENİ KURUM – 3 MEMUR', kurum: 'YENİ KURUM BAŞKANLIĞI', il: 'Ankara', kontenjan: 3, ogrenim: ['orta'], ogrenimMetin: 'Lise', kpssMetin: 'KPSSP94', sonBasvuru: '2027-01-20' };
+  const dup = { ...yeni, url: 'https://x.test/ilanlar/b-2', kurum: 'BERGAMA BELEDİYE BAŞKANLIĞI' };
+  const eski = { ...yeni, url: 'https://x.test/ilanlar/c-3', kurum: 'BAŞKA KURUM', sonBasvuru: '2026-01-01' };
+  const sonuc = Ek.yeniler(ilanlar, [yeni, dup, eski], { ad: 'Kamu İlan Takvimi' }, '2026-12-11');
+  assert.equal(sonuc.length, 1);
+  assert.equal(sonuc[0].kurum, 'YENİ KURUM BAŞKANLIĞI');
+  assert.equal(sonuc[0].kaynak, 'takvim');
+  assert.deepEqual(sonuc[0].ptMetin, ['P94']);
+});
