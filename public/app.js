@@ -298,7 +298,9 @@
     n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
-  const AKADEMIK = /ogretim (uyesi|elemani|gorevlisi)|arastirma gorevlisi|docent|profesor|uzman yardimci|mufettis yardimci|denetmen yardimci|kaymakam|avukat|muhendis|hakim|savci/;
+  const AKADEMIK = /ogretim (uyesi|elemani|gorevlisi)|arastirma gorevlisi|docent|profesor|uzman yardimci|mufettis yardimci|denetmen yardimci|kaymakam|avukat|muhendis|hakim|savci|\bpilot\b|\bdoktor\b|\btabip\b|dis hekimi|\beczaci\b|veteriner|psikolog|sosyolog|\bbiyolog|kimyager|\bmimar\b|sehir plancisi|diyetisyen|fizyoterapist|ogretmen|\bmatematikci|istatistikci|\bekonomist|sosyal calismaci|\bdenetci\b|\bsurveyor\b/;
+  // Önlisans ister: ortaöğretim mezunu bunlara başvuramaz.
+  const ONLISANS = /\btekniker\b|saglik teknikeri|\bprogramci\b|\bteknisyen yardimcisi\b/;
   // Hızlı bölümler: süresi yakında dolanlar (7 gün) ve yeni eklenenler (son 3 gün).
   const yakinMi = (i) => { const d = kalan(i); return d !== null && d >= 0 && d <= 7; };
   const yeniEklendi = (i) => {
@@ -386,7 +388,13 @@
     if (p.level !== 'lisans') {
       sonuclar.forEach((r) => {
         const ham = (r.ilan.kadro || '') + ' ' + (r.ilan.baslik || '');
-        if (AKADEMIK.test(fold(M.norm(ham)))) r.sonuc = { durum: 'uygunDegil', nedenler: [{ t: 'ret', m: 'Bu kadro (akademik, uzman/müfettiş yardımcılığı, avukat, mühendis vb.) en az lisans öğrenimi ister.' }] };
+        if (AKADEMIK.test(fold(M.norm(ham)))) r.sonuc = { durum: 'uygunDegil', nedenler: [{ t: 'ret', m: 'Bu kadro (akademik, pilot, doktor, öğretmen, avukat, mühendis, uzman/müfettiş yardımcılığı vb.) en az lisans öğrenimi ister.' }] };
+      });
+    }
+    if (p.level === 'orta') {
+      sonuclar.forEach((r) => {
+        const ham = (r.ilan.kadro || '') + ' ' + (r.ilan.baslik || '');
+        if (ONLISANS.test(fold(M.norm(ham)))) r.sonuc = { durum: 'uygunDegil', nedenler: [{ t: 'ret', m: 'Bu kadro (tekniker, programcı vb.) en az önlisans öğrenimi ister.' }] };
       });
     }
     const grup = { uygun: [], kontrol: [], uygunDegil: [] };
