@@ -170,6 +170,14 @@
       alt.appendChild(a);
     } else if (genelSayfa) {
       alt.appendChild(el('span', 'trace', 'Doğrudan bağlantı yok: SBB Kamu İlanları’nda kurum adıyla aratın.'));
+    } else if (i.kaynak === 'iskur') {
+      // İŞKUR ilan başına bağlantı vermez; genel arama sayfasını "ilanın kendisi" gibi göstermeyiz.
+      const no = ((i.birim || '').match(/ilan no:\s*(\d+)/i) || [])[1];
+      const a = el('a', 'go', 'İŞKUR’da İlan Ara');
+      a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.title = no ? 'Açılan sayfada ' + no + ' numaralı ilanı aratın.' : 'Açılan sayfada kurum adıyla aratın.';
+      alt.appendChild(a);
+      if (no) alt.insertBefore(el('span', 'trace', 'İlan no: ' + no), a);
     } else if (takvimIlani) {
       const a = el('a', 'go', 'Kamu İlan Takvimi’nde Aç');
       a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
