@@ -105,7 +105,7 @@
     if (gerekli && !i.sartlar && !i.ekKaynak && i.kaynak !== 'kamuilan') {
       const eksikNot = i._detay === 'yukleniyor' ? 'Başvuru şartları ilan sayfasından okunuyor…'
         : i.kaynak === 'iskur' ? 'Öğrenim ve diğer şartlar İŞKUR ilan sayfasında yer alır. Resmi sayfadan ilan numarasıyla arayın.'
-        : i.kaynak === 'kamuilan' ? 'SBB listesi başvuru şartlarını vermiyor ve ek kaynakta bu ilan için güvenle eşleşen bir kayıt bulunamadı. Şartları “Resmi İlanı Gör” ile ilan sayfasında inceleyin.'
+        : i.kaynak === 'kamuilan' ? 'SBB listesi başvuru şartlarını vermiyor ve ek kaynakta bu ilan için güvenle eşleşen bir kayıt bulunamadı. Şartları SBB Kamu İlanları’nda kurum adıyla aratarak inceleyin.'
         : 'Başvuru şartları (öğrenim, puan, kontenjan, tarih) bu tarayıcıdan okunamadı. “Resmi İlanı Gör” ile ilan sayfasında inceleyin.';
       c.appendChild(el('p', 'note-missing', eksikNot));
     }
@@ -159,9 +159,20 @@
       n.title = 'Resmî ilandan doğrulayın.';
       alt.appendChild(n);
     }
-    const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
-    a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
-    alt.appendChild(a);
+    // SBB Kamu İlanları ilan başına bağlantı vermez; ana sayfaya yönlendirmek yanıltıcıdır, bu yüzden düğme konmaz.
+    const genelSayfa = !i.basvuruUrl && i.kaynak === 'kamuilan';
+    if (genelSayfa && i.ekKaynak) {
+      const a = el('a', 'go', 'İlan Ayrıntısı');
+      a.href = i.ekKaynak.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.title = i.ekKaynak.ad + ' sayfasındaki bu ilanın kaydı. Resmî ilandan doğrulayın.';
+      alt.appendChild(a);
+    } else if (genelSayfa) {
+      alt.appendChild(el('span', 'trace', 'Doğrudan bağlantı yok: SBB Kamu İlanları’nda kurum adıyla aratın.'));
+    } else {
+      const a = el('a', 'go', secenek.arsiv ? 'Resmi Sayfayı Aç' : 'Resmi İlanı Gör');
+      a.href = resmiUrl(i); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      alt.appendChild(a);
+    }
     c.appendChild(alt);
     return c;
   }
