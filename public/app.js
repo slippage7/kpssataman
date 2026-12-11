@@ -298,7 +298,8 @@
     n.setAttribute('aria-label', o.uygun + ' ilanda koşullar karşılanıyor, ' + o.kontrol + ' ilanda kontrol edilmeli, İŞKUR’da ' + iskur + ' ilan var.');
   }
 
-  const AKADEMIK = /ogretim (uyesi|elemani|gorevlisi)|arastirma gorevlisi|docent|profesor|uzman yardimci|mufettis yardimci|denetmen yardimci|kaymakam|avukat|muhendis|hakim|savci|\bpilot\b|\bdoktor\b|\btabip\b|dis hekimi|\beczaci\b|veteriner|psikolog|sosyolog|\bbiyolog|kimyager|\bmimar\b|sehir plancisi|diyetisyen|fizyoterapist|ogretmen|\bmatematikci|istatistikci|\bekonomist|sosyal calismaci|\bdenetci\b|\bsurveyor\b/;
+  const IPTAL = /\biptal(i|\b)|\biptal edil|duzeltme ilani/;
+  const AKADEMIK = /ogretim (uyesi|elemani|gorevlisi)|arastirma gorevlisi|docent|profesor|uzman yardimci|mufettis yardimci|denetmen yardimci|kaymakam|avukat|muhendis|\bhakim\b|\bsavci\b|alan uzmani|uzman personel|\btuba uzmani|restorator|yurt disina gonderilecek|\bpilot\b|\bdoktor\b|\btabip\b|dis hekimi|\beczaci\b|veteriner|psikolog|sosyolog|\bbiyolog|kimyager|\bmimar\b|sehir plancisi|diyetisyen|fizyoterapist|ogretmen|\bmatematikci|istatistikci|\bekonomist|sosyal calismaci|\bdenetci\b|\bsurveyor\b/;
   // Önlisans ister: ortaöğretim mezunu bunlara başvuramaz.
   const ONLISANS = /\btekniker\b|saglik teknikeri|\bprogramci\b|\bteknisyen yardimcisi\b/;
   // Hızlı bölümler: süresi yakında dolanlar (7 gün) ve yeni eklenenler (son 3 gün).
@@ -712,7 +713,8 @@
     ]).then(([canli, kayit]) => {
       const d = birlestirVeri(canli, kayit);
       if (!d) throw new Error('veri yok');
-      state.ilanlar = d.ilanlar;
+      // İptal edilen ilanlar ve kadro bilgisi taşımayan düzeltme duyuruları başvurulacak ilan değildir: listeye alınmaz.
+      state.ilanlar = d.ilanlar.filter((i) => !IPTAL.test(fold(M.norm((i.baslik || '') + ' ' + (i.kadro || '')))));
       state.kaynaklar = d.kaynaklar;
       state.meta = d; state.yuklendi = true;
       const k = fmtZaman(d.guncelleme), b = fmtZaman(d.sonBasarili);
