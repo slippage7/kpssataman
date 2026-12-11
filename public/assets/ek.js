@@ -104,23 +104,33 @@
       return b;
     });
   }
-  // Takvim'de olup listemizde hiç karşılığı olmayan açık ilanlar yeni ilan olarak eklenir.
-  // Mükerrer ilan göstermemek için, kurumu listedeki herhangi bir ilanla eşleşen kayıt eklenmez.
+  // Takvim'de olup listemizde karşılığı olmayan, KPSS puanıyla alım yapan açık ilanlar yeni ilan olarak eklenir.
+  // Eklenmeyenler: puan türü olmayan kayıtlar (öğretim üyesi/elemanı, şirket, askerî alım, engelli kontenjanı vb.)
+  // ve listede aynı kurumun, aynı kontenjanlı veya aynı kadro sözcüklü ilanı bulunan kayıtlar (mükerrer olmasın).
+  function ayniKurumGevsek(a, r) {
+    const x = sadelestir(a.kurum), y = sadelestir(r.kurum);
+    if (x.length < 5 || y.length < 5) return false;
+    return x === y || x.includes(y) || y.includes(x);
+  }
   function yeniler(ilanlar, kayitlar, kaynak, bugun) {
     const kullanilan = new Set(esle(ilanlar, kayitlar || []).values());
     const ad = (kaynak && kaynak.ad) || 'Kamu İlan Takvimi';
     const out = [];
     (kayitlar || []).forEach((r) => {
       if (!r || !r.url || !r.baslik || !r.kurum || kullanilan.has(r)) return;
-      if (!r.sonBasvuru || (bugun && r.sonBasvuru < bugun)) return; // tarihi bilinmeyen/geçmiş kayıt alınmaz
-      if (ilanlar.some((a) => kurumEsles(a, r))) return;
+      if (!r.sonBasvuru || (bugun && r.sonBasvuru < bugun)) return;
+      const pt = puanlar(r);
+      if (!pt.length || r.kpssGerekmiyor) return;
+      if (/öğretim\s+(üyesi|elemanı|görevlisi)|engelli|eski hükümlü/i.test(r.baslik)) return;
+      const benzer = ilanlar.filter((a) => ayniKurumGevsek(a, r));
+      if (benzer.some((a) => !Number.isInteger(r.kontenjan) || a.kontenjan === r.kontenjan || baslikOrtak(a, r) > 0)) return;
       if (out.some((o) => o.url === r.url)) return;
       out.push({
         id: 'takvim-' + r.url.split('/').filter(Boolean).pop(), kaynak: 'takvim', url: r.url,
-        baslik: r.baslik, kurum: r.kurum, kadro: '', il: r.il && !/[,/]|\bve\b|türkiye|geneli|taşra/i.test(r.il) ? r.il : null,
+        baslik: r.baslik, kurum: r.kurum, kadro: '', il: r.il && !/[,/]|\bve\b|türkiye|geneli|taşra|belirtilen/i.test(r.il) ? r.il : null,
         kontenjan: Number.isInteger(r.kontenjan) ? r.kontenjan : null,
         ogrenim: r.ogrenim && r.ogrenim.length ? r.ogrenim : null, ogrenimAciklama: r.ogrenimMetin || null,
-        ptMetin: puanlar(r).length ? puanlar(r) : null, kpssNotu: r.kpssGerekmiyor ? 'KPSS şartı yok' : null,
+        ptMetin: pt, kpssNotu: null,
         sonBasvuru: r.sonBasvuru, ekKaynak: { ad, url: r.url, alanlar: ['ilanın tamamı'] },
       });
     });

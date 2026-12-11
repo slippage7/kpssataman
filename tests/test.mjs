@@ -245,15 +245,23 @@ test('Ek bilgi: üst kurum ilanı alt birim kaydına eşlenmez', async () => {
   assert.equal(Ek.uygula(ilan, kayit)[0].ekKaynak, undefined);
 });
 
-test('Takvim: listede karşılığı olmayan açık ilan eklenir, mükerrer ve süresi geçmiş eklenmez', () => {
+test('Takvim: yalnızca KPSS puanlı, listede karşılığı olmayan açık ilan eklenir', () => {
   const Ek = createRequire(import.meta.url)('../public/assets/ek.js');
-  const ilanlar = [{ kurum: 'BERGAMA BELEDİYE BAŞKANLIĞI', kadro: 'MEMUR', kontenjan: 4 }];
-  const yeni = { url: 'https://x.test/ilanlar/a-1', baslik: 'YENİ KURUM – 3 MEMUR', kurum: 'YENİ KURUM BAŞKANLIĞI', il: 'Ankara', kontenjan: 3, ogrenim: ['orta'], ogrenimMetin: 'Lise', kpssMetin: 'KPSSP94', sonBasvuru: '2027-01-20' };
-  const dup = { ...yeni, url: 'https://x.test/ilanlar/b-2', kurum: 'BERGAMA BELEDİYE BAŞKANLIĞI' };
-  const eski = { ...yeni, url: 'https://x.test/ilanlar/c-3', kurum: 'BAŞKA KURUM', sonBasvuru: '2026-01-01' };
-  const sonuc = Ek.yeniler(ilanlar, [yeni, dup, eski], { ad: 'Kamu İlan Takvimi' }, '2026-12-11');
+  const ilanlar = [
+    { kurum: 'BERGAMA BELEDİYE BAŞKANLIĞI', baslik: 'BERGAMA BELEDİYE BAŞKANLIĞI – 4 MEMUR ALACAK', kadro: 'MEMUR', kontenjan: 4 },
+    { kurum: 'Avrupa Birliği Başkanlığı', baslik: 'AVRUPA BİRLİĞİ BAŞKANLIĞI – 5 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR)', kadro: 'ŞOFÖR', kontenjan: 5 },
+  ];
+  const k = (baslik, kurum, kontenjan, kpssMetin, extra = {}) => ({ url: 'https://x.test/ilanlar/' + encodeURIComponent(baslik), baslik, kurum, il: 'Ankara', kontenjan, ogrenim: ['orta'], ogrenimMetin: 'Lise', kpssMetin, sonBasvuru: '2027-01-20', ...extra });
+  const sonuc = Ek.yeniler(ilanlar, [
+    k('Adli Tıp Kurumu 1 İnfaz ve Koruma Memuru Alımı', 'Adli Tıp Kurumu Başkanlığı', 1, 'KPSS P94'),
+    k('İzmir Bergama Belediyesi 4 Memur Alımı', 'İzmir Bergama Belediye Başkanlığı', 4, 'P3'),
+    k('Dışişleri Bakanlığı 5 Şoför Alımı', 'Dışişleri Bakanlığı Avrupa Birliği Başkanlığı', 5, 'P94'),
+    k('Akdeniz Üniversitesi 20 Öğretim Üyesi Alımı', 'AKDENİZ ÜNİVERSİTESİ', 20, null),
+    k('THY Engelli Personel Alımı', 'Türk Hava Yolları A.O.', null, 'KPSS şartı yok', { kpssGerekmiyor: true }),
+    k('Eski Kayıt Alımı', 'BAŞKA KURUM', 3, 'P94', { sonBasvuru: '2026-01-01' }),
+  ], { ad: 'Kamu İlan Takvimi' }, '2026-12-11');
   assert.equal(sonuc.length, 1);
-  assert.equal(sonuc[0].kurum, 'YENİ KURUM BAŞKANLIĞI');
+  assert.equal(sonuc[0].kurum, 'Adli Tıp Kurumu Başkanlığı');
   assert.equal(sonuc[0].kaynak, 'takvim');
   assert.deepEqual(sonuc[0].ptMetin, ['P94']);
 });
