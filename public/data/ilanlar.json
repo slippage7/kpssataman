@@ -1,6 +1,6 @@
 {
-  "guncelleme": "2026-12-10T21:01:39.660Z",
-  "sonBasarili": "2026-12-10T21:01:39.660Z",
+  "guncelleme": "2026-12-11T21:37:28.159Z",
+  "sonBasarili": "2026-12-11T21:37:28.159Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
@@ -9,7 +9,7 @@
       "durum": "ok",
       "mesaj": "110 ilan okundu. Canlı erişim yok, 2026-12-11 tarihinde kaydedilen sayfadan okundu.",
       "tur": "kayitli-sayfa",
-      "sonDeneme": "2026-12-10T21:01:39.660Z",
+      "sonDeneme": "2026-12-11T21:37:28.159Z",
       "sonBasarili": "2026-12-11T00:01:18+03:00",
       "ilanSayisi": 110,
       "hataTuru": "kisit"
@@ -19,22 +19,22 @@
       "ad": "Kariyer Kapısı İşe Alım",
       "url": "https://kariyerkapisi.gov.tr/isealim",
       "durum": "ok",
-      "mesaj": "34 ilan okundu.",
+      "mesaj": "39 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T21:01:39.660Z",
-      "sonBasarili": "2026-12-10T21:01:39.660Z",
-      "ilanSayisi": 34
+      "sonDeneme": "2026-12-11T21:37:28.159Z",
+      "sonBasarili": "2026-12-11T21:37:28.159Z",
+      "ilanSayisi": 39
     },
     {
       "id": "iskur",
       "ad": "İŞKUR Açık İş İlanları",
       "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
       "durum": "ok",
-      "mesaj": "26 ilan okundu.",
+      "mesaj": "46 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T21:01:39.660Z",
-      "sonBasarili": "2026-12-10T21:01:39.660Z",
-      "ilanSayisi": 26
+      "sonDeneme": "2026-12-11T21:37:28.159Z",
+      "sonBasarili": "2026-12-11T21:37:28.159Z",
+      "ilanSayisi": 46
     },
     {
       "id": "osym",
@@ -43,8 +43,8 @@
       "durum": "ok",
       "mesaj": "Arşiv tarandı. Son 90 günde yeni KPSS yerleştirme duyurusu yok.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T21:01:39.660Z",
-      "sonBasarili": "2026-12-10T21:01:39.660Z",
+      "sonDeneme": "2026-12-11T21:37:28.159Z",
+      "sonBasarili": "2026-12-11T21:37:28.159Z",
       "ilanSayisi": 0
     },
     {
@@ -54,860 +54,20 @@
       "durum": "error",
       "mesaj": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
       "tur": "canli",
-      "sonDeneme": "2026-12-10T21:01:39.660Z",
+      "sonDeneme": "2026-12-11T21:37:28.159Z",
       "sonBasarili": "2026-12-04T21:57:30.128Z",
       "ilanSayisi": 0,
       "hataTuru": "desteklenmiyor"
     }
   ],
   "istatistik": {
-    "yeni": 1,
+    "yeni": 45,
     "mukerrer": 0,
-    "aktif": 170,
-    "arsiv": 71,
+    "aktif": 185,
+    "arsiv": 101,
     "reddedilen": {}
   },
   "ilanlar": [
-    {
-      "id": "097254439df4",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI – DÜZELTME İLANI",
-      "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": null,
-      "kontenjan": null,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-12-03",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "653287f81e0a",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – 7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
-      "kurum": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ",
-      "birim": null,
-      "kadro": "ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ",
-      "kontenjan": 7,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "isci",
-      "yayinTarihi": "2026-11-30",
-      "baslangicTarihi": "2026-12-07",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "1ca53f407aaa",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ – 1 ÖĞRETİM ÜYESİ ALACAK",
-      "kurum": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ÜYESİ",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-27",
-      "baslangicTarihi": "2026-11-27",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "0564fa6140b3",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ – 9 ÖĞRETİM ELEMANI ALACAK",
-      "kurum": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ELEMANI",
-      "kontenjan": 9,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-27",
-      "baslangicTarihi": "2026-11-27",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "b30eae100e22",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "YOZGAT BOZOK ÜNİVERSİTESİ – 7 ÖĞRETİM ÜYESİ ALACAK",
-      "kurum": "YOZGAT BOZOK ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ÜYESİ",
-      "kontenjan": 7,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-23",
-      "baslangicTarihi": "2026-11-23",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "d99c971a56dd",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "İÇİŞLERİ BAKANLIĞI – 1170 SÖZLEŞMELİ PERSONEL ALACAK",
-      "kurum": "İÇİŞLERİ BAKANLIĞI",
-      "birim": null,
-      "kadro": "SÖZLEŞMELİ PERSONEL",
-      "kontenjan": 1170,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "sozlesmeli",
-      "yayinTarihi": "2026-11-23",
-      "baslangicTarihi": "2026-12-07",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "ffc5adc25de3",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "ELEŞKİRT BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
-      "kurum": "ELEŞKİRT BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": "MEMUR",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-03",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "6ad792f3eb48",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI – 36 ZABITA MEMURU ALACAK",
-      "kurum": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": "ZABITA MEMURU",
-      "kontenjan": 36,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-10-28",
-      "baslangicTarihi": "2026-12-07",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "cf79207d9b2b",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI – 4 MEMUR ALACAK",
-      "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": "MEMUR",
-      "kontenjan": 4,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-10-26",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "760be73b1fc1",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "AKHİSAR BELEDİYE BAŞKANLIĞI – 1 MEMUR ALACAK",
-      "kurum": "AKHİSAR BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": "MEMUR",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-10-21",
-      "baslangicTarihi": "2026-11-30",
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "87276bb6fdc8",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "DSİ 5.BÖLGE MÜDÜRLÜĞÜ ANKARA – Beden İşçisi (Genel)",
-      "kurum": "Dsi 5.bölge Müdürlüğü Ankara",
-      "birim": "İŞKUR ilan no: 00009914264 · Daimi · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 3,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Düzce",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "c647878cc942",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "DSİ 5.BÖLGE MÜDÜRLÜĞÜ ANKARA – Beden İşçisi (Genel)",
-      "kurum": "Dsi 5.bölge Müdürlüğü Ankara",
-      "birim": "İŞKUR ilan no: 00009914299 · Daimi · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Düzce",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "206331bf1357",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "DSİ 5.BÖLGE MÜDÜRLÜĞÜ ANKARA – Beden İşçisi (Genel)",
-      "kurum": "Dsi 5.bölge Müdürlüğü Ankara",
-      "birim": "İŞKUR ilan no: 00009914796 · Daimi · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Çorum",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "c1dd12588b42",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "DSİ GENELMÜDÜRLÜĞÜ – Beden İşçisi (Genel)",
-      "kurum": "Dsi Genelmüdürlüğü",
-      "birim": "İŞKUR ilan no: 00009920508 · Daimi · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 4,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Ankara",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "92ce30580817",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "DSİ GENELMÜDÜRLÜĞÜ – Beden İşçisi (Genel)",
-      "kurum": "Dsi Genelmüdürlüğü",
-      "birim": "İŞKUR ilan no: 00009920562 · Daimi · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 2,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Ankara",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "69ea030ad9ed",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – Proses İşçisi",
-      "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü",
-      "birim": "İŞKUR ilan no: 00009925104 · Daimi · Tam Zamanlı",
-      "kadro": "Proses İşçisi",
-      "kontenjan": 4,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Balıkesir",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "bcbfc8270b8b",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – Proses İşçisi",
-      "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü",
-      "birim": "İŞKUR ilan no: 00009925254 · Daimi · Tam Zamanlı",
-      "kadro": "Proses İşçisi",
-      "kontenjan": 3,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Balıkesir",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "875fd128ce08",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – Proses İşçisi",
-      "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü",
-      "birim": "İŞKUR ilan no: 00009925257 · Daimi · Tam Zamanlı",
-      "kadro": "Proses İşçisi",
-      "kontenjan": 2,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Balıkesir",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "5fdf3cfde25f",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – Proses İşçisi",
-      "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü",
-      "birim": "İŞKUR ilan no: 00009925351 · Daimi · Tam Zamanlı",
-      "kadro": "Proses İşçisi",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Eskişehir",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "504babc9d2b6",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – Proses İşçisi",
-      "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü",
-      "birim": "İŞKUR ilan no: 00009925356 · Daimi · Tam Zamanlı",
-      "kadro": "Proses İşçisi",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Eskişehir",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "96af2e572894",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ – Proses İşçisi",
-      "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü",
-      "birim": "İŞKUR ilan no: 00009925427 · Daimi · Tam Zamanlı",
-      "kadro": "Proses İşçisi",
-      "kontenjan": 2,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Kütahya",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "0ab781d4e030",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "ESKİŞEHİR SAĞLIK MÜDÜRLÜĞÜ – Temizlik Görevlisi",
-      "kurum": "Eskişehir Sağlık Müdürlüğü",
-      "birim": "İŞKUR ilan no: 00009926283 · Daimi · Tam Zamanlı",
-      "kadro": "Temizlik Görevlisi",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Eskişehir",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "8aedde4370e9",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – Beden İşçisi (Genel)",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927016 · Geçici · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 19,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "91ce04231bfb",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – Beden İşçisi (Genel)",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927037 · Geçici · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "a1711f300c10",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – Beden İşçisi (Genel)",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927045 · Geçici · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "5d69712bd276",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – Beden İşçisi (Genel)",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927049 · Geçici · Tam Zamanlı",
-      "kadro": "Beden İşçisi (Genel)",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "040468cedcc7",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – Traktör Şoförü",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927056 · Geçici · Tam Zamanlı",
-      "kadro": "Traktör Şoförü",
-      "kontenjan": 2,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "1c6888a2d401",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – İnşaat Boyacısı/Boyacı",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927063 · Geçici · Tam Zamanlı",
-      "kadro": "İnşaat Boyacısı/Boyacı",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "bb52c68b4ffd",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – Bulaşıkçı (Stevard)",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927078 · Geçici · Tam Zamanlı",
-      "kadro": "Bulaşıkçı (Stevard)",
-      "kontenjan": 4,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
-    {
-      "id": "75214a430c0a",
-      "kaynak": "iskur",
-      "kaynaklar": [
-        "iskur"
-      ],
-      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
-      "basvuruUrl": null,
-      "baslik": "SAĞLIK KÜLTÜR VE SPOR DAİRE BAŞKANLIĞI S.D.Ü.İ.M.İ.D – Cankurtaran",
-      "kurum": "Sağlık Kültür Ve Spor Daire Başkanlığı S.d.ü.i.m.i.d",
-      "birim": "İŞKUR ilan no: 00009927084 · Geçici · Tam Zamanlı",
-      "kadro": "Cankurtaran",
-      "kontenjan": 2,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": "Isparta",
-      "kategori": "isci",
-      "yayinTarihi": null,
-      "baslangicTarihi": null,
-      "sonBasvuru": "2026-12-11",
-      "ilkGorulme": "2026-12-06T23:00:38.281Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
-    },
     {
       "id": "129d282c3d5c",
       "kaynak": "kamuilan",
@@ -934,7 +94,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "5846309b8b26",
@@ -962,7 +122,7 @@
       "baslangicTarihi": "2026-11-29",
       "sonBasvuru": "2026-12-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "a2f288357b98",
@@ -990,7 +150,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "1a1801a1c6fe",
@@ -1018,7 +178,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "9b3722b33375",
@@ -1046,7 +206,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "a3e6e39ff69d",
@@ -1074,7 +234,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "3a11bdb703cc",
@@ -1102,7 +262,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "3b3bf3f0cc89",
@@ -1130,7 +290,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "6ba8e81aa98c",
@@ -1158,7 +318,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "77511a8fee69",
@@ -1186,7 +346,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "dba2aeb9018b",
@@ -1214,7 +374,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "e93cbb2166cc",
@@ -1242,7 +402,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "753f7df14b17",
@@ -1270,7 +430,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "c6c0b6fc66a8",
@@ -1298,7 +458,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "600878959956",
@@ -1326,7 +486,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "939cd22c24be",
@@ -1354,7 +514,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "7d26f425ec96",
@@ -1382,7 +542,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "1b1dbbb8a489",
@@ -1410,7 +570,7 @@
       "baslangicTarihi": "2026-11-27",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "5e6c7455b08c",
@@ -1438,7 +598,7 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "fc5dcc618e27",
@@ -1466,7 +626,7 @@
       "baslangicTarihi": "2026-12-01",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "24e5024fe854",
@@ -1494,7 +654,7 @@
       "baslangicTarihi": "2026-11-25",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "9d9030307bbc",
@@ -1522,7 +682,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "822e47d24043",
@@ -1550,7 +710,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "10f2d67911eb",
@@ -1578,7 +738,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "11e2a038472d",
@@ -1606,7 +766,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T05:30:08.782Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "27d825c5c8bf",
@@ -1634,7 +794,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "407dfd2dd088",
@@ -1662,7 +822,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "97b85ff9de7a",
@@ -1690,7 +850,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": "2026-12-14",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "a5bfcd9f9573",
@@ -1718,7 +878,1127 @@
       "baslangicTarihi": "2026-11-30",
       "sonBasvuru": "2026-12-15",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "c17e344a719e",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Kahve ve Kakao Hazırlayıcısı (Barista)",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930701 · Daimi · Tam Zamanlı",
+      "kadro": "Kahve ve Kakao Hazırlayıcısı (Barista)",
+      "kontenjan": 3,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "034337da2098",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Lahmacun Ustası",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930824 · Daimi · Tam Zamanlı",
+      "kadro": "Lahmacun Ustası",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "e9ca388b50fd",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Pide Ustası",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930827 · Daimi · Tam Zamanlı",
+      "kadro": "Pide Ustası",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "10920e0fb591",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Aşçı",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930842 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "c173635dc591",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Temizlik Görevlisi(Kat Hizmetleri Elemanı)",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930854 · Daimi · Tam Zamanlı",
+      "kadro": "Temizlik Görevlisi(Kat Hizmetleri Elemanı)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "fc71b4d530b2",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Kadın Kuaförü",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930888 · Daimi · Tam Zamanlı",
+      "kadro": "Kadın Kuaförü",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "a5aa86d69bac",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Genel Alan Temizleme Görevlisi/Meydancı",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930946 · Daimi · Tam Zamanlı",
+      "kadro": "Genel Alan Temizleme Görevlisi/Meydancı",
+      "kontenjan": 4,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "2439f06cd5e9",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Erkek Berberi (Erkek Kuaförü)",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930963 · Daimi · Tam Zamanlı",
+      "kadro": "Erkek Berberi (Erkek Kuaförü)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "fb98ba846f41",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Bulaşıkçı (Stevard)",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930980 · Daimi · Tam Zamanlı",
+      "kadro": "Bulaşıkçı (Stevard)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "2ba65ac128ea",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI KAFETERYASI – Servis Elemanı (Garson)",
+      "kurum": "Tarım Ve Orman Bakanlığı Kafeteryası",
+      "birim": "İŞKUR ilan no: 00009930989 · Daimi · Tam Zamanlı",
+      "kadro": "Servis Elemanı (Garson)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Ankara",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "303a7f005a1f",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Teknik Servis Elemanı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933319 · Daimi · Tam Zamanlı",
+      "kadro": "Teknik Servis Elemanı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "b0d453598a87",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçıbaşı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933342 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçıbaşı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "7d69cde89add",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Temizlik Görevlisi",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933463 · Daimi · Tam Zamanlı",
+      "kadro": "Temizlik Görevlisi",
+      "kontenjan": 6,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "7e0fcc74fd7c",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Temizlik Görevlisi",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933468 · Daimi · Tam Zamanlı",
+      "kadro": "Temizlik Görevlisi",
+      "kontenjan": 4,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "5be59d8c8652",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Servis Elemanı (Garson)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933482 · Daimi · Tam Zamanlı",
+      "kadro": "Servis Elemanı (Garson)",
+      "kontenjan": 6,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "a6e05f25e79f",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Bulaşıkçı (Stevard)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933498 · Daimi · Tam Zamanlı",
+      "kadro": "Bulaşıkçı (Stevard)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "101ec652af8a",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Izgara Ustası",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933528 · Daimi · Tam Zamanlı",
+      "kadro": "Izgara Ustası",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "7ade7bcfcd23",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Servis Elemanı (Garson)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933547 · Daimi · Tam Zamanlı",
+      "kadro": "Servis Elemanı (Garson)",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "e181c11a2d4f",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Bulaşıkçı (Stevard)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933560 · Daimi · Tam Zamanlı",
+      "kadro": "Bulaşıkçı (Stevard)",
+      "kontenjan": 5,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "8ce12833fa18",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Tatlı Ustası",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933577 · Daimi · Tam Zamanlı",
+      "kadro": "Tatlı Ustası",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "19d5e3a97697",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Tatlı Ustası",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933584 · Daimi · Tam Zamanlı",
+      "kadro": "Tatlı Ustası",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "b156c9877fd0",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Fırıncı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933590 · Daimi · Tam Zamanlı",
+      "kadro": "Fırıncı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "7c728c9f2693",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Fırıncı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933597 · Daimi · Tam Zamanlı",
+      "kadro": "Fırıncı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "386748ae2453",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı Yardımcısı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933604 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı Yardımcısı",
+      "kontenjan": 6,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "aefbffbf933d",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933644 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "714e7d95fed0",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933709 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı",
+      "kontenjan": 3,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "a1d61c230fc0",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı Yardımcısı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933714 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı Yardımcısı",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "83834b88d82e",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933742 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "2aea112e3d60",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Fırıncı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933910 · Daimi · Tam Zamanlı",
+      "kadro": "Fırıncı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "10dd5e4c2633",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı Yardımcısı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933815 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı Yardımcısı",
+      "kontenjan": 4,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "939c849ac30c",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Bulaşıkçı (Stevard)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933834 · Daimi · Tam Zamanlı",
+      "kadro": "Bulaşıkçı (Stevard)",
+      "kontenjan": 4,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "13b480f343ec",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Temizlik Görevlisi",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933876 · Daimi · Tam Zamanlı",
+      "kadro": "Temizlik Görevlisi",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "b537aabc1d4a",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Servis Elemanı (Garson)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933947 · Daimi · Tam Zamanlı",
+      "kadro": "Servis Elemanı (Garson)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "62d4b4957a1e",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933977 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "084327329843",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı Yardımcısı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009933993 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı Yardımcısı",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "4526f566240b",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Bulaşıkçı (Stevard)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009934014 · Daimi · Tam Zamanlı",
+      "kadro": "Bulaşıkçı (Stevard)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "ed318c8b19ee",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009934031 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "96cdae8decf0",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Servis Elemanı (Garson)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009934046 · Daimi · Tam Zamanlı",
+      "kadro": "Servis Elemanı (Garson)",
+      "kontenjan": 1,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "51b9884c7516",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Servis Elemanı (Garson)",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009934117 · Daimi · Tam Zamanlı",
+      "kadro": "Servis Elemanı (Garson)",
+      "kontenjan": 2,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "384fec862861",
+      "kaynak": "iskur",
+      "kaynaklar": [
+        "iskur"
+      ],
+      "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+      "basvuruUrl": null,
+      "baslik": "POLİSEVİ MÜDÜRLÜĞÜ – Aşçı Yardımcısı",
+      "kurum": "Polisevi Müdürlüğü",
+      "birim": "İŞKUR ilan no: 00009934135 · Daimi · Tam Zamanlı",
+      "kadro": "Aşçı Yardımcısı",
+      "kontenjan": 3,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": "Hakkari",
+      "kategori": "isci",
+      "yayinTarihi": null,
+      "baslangicTarihi": null,
+      "sonBasvuru": "2026-12-15",
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "53f7a555fc21",
@@ -1746,7 +2026,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-16",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "65fdb56a068d",
@@ -1774,7 +2054,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-16",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "de305cc69620",
@@ -1802,7 +2082,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "50396c40a356",
@@ -1830,7 +2110,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "83a6fce3a10f",
@@ -1858,7 +2138,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "d5ecc3523972",
@@ -1886,7 +2166,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "e361c011f4e1",
@@ -1914,7 +2194,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "54dd32156794",
@@ -1942,7 +2222,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "f91b394c1173",
@@ -1970,7 +2250,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "58ce0798aa75",
@@ -1998,7 +2278,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "e60327e7e936",
@@ -2026,7 +2306,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "2b90fa6d7bf5",
@@ -2054,7 +2334,7 @@
       "baslangicTarihi": "2026-12-03",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "50321f49fca3",
@@ -2082,7 +2362,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "ca5ed19d2888",
@@ -2110,7 +2390,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "b78285d8e138",
@@ -2138,7 +2418,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "00d0086fe270",
@@ -2166,7 +2446,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "5ca1f1974b5c",
@@ -2194,7 +2474,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-17",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "2286b18bf3a4",
@@ -2222,7 +2502,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "6000b1e8554c",
@@ -2250,7 +2530,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "4ad60f3cbaac",
@@ -2278,7 +2558,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "43951425dc4e",
@@ -2306,7 +2586,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "5bcd7fb562ae",
@@ -2334,7 +2614,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "f0552dd0f5bd",
@@ -2362,7 +2642,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "c8cd0521028a",
@@ -2390,7 +2670,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "09b95c853c0a",
@@ -2418,7 +2698,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "832b04dfc02e",
@@ -2446,7 +2726,7 @@
       "baslangicTarihi": "2026-12-16",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "4d8310c605a8",
@@ -2474,7 +2754,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "13f5981e81a3",
@@ -2502,7 +2782,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "159c1f95103f",
@@ -2530,7 +2810,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-18",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "c270f4ad800e",
@@ -2558,7 +2838,7 @@
       "baslangicTarihi": "2026-12-06",
       "sonBasvuru": "2026-12-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "47503e12f46c",
@@ -2586,7 +2866,7 @@
       "baslangicTarihi": "2026-12-04",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "05d4e875597a",
@@ -2614,7 +2894,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "864c7b8b9fed",
@@ -2642,7 +2922,7 @@
       "baslangicTarihi": "2026-11-20",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "14beb7ba3acf",
@@ -2670,7 +2950,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "03f5ac9c2844",
@@ -2698,7 +2978,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "5862d4d994ce",
@@ -2726,7 +3006,7 @@
       "baslangicTarihi": "2026-12-07",
       "sonBasvuru": "2026-12-21",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "eed28f3c6fb0",
@@ -2754,7 +3034,7 @@
       "baslangicTarihi": "2026-12-05",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "5893c1494edc",
@@ -2782,7 +3062,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "c50f615bf08c",
@@ -2810,7 +3090,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "d2d3f92d5155",
@@ -2838,7 +3118,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "53d6de9ab260",
@@ -2866,7 +3146,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2026-12-22",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "63cd1f512e3c",
@@ -2894,7 +3174,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "c92ddc238653",
@@ -2922,7 +3202,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "7939b9d08d22",
@@ -2950,7 +3230,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "10f23d0ba0e2",
@@ -2978,7 +3258,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "b6b7d8c8cb2e",
@@ -3006,7 +3286,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "bfe22d8d4215",
@@ -3034,7 +3314,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "43f1aa7850a9",
@@ -3062,7 +3342,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-23",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "06d6a5e37146",
@@ -3090,7 +3370,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "4ea45d560b24",
@@ -3118,7 +3398,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "0dd61feb0ae9",
@@ -3146,7 +3426,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "34e63a076a74",
@@ -3174,7 +3454,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "cc6b2e0370f2",
@@ -3202,7 +3482,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "d1b498f76998",
@@ -3230,7 +3510,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "b754d64bbd86",
@@ -3258,7 +3538,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "d620e458810e",
@@ -3286,7 +3566,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "c4e8a1bf043d",
@@ -3314,7 +3594,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "4eaaf022559f",
@@ -3342,7 +3622,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-28",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "01f650f552fb",
@@ -3370,7 +3650,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-28",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "1ecccb6f79ff",
@@ -3398,7 +3678,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-29",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "b9f3cec5aa25",
@@ -3426,7 +3706,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-29",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "e97b009a67bf",
@@ -3454,7 +3734,7 @@
       "baslangicTarihi": "2026-12-16",
       "sonBasvuru": "2026-12-30",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "e8aa43129fa0",
@@ -3482,7 +3762,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "21ea240f8ffb",
@@ -3510,7 +3790,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "023987b95f07",
@@ -3538,7 +3818,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "9e381095c57b",
@@ -3566,7 +3846,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2027-01-05",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "8863e93667f8",
@@ -3594,7 +3874,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "f307c075067e",
@@ -3622,7 +3902,7 @@
       "baslangicTarihi": "2027-01-04",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "761646217d40",
@@ -3650,7 +3930,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "e56d66e1043c",
@@ -3678,7 +3958,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "86933e7a880c",
@@ -3706,7 +3986,7 @@
       "baslangicTarihi": "2026-12-25",
       "sonBasvuru": "2027-01-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "0f0d431e8a8f",
@@ -3734,7 +4014,7 @@
       "baslangicTarihi": "2027-01-11",
       "sonBasvuru": "2027-01-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "861fe4362143",
@@ -3762,7 +4042,7 @@
       "baslangicTarihi": "2026-12-24",
       "sonBasvuru": "2027-01-14",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "7674df3b0df1",
@@ -3790,7 +4070,7 @@
       "baslangicTarihi": "2027-01-18",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "17b7cd21aa22",
@@ -3818,7 +4098,7 @@
       "baslangicTarihi": "2027-01-13",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "9d337348910c",
@@ -3846,7 +4126,7 @@
       "baslangicTarihi": "2027-01-18",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "595d12dc508e",
@@ -3874,7 +4154,7 @@
       "baslangicTarihi": "2027-01-25",
       "sonBasvuru": "2027-01-27",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "aa5ac6643b20",
@@ -3902,7 +4182,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "ae22538aac82",
@@ -3930,7 +4210,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "3ac2446f88b4",
@@ -3958,7 +4238,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "d1010b4e2559",
@@ -3986,7 +4266,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "9db3d993ada5",
@@ -4014,7 +4294,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "da77a6d5b87a",
@@ -4042,7 +4322,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "087984c302f4",
@@ -4070,7 +4350,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "1a6e56e0e2f9",
@@ -4098,7 +4378,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "cef541bf6193",
@@ -4126,7 +4406,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "b31e1c4a6f92",
@@ -4154,7 +4434,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "946d829f7c95",
@@ -4182,7 +4462,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "29ad78965af4",
@@ -4210,7 +4490,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "a5a288e03b55",
@@ -4238,7 +4518,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "e11b184d9239",
@@ -4266,7 +4546,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "840c22994b84",
@@ -4294,7 +4574,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "6a95c1c4eba5",
@@ -4322,7 +4602,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "20166cedd3b4",
@@ -4350,7 +4630,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "088ab0161607",
@@ -4378,7 +4658,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "f5840fb54eeb",
@@ -4406,7 +4686,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "035f93d96184",
@@ -4434,7 +4714,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "57fd07dd648f",
@@ -4462,7 +4742,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "073dc8e7acad",
@@ -4490,7 +4770,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "f79f1bcabe0f",
@@ -4518,7 +4798,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "10289c2b4e37",
@@ -4546,7 +4826,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "eb93e86c33d5",
@@ -4574,7 +4854,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "15711732ba09",
@@ -4602,7 +4882,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "87738ba241bb",
@@ -4630,7 +4910,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "437430a477b9",
@@ -4658,7 +4938,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "90124afbf75e",
@@ -4686,7 +4966,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "4858b8a4b7c9",
@@ -4714,7 +4994,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-09T18:36:57.183Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "9c975146126f",
@@ -4742,7 +5022,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "5680688a2ae1",
@@ -4770,7 +5050,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "70f531015aab",
@@ -4798,7 +5078,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     },
     {
       "id": "585682ba0e26",
@@ -4826,7 +5106,147 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T21:01:39.660Z",
-      "sonKontrol": "2026-12-10T21:01:39.660Z"
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "d6ef77736aa8",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
+      "basvuruUrl": null,
+      "baslik": "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "kurum": "Tarım Ve Orman Bakanlığı",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-14",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "15ae666c37ac",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=01f35120-635f-49f9-9d46-3dc18e983087",
+      "basvuruUrl": null,
+      "baslik": "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ REKTÖRLÜĞÜ - ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ REKTÖRLÜĞÜ’NDEN SÖZLEŞMELİ PERSONEL (657 SAYILI KANUNUN 4/B MADDESİ) ALIM İLANI- PSİKOLOG (REKTÖRLÜK)",
+      "kurum": "Çanakkale Onsekiz Mart Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-11",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "f1e7d8fdd96d",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a2f9194e-d8e2-4525-97a9-452b8e2d2f18",
+      "basvuruUrl": null,
+      "baslik": "MARMARA ÜNİVERSİTESİ REKTÖRLÜĞÜ - Sözleşmeli Personel Alımı İlanı (11.12.2026)",
+      "kurum": "Marmara Üniversitesi Rektörlüğü",
+      "birim": "Sözleşmeli Personel İlanları",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "sozlesmeli",
+      "yayinTarihi": "2026-12-11",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "9c8f2ad8ba7b",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=378b8c4b-4957-4880-98fb-008725c4f164",
+      "basvuruUrl": null,
+      "baslik": "NÜKLEER DÜZENLEME KURUMU BAŞKANLIĞI - NÜKLEER DÜZENLEME KURUMU PERSONEL ALIMI GİRİŞ SINAVI İLANI",
+      "kurum": "Nükleer Düzenleme Kurumu Başkanlığı",
+      "birim": "B Grubu Memur",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-21",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
+    },
+    {
+      "id": "505db11146ac",
+      "kaynak": "kariyerkapisi",
+      "kaynaklar": [
+        "kariyerkapisi"
+      ],
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=28d3c018-8533-4786-914c-4566328ad160",
+      "basvuruUrl": null,
+      "baslik": "HAZİNE VE MALİYE BAKANLIĞI - STAJYER MUHASEBAT KONTROLÖRLÜĞÜ GİRİŞ SINAVI",
+      "kurum": "Hazine Ve Maliye Bakanlığı",
+      "birim": "A Grubu Memur (Kariyer Meslek)",
+      "kadro": null,
+      "kontenjan": null,
+      "ogrenim": null,
+      "bolumler": null,
+      "puanTuru": null,
+      "tabanPuan": null,
+      "nitelikKodlari": null,
+      "sartlar": null,
+      "sartlarDogrulandi": false,
+      "il": null,
+      "kategori": "memur",
+      "yayinTarihi": "2026-12-28",
+      "baslangicTarihi": null,
+      "sonBasvuru": null,
+      "ilkGorulme": "2026-12-11T21:37:28.159Z",
+      "sonKontrol": "2026-12-11T21:37:28.159Z"
     }
   ]
 }
