@@ -227,10 +227,19 @@
     const alt = el('div', 'card-foot');
     const z = fmtZaman(i.sonKontrol);
     alt.appendChild(el('span', 'trace', 'Kaynak: ' + kaynakAdi(i.kaynak) + (z ? ' · Son kontrol: ' + z : '')));
-    const a = el('a', 'go', secenek.arsiv ? 'Resmî sayfayı aç' : 'Resmî ilanı gör');
+    const a = el('a', 'go', null);
     a.href = resmiUrl(i);
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
+    a.appendChild(document.createTextNode(secenek.arsiv ? 'Resmî sayfayı aç' : 'Resmî ilanı gör'));
+    const ext = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ext.setAttribute('viewBox', '0 0 24 24');
+    ext.setAttribute('width', '14');
+    ext.setAttribute('height', '14');
+    ext.setAttribute('aria-hidden', 'true');
+    ext.setAttribute('class', 'icon-external');
+    ext.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M19 5l-9 9M10 5H5v14h14v-5"/>';
+    a.appendChild(ext);
     alt.appendChild(a);
     c.appendChild(alt);
     return c;
@@ -537,10 +546,19 @@
       } else {
         c.appendChild(el('p', 'source-message', 'Bu kaynak henüz kontrol edilmedi.'));
       }
-      const a = el('a', 'go', 'Resmî sayfayı aç');
+      const a = el('a', 'go', null);
       a.href = s.url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
+      a.appendChild(document.createTextNode('Resmî sayfayı aç'));
+      const ext = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      ext.setAttribute('viewBox', '0 0 24 24');
+      ext.setAttribute('width', '14');
+      ext.setAttribute('height', '14');
+      ext.setAttribute('aria-hidden', 'true');
+      ext.setAttribute('class', 'icon-external');
+      ext.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M19 5l-9 9M10 5H5v14h14v-5"/>';
+      a.appendChild(ext);
       c.appendChild(a);
       box.appendChild(c);
     });
@@ -563,9 +581,7 @@
     if (t) {
       t.setAttribute('aria-pressed', koyu ? 'true' : 'false');
       t.setAttribute('aria-label', koyu ? 'Açık temaya geç' : 'Koyu temaya geç');
-      const icon = t.querySelector('.theme-icon');
       const label = t.querySelector('.theme-label');
-      if (icon) icon.textContent = koyu ? '☀' : '☾';
       if (label) label.textContent = koyu ? 'Açık' : 'Koyu';
     }
     const mt = document.querySelector('meta[name="theme-color"]');
