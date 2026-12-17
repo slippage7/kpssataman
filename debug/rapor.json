@@ -12,15 +12,16 @@
   },
   {
     "kaynak": "kariyerkapisi",
-    "okunan": 50
+    "okunan": 56
   },
   {
     "kaynak": "iskur",
-    "okunan": 142
+    "not": "Sitedeki 142 kayıttan 0 tanesi okunabildi.",
+    "okunan": 0
   },
   {
     "kaynak": "osym",
-    "okunan": 0
+    "okunan": 1
   },
   {
     "kaynak": "resmigazete",
