@@ -12,11 +12,12 @@
   },
   {
     "kaynak": "kariyerkapisi",
-    "okunan": 58
+    "okunan": 56
   },
   {
     "kaynak": "iskur",
-    "not": "Sitedeki 120 kayıttan 0 tanesi okunabildi.",
+    "hata": "Bağlantı kurulamadı (ECONNRESET).",
+    "hataTuru": "hata",
     "okunan": 0
   },
   {
