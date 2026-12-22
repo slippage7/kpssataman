@@ -12,12 +12,12 @@
   },
   {
     "kaynak": "kariyerkapisi",
-    "okunan": 56
+    "okunan": 55
   },
   {
     "kaynak": "iskur",
-    "hata": "Bağlantı kurulamadı (ECONNRESET).",
-    "hataTuru": "hata",
+    "hata": "Bağlantı zaman aşımına uğradı. Kaynak bu sunucudan erişime kapalı olabilir.",
+    "hataTuru": "zaman-asimi",
     "okunan": 0
   },
   {
