@@ -1,6 +1,6 @@
 {
-  "guncelleme": "2026-12-23T11:56:19.404Z",
-  "sonBasarili": "2026-12-23T11:56:19.404Z",
+  "guncelleme": "2026-12-23T21:44:09.841Z",
+  "sonBasarili": "2026-12-23T21:44:09.841Z",
   "kaynaklar": [
     {
       "id": "kamuilan",
@@ -9,7 +9,7 @@
       "durum": "ok",
       "mesaj": "110 ilan okundu. Canlı erişim yok, 2026-12-11 tarihinde kaydedilen sayfadan okundu.",
       "tur": "kayitli-sayfa",
-      "sonDeneme": "2026-12-23T11:56:19.404Z",
+      "sonDeneme": "2026-12-23T21:44:09.841Z",
       "sonBasarili": "2026-12-11T00:01:18+03:00",
       "ilanSayisi": 110,
       "hataTuru": "kisit"
@@ -19,11 +19,11 @@
       "ad": "Kariyer Kapısı İşe Alım",
       "url": "https://kariyerkapisi.gov.tr/isealim",
       "durum": "ok",
-      "mesaj": "55 ilan okundu.",
+      "mesaj": "53 ilan okundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-23T11:56:19.404Z",
-      "sonBasarili": "2026-12-23T11:56:19.404Z",
-      "ilanSayisi": 55
+      "sonDeneme": "2026-12-23T21:44:09.841Z",
+      "sonBasarili": "2026-12-23T21:44:09.841Z",
+      "ilanSayisi": 53
     },
     {
       "id": "iskur",
@@ -32,8 +32,8 @@
       "durum": "warn",
       "mesaj": "Sayfa okundu, listelenecek ilan bulunamadı.",
       "tur": "canli",
-      "sonDeneme": "2026-12-23T11:56:19.404Z",
-      "sonBasarili": "2026-12-23T11:56:19.404Z",
+      "sonDeneme": "2026-12-23T21:44:09.841Z",
+      "sonBasarili": "2026-12-23T21:44:09.841Z",
       "ilanSayisi": 0
     },
     {
@@ -43,8 +43,8 @@
       "durum": "ok",
       "mesaj": "Son 90 günde 1 KPSS yerleştirme duyurusu bulundu.",
       "tur": "canli",
-      "sonDeneme": "2026-12-23T11:56:19.404Z",
-      "sonBasarili": "2026-12-23T11:56:19.404Z",
+      "sonDeneme": "2026-12-23T21:44:09.841Z",
+      "sonBasarili": "2026-12-23T21:44:09.841Z",
       "ilanSayisi": 1
     },
     {
@@ -54,216 +54,20 @@
       "durum": "error",
       "mesaj": "Resmî Gazete ilanları serbest metindir ve otomatik okunmaz. Kaynağı doğrudan inceleyin.",
       "tur": "canli",
-      "sonDeneme": "2026-12-23T11:56:19.404Z",
+      "sonDeneme": "2026-12-23T21:44:09.841Z",
       "sonBasarili": "2026-12-04T21:57:30.128Z",
       "ilanSayisi": 0,
       "hataTuru": "desteklenmiyor"
     }
   ],
   "istatistik": {
-    "yeni": 1,
+    "yeni": 0,
     "mukerrer": 0,
-    "aktif": 92,
-    "arsiv": 377,
+    "aktif": 83,
+    "arsiv": 386,
     "reddedilen": {}
   },
   "ilanlar": [
-    {
-      "id": "63cd1f512e3c",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI – 20 UZMAN YARDIMCISI ALACAK",
-      "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI",
-      "birim": null,
-      "kadro": "UZMAN YARDIMCISI",
-      "kontenjan": 20,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-24",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-23",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "c92ddc238653",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "BOZKÖY BELEDİYE BAŞKANLIĞI – 1 İTFAİYE ERİ ALACAK",
-      "kurum": "BOZKÖY BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": "İTFAİYE ERİ",
-      "kontenjan": 1,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-06",
-      "baslangicTarihi": "2026-12-21",
-      "sonBasvuru": "2026-12-23",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "7939b9d08d22",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "ULA BELEDİYE BAŞKANLIĞI – 4 ZABITA MEMURU ALACAK",
-      "kurum": "ULA BELEDİYE BAŞKANLIĞI",
-      "birim": null,
-      "kadro": "ZABITA MEMURU",
-      "kontenjan": 4,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-11-04",
-      "baslangicTarihi": "2026-12-21",
-      "sonBasvuru": "2026-12-23",
-      "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "10f23d0ba0e2",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ – 20 ÖĞRETİM ÜYESİ ALACAK",
-      "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ÜYESİ",
-      "kontenjan": 20,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-12-09",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-23",
-      "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "b6b7d8c8cb2e",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "MUNZUR ÜNİVERSİTESİ – 10 SÖZLEŞMELİ PERSONEL ALACAK",
-      "kurum": "MUNZUR ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "SÖZLEŞMELİ PERSONEL",
-      "kontenjan": 10,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "sozlesmeli",
-      "yayinTarihi": "2026-12-09",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-23",
-      "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "bfe22d8d4215",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "İNÖNÜ ÜNİVERSİTESİ – 4 ÖĞRETİM ELEMANI ALACAK",
-      "kurum": "İNÖNÜ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ELEMANI",
-      "kontenjan": 4,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-12-09",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-23",
-      "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "43f1aa7850a9",
-      "kaynak": "kamuilan",
-      "kaynaklar": [
-        "kamuilan"
-      ],
-      "url": "https://kamuilan.sbb.gov.tr/",
-      "basvuruUrl": null,
-      "baslik": "İNÖNÜ ÜNİVERSİTESİ – 23 ÖĞRETİM ÜYESİ ALACAK",
-      "kurum": "İNÖNÜ ÜNİVERSİTESİ",
-      "birim": null,
-      "kadro": "ÖĞRETİM ÜYESİ",
-      "kontenjan": 23,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-12-09",
-      "baslangicTarihi": "2026-12-09",
-      "sonBasvuru": "2026-12-23",
-      "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
     {
       "id": "06d6a5e37146",
       "kaynak": "kamuilan",
@@ -290,7 +94,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "4ea45d560b24",
@@ -318,7 +122,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "0dd61feb0ae9",
@@ -346,7 +150,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "34e63a076a74",
@@ -374,7 +178,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "cc6b2e0370f2",
@@ -402,7 +206,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-24",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "d1b498f76998",
@@ -430,7 +234,7 @@
       "baslangicTarihi": "2026-12-02",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "b754d64bbd86",
@@ -458,7 +262,7 @@
       "baslangicTarihi": "2026-11-26",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "d620e458810e",
@@ -486,7 +290,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "c4e8a1bf043d",
@@ -514,7 +318,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-25",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "4eaaf022559f",
@@ -542,7 +346,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-28",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "01f650f552fb",
@@ -570,7 +374,7 @@
       "baslangicTarihi": "2026-12-10",
       "sonBasvuru": "2026-12-28",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "1ecccb6f79ff",
@@ -598,7 +402,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-29",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "b9f3cec5aa25",
@@ -626,7 +430,7 @@
       "baslangicTarihi": "2026-12-09",
       "sonBasvuru": "2026-12-29",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "e97b009a67bf",
@@ -654,7 +458,7 @@
       "baslangicTarihi": "2026-12-16",
       "sonBasvuru": "2026-12-30",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "e8aa43129fa0",
@@ -682,7 +486,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "21ea240f8ffb",
@@ -710,7 +514,7 @@
       "baslangicTarihi": "2026-12-14",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "023987b95f07",
@@ -738,7 +542,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2026-12-31",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "9e381095c57b",
@@ -766,7 +570,7 @@
       "baslangicTarihi": "2026-12-21",
       "sonBasvuru": "2027-01-05",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "8863e93667f8",
@@ -794,7 +598,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "f307c075067e",
@@ -822,7 +626,7 @@
       "baslangicTarihi": "2027-01-04",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "761646217d40",
@@ -850,7 +654,7 @@
       "baslangicTarihi": "2027-01-06",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "e56d66e1043c",
@@ -878,7 +682,7 @@
       "baslangicTarihi": "2026-12-08",
       "sonBasvuru": "2027-01-08",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "86933e7a880c",
@@ -906,7 +710,7 @@
       "baslangicTarihi": "2026-12-25",
       "sonBasvuru": "2027-01-11",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "0f0d431e8a8f",
@@ -934,7 +738,7 @@
       "baslangicTarihi": "2027-01-11",
       "sonBasvuru": "2027-01-13",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "861fe4362143",
@@ -962,7 +766,7 @@
       "baslangicTarihi": "2026-12-24",
       "sonBasvuru": "2027-01-14",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "7674df3b0df1",
@@ -990,7 +794,7 @@
       "baslangicTarihi": "2027-01-18",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "17b7cd21aa22",
@@ -1018,7 +822,7 @@
       "baslangicTarihi": "2027-01-13",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-06T15:14:05.314Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "9d337348910c",
@@ -1046,7 +850,7 @@
       "baslangicTarihi": "2027-01-18",
       "sonBasvuru": "2027-01-20",
       "ilkGorulme": "2026-12-10T09:23:34.379Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "595d12dc508e",
@@ -1074,7 +878,7 @@
       "baslangicTarihi": "2027-01-25",
       "sonBasvuru": "2027-01-27",
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "f5840fb54eeb",
@@ -1102,7 +906,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "035f93d96184",
@@ -1130,7 +934,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "57fd07dd648f",
@@ -1158,7 +962,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "073dc8e7acad",
@@ -1186,35 +990,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-05T09:59:04.038Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "10289c2b4e37",
-      "kaynak": "kariyerkapisi",
-      "kaynaklar": [
-        "kariyerkapisi"
-      ],
-      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6d916fc5-05d8-4480-b0ba-fde8bce2c571",
-      "basvuruUrl": null,
-      "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - 20 KÜLTÜR VE TURİZM UZMAN YARDIMCILIĞI YARIŞMA SINAV DUYURUSU",
-      "kurum": "Kültür Ve Turizm Bakanlığı",
-      "birim": "A Grubu Memur (Kariyer Meslek)",
-      "kadro": null,
-      "kontenjan": null,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "memur",
-      "yayinTarihi": "2026-12-09",
-      "baslangicTarihi": null,
-      "sonBasvuru": null,
-      "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "eb93e86c33d5",
@@ -1242,7 +1018,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "15711732ba09",
@@ -1270,7 +1046,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-07T09:25:48.944Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "90124afbf75e",
@@ -1298,7 +1074,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-08T22:10:20.484Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "9c975146126f",
@@ -1326,7 +1102,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "5680688a2ae1",
@@ -1354,7 +1130,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "70f531015aab",
@@ -1382,35 +1158,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-10T20:28:37.707Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
-    },
-    {
-      "id": "585682ba0e26",
-      "kaynak": "kariyerkapisi",
-      "kaynaklar": [
-        "kariyerkapisi"
-      ],
-      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48",
-      "basvuruUrl": null,
-      "baslik": "TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSI BAŞKANLIĞI (TİKA) - SÖZLEŞMELİ ALAN UZMANI ALIM İLANI",
-      "kurum": "Türk İşbirliği Ve Koordinasyon Ajansı Başkanlığı (Tika)",
-      "birim": "Sözleşmeli Personel İlanları",
-      "kadro": null,
-      "kontenjan": null,
-      "ogrenim": null,
-      "bolumler": null,
-      "puanTuru": null,
-      "tabanPuan": null,
-      "nitelikKodlari": null,
-      "sartlar": null,
-      "sartlarDogrulandi": false,
-      "il": null,
-      "kategori": "sozlesmeli",
-      "yayinTarihi": "2026-12-14",
-      "baslangicTarihi": null,
-      "sonBasvuru": null,
-      "ilkGorulme": "2026-12-10T21:01:39.660Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "15ae666c37ac",
@@ -1438,7 +1186,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-11T21:37:28.159Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "f1e7d8fdd96d",
@@ -1466,7 +1214,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-11T21:37:28.159Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "9c8f2ad8ba7b",
@@ -1494,7 +1242,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-11T21:37:28.159Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "505db11146ac",
@@ -1522,7 +1270,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-11T21:37:28.159Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "a3ddde167b4e",
@@ -1550,7 +1298,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "d136da04c7d1",
@@ -1578,7 +1326,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "30ac158e2aae",
@@ -1606,7 +1354,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "79e4bf3694e6",
@@ -1634,7 +1382,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "63c3f920b303",
@@ -1662,7 +1410,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "1748f4e04841",
@@ -1690,7 +1438,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "8abf97f87070",
@@ -1718,7 +1466,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "4033dd0b43b6",
@@ -1746,7 +1494,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-14T21:53:02.425Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "5c41083a3663",
@@ -1774,7 +1522,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-16T00:51:44.151Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "6fd7d3f62e96",
@@ -1802,7 +1550,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-16T00:51:44.151Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "3afd4946ef76",
@@ -1830,7 +1578,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-16T15:43:32.224Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "d040a23ef63d",
@@ -1858,7 +1606,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T11:21:54.699Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "aae2acae30db",
@@ -1886,7 +1634,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T11:21:54.699Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "5f5d27b314b8",
@@ -1914,7 +1662,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T11:21:54.699Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "0bd83685f358",
@@ -1942,7 +1690,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T11:21:54.699Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "5371a2a390cb",
@@ -1970,7 +1718,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T11:21:54.699Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "0a07caab9341",
@@ -1998,7 +1746,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T11:21:54.699Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "b914c0d86648",
@@ -2026,7 +1774,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T11:21:54.699Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "4b0a5463323d",
@@ -2054,7 +1802,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T20:52:45.967Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "7ced50cbb46f",
@@ -2082,7 +1830,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T20:52:45.967Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "13bfd16638c7",
@@ -2110,7 +1858,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T20:52:45.967Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "652175fbe60f",
@@ -2138,7 +1886,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T20:52:45.967Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "33048f918007",
@@ -2166,7 +1914,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T20:52:45.967Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "8fc597549d5a",
@@ -2194,7 +1942,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T20:52:45.967Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "1544241d0bba",
@@ -2222,7 +1970,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-17T20:52:45.967Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "ee0cf71735aa",
@@ -2250,7 +1998,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-18T10:54:06.408Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "2a823f72baca",
@@ -2278,7 +2026,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-18T10:54:06.408Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "1693ba87c9c5",
@@ -2306,7 +2054,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-18T16:34:18.807Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "0e814978e0b5",
@@ -2334,7 +2082,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-18T16:34:18.807Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "71102914b305",
@@ -2362,7 +2110,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-18T16:34:18.807Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "2bdd38f7b163",
@@ -2390,7 +2138,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-21T12:30:01.495Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "54e7ff6584e0",
@@ -2418,7 +2166,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-21T12:30:01.495Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "3260f5a4a034",
@@ -2446,7 +2194,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-21T12:30:01.495Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "11821720c891",
@@ -2474,7 +2222,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-21T12:30:01.495Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "0eb0cc75310b",
@@ -2502,7 +2250,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-21T12:30:01.495Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "6b6054268c5a",
@@ -2530,7 +2278,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-21T12:30:01.495Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "f9908553bb15",
@@ -2558,7 +2306,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-21T12:30:01.495Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "fcc818634973",
@@ -2586,7 +2334,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-22T12:20:33.178Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "a92466bdaf5c",
@@ -2614,7 +2362,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-22T12:20:33.178Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     },
     {
       "id": "cb27055fbd27",
@@ -2642,7 +2390,7 @@
       "baslangicTarihi": null,
       "sonBasvuru": null,
       "ilkGorulme": "2026-12-23T11:56:19.404Z",
-      "sonKontrol": "2026-12-23T11:56:19.404Z"
+      "sonKontrol": "2026-12-23T21:44:09.841Z"
     }
   ]
 }
